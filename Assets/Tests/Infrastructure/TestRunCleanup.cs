@@ -26,8 +26,13 @@ public class TestRunCleanup
     public IEnumerator DeleteGeneratedTestInstallation()
     {
         // Loaded scenes keep reading Mouse.current in Update, so they must unload before the devices are removed.
+        var context = UnityEngine.Object.FindAnyObjectByType<BeatmapRuntimeContext>();
         var cleanupScene = SceneManager.CreateScene("TestRunCleanup");
         SceneManager.SetActiveScene(cleanupScene);
+        // The mapper holds live references to the additive environment and must stop updating first.
+        if (context != null)
+            yield return SceneManager.UnloadSceneAsync(context.gameObject.scene);
+
         for (var i = SceneManager.sceneCount - 1; i >= 0; i--)
         {
             var scene = SceneManager.GetSceneAt(i);

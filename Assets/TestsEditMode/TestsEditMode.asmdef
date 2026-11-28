@@ -2,14 +2,21 @@
   "name": "TestsEditMode",
   "references": [
     "Main",
+    "EnvironmentInfo",
     "Plugins",
     "FileBrowser",
     "Input",
     "Intersections",
     "LiteNetLib",
     "Nobi.UiRoundedCorners",
-    "Unity.Localization"
+    "Unity.Localization",
+    "Unity.TextMeshPro"
   ],
   "optionalUnityReferences": ["TestAssemblies"],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "0Harmony.dll"
+  ],
   "includePlatforms": ["Editor"]
 }

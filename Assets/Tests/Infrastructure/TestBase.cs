@@ -20,7 +20,7 @@ namespace Tests.Infrastructure
             previousActionDiagnosticsEnabled = BeatmapActionContainer.ActionDiagnosticsEnabled;
             BeatmapActionContainer.ActionDiagnosticsEnabled = false;
             yield return TestUtils.LoadMap(3);
-            // Speeds up some tests by multiple seconds. Which does beg some questions that I don't want to find the answer to right now lmao
+            // Fixture loads wait for the new scene without showing a transition animation.
             PersistentUI.Instance.EnableTransitions = false;
             yield return OnMapLoaded();
         }
@@ -33,22 +33,19 @@ namespace Tests.Infrastructure
             // An explicit chromatic-aberration test must not leave color fringing in later captures.
             Settings.ApplyOptionByName(nameof(Settings.ChromaticAberration), false);
 
-            // Debug.Log($"[GLSHang] Case setup {TestContext.CurrentContext.Test.FullName}");
             // Normalize callbacks, focus routing, and devices together before every case so input cannot cross fixture boundaries.
             TestUtils.ResetSharedInputState();
 
             // Restore the shared metadata and its map together so a prior test cannot leave mismatched BPM conversion state behind.
             ResetSharedMapState();
 
-            // Establish a deterministic tab before each test so editor mode cannot leak from a preceding fixture.
-            var editModeContext = Object.FindAnyObjectByType<EditModeContext>();
-            if (editModeContext != null)
-                editModeContext.EditingMode = InitialEditingMode;
+            SetEditingMode(InitialEditingMode);
 
             // Paste and action tests share one loaded map, so reset playback and its cursor to prevent a prior fixture's beat from becoming their paste anchor.
             if (atsc != null)
             {
                 atsc.MoveToJsonTime(0);
+                TestUtils.ResetSharedRotationState(atsc);
             }
         }
 
@@ -64,6 +61,7 @@ namespace Tests.Infrastructure
             try
             {
                 OnReturnSettings();
+                SetEditingMode(EditingMode.Gameplay);
                 TestUtils.ReturnSettings();
             }
             finally
@@ -81,19 +79,12 @@ namespace Tests.Infrastructure
         {
             try
             {
-                // Debug.Log($"[GLSHang] Case cleanup {TestContext.CurrentContext.Test.FullName}");
                 SelectionController.DeselectAll();
                 BeforeCleanup();
                 BeatmapActionContainer.RemoveAllActionsOfType<BeatmapAction>();
                 // SongBoundaryTest performance coverage records the exact collections it authors so hundreds of cases do not sweep every map collection.
                 CleanupTestObjects();
                 AfterCleanup();
-
-                // Leave the shared editor in the default tab so tests that do not override their mode start consistently.
-                //  Without this, test execution order can change the results of tests who forget to properly set their editor tab (CompositeTest, looking at you :V)
-                var editModeContext = Object.FindAnyObjectByType<EditModeContext>();
-                if (editModeContext != null)
-                    editModeContext.EditingMode = EditingMode.Gameplay;
             }
             finally
             {
@@ -115,6 +106,13 @@ namespace Tests.Infrastructure
 
         // Most fixtures retain the conservative whole-map cleanup; high-cardinality fixtures override this with their authored collection set.
         protected virtual void CleanupTestObjects() => CleanupUtils.CleanupObjects();
+
+        private static void SetEditingMode(EditingMode mode)
+        {
+            var editModeContext = Object.FindAnyObjectByType<EditModeContext>();
+            if (editModeContext != null)
+                editModeContext.EditingMode = mode;
+        }
 
         private static AudioTimeSyncController ResetPlayback()
         {
