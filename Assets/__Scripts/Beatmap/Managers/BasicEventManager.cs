@@ -34,7 +34,9 @@ public class BasicEventManager : BeatmapObjectManager<BaseEvent>
 
     private void HandleBeatmapTimingChanged(float _)
     {
-        if (!AllowAction)
+        var descriptor = Context.Descriptor;
+        // Map loading retimes objects before the environment establishes its state managers.
+        if (descriptor == null || !AllowAction)
             return;
 
         var songContainer = BeatSaberSongContainer.Instance;
@@ -42,7 +44,8 @@ public class BasicEventManager : BeatmapObjectManager<BaseEvent>
         if (map == null)
             return;
 
-        Context.Descriptor.BasicEventEffectManager.RecomputeSongBpmTimes(map.Events);
+        descriptor.BasicEventEffectManager.RecomputeSongBpmTimes(map.Events);
+
         if (lightshowController.Mode == LightshowMode.None)
             UpdateTime(false, -1f);
         else

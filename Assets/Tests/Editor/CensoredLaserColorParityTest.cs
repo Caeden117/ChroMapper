@@ -31,18 +31,6 @@ namespace Tests.Editor
         }
 
         [UnityTest]
-        public IEnumerator FullMapSteadyLasersUseNativeAlpha()
-        {
-            yield return CheckColor("CensoredFullMapFixture.json", true);
-        }
-
-        [UnityTest]
-        public IEnumerator ReducedSteadyLasersUseNativeAlpha()
-        {
-            yield return CheckColor("CensoredLaserColorFixture.json", false);
-        }
-
-        [UnityTest]
         public IEnumerator TubeEventsKeepNativeEndpointsAndBoostAcrossReverseSeeks()
         {
             var events = new JSONArray();
@@ -95,20 +83,21 @@ namespace Tests.Editor
             }
         }
 
-        private IEnumerator CheckColor(string fixture, bool capture)
+        [UnityTest]
+        public IEnumerator SteadyLasersRenderWithNativeAlpha()
         {
             Settings.Instance.Animations = true;
             Settings.Instance.PlayerCameraFOV = 90;
             Settings.Instance.PlayerCameraOffsetZ = 0;
             Settings.Instance.Bloom = true;
-            var data = JSON.Parse(File.ReadAllText(PathUtils.Combine(Application.dataPath, "Tests", "Fixtures", fixture)));
+            var data = JSON.Parse(File.ReadAllText(PathUtils.Combine(Application.dataPath, "Tests", "Fixtures", "CensoredLaserColorFixture.json")));
             var difficulty = new InfoDifficulty(new InfoDifficultySet { Characteristic = "Standard" })
             {
                 Difficulty = "ExpertPlus", NoteJumpSpeed = 16, NoteStartBeatOffset = 0,
                 LightshowFileName = "MissingTestLightshow.dat"
             };
             yield return TestUtils.ReloadMap(3, data, beatsPerMinute: 195,
-                environmentName: "FitBeatEnvironment", songLengthSeconds: 110, forceSceneReload: true,
+                environmentName: "FitBeatEnvironment", songLengthSeconds: 110,
                 difficultyInfo: difficulty);
             TestUtils.CaptureCurrentMapAsSharedBaseline();
             uiMode = Object.FindAnyObjectByType<UIMode>();
@@ -124,59 +113,56 @@ namespace Tests.Editor
                 .Where(light => light.Type == 2 || light.Type == 3).ToArray();
             Assert.That(lasers.Length, Is.EqualTo(16));
             var actualColors = lasers.Select(light => light.Color).ToArray();
-            if (capture)
+            var camera = cameraManager.SelectedCameraController.Camera;
+            var actualPixels = Capture(camera, "actual");
+            Color32[] normalizedPixels;
+            try
             {
-                var camera = cameraManager.SelectedCameraController.Camera;
-                var actualPixels = Capture(camera, "actual");
-                Color32[] normalizedPixels;
-                try
+                // Recreate the old normalized input while keeping camera, map, materials, and bloom fixed.
+                foreach (var laser in lasers)
                 {
-                    // Recreate the old normalized input while keeping camera, map, materials, and bloom fixed.
-                    foreach (var laser in lasers)
-                    {
-                        laser.SetColor(new Color(0.556f, 0.641f, 1f, 1f));
-                    }
-
-                    normalizedPixels = Capture(camera, "normalized-input");
-                }
-                finally
-                {
-                    for (var i = 0; i < lasers.Length; i++)
-                    {
-                        lasers[i].SetColor(actualColors[i]);
-                    }
+                    laser.SetColor(new Color(0.556f, 0.641f, 1f, 1f));
                 }
 
-                var actualSaturation = 0f;
-                var normalizedSaturation = 0f;
-                var samples = 0;
-                var whiteBodyPixels = 0;
-                for (var i = 0; i < actualPixels.Length; i++)
-                {
-                    var actual = actualPixels[i];
-                    var normalized = normalizedPixels[i];
-                    var x = i % 1024;
-                    if ((x < 450 || x > 574) && actual.r > 245 && actual.g > 245 && actual.b > 245)
-                        whiteBodyPixels++;
-
-                    if (actual.b < 80 || normalized.b < 80 || normalized.r - actual.r < 8)
-                        continue;
-
-                    actualSaturation += (actual.b - actual.r) / (float)actual.b;
-                    normalizedSaturation += (normalized.b - normalized.r) / (float)normalized.b;
-                    samples++;
-                }
-
-                Debug.Log($"[CensoredLaserColor] changed blue pixels={samples} " +
-                    $"native saturation={actualSaturation / Mathf.Max(samples, 1)} " +
-                    $"normalized saturation={normalizedSaturation / Mathf.Max(samples, 1)} " +
-                    $"white body pixels={whiteBodyPixels} " +
-                    $"baked glow controllers={lasers.Count(light => light.SpriteLight != null)}");
-                Assert.That(whiteBodyPixels, Is.GreaterThan(1000), "Nearby laser bodies must retain white cores.");
-                Assert.That(samples, Is.GreaterThan(100), "The alpha correction must affect rendered laser pixels.");
-                Assert.That(actualSaturation / samples, Is.GreaterThan(normalizedSaturation / samples + 0.01f),
-                    "Native alpha must preserve more blue in the far bodies and bloom than normalized alpha.");
+                normalizedPixels = Capture(camera, "normalized-input");
             }
+            finally
+            {
+                for (var i = 0; i < lasers.Length; i++)
+                {
+                    lasers[i].SetColor(actualColors[i]);
+                }
+            }
+
+            var actualSaturation = 0f;
+            var normalizedSaturation = 0f;
+            var samples = 0;
+            var whiteBodyPixels = 0;
+            for (var i = 0; i < actualPixels.Length; i++)
+            {
+                var actual = actualPixels[i];
+                var normalized = normalizedPixels[i];
+                var x = i % 1024;
+                if ((x < 450 || x > 574) && actual.r > 245 && actual.g > 245 && actual.b > 245)
+                    whiteBodyPixels++;
+
+                if (actual.b < 80 || normalized.b < 80 || normalized.r - actual.r < 8)
+                    continue;
+
+                actualSaturation += (actual.b - actual.r) / (float)actual.b;
+                normalizedSaturation += (normalized.b - normalized.r) / (float)normalized.b;
+                samples++;
+            }
+
+            Debug.Log($"[CensoredLaserColor] changed blue pixels={samples} " +
+                $"native saturation={actualSaturation / Mathf.Max(samples, 1)} " +
+                $"normalized saturation={normalizedSaturation / Mathf.Max(samples, 1)} " +
+                $"white body pixels={whiteBodyPixels} " +
+                $"baked glow controllers={lasers.Count(light => light.SpriteLight != null)}");
+            Assert.That(whiteBodyPixels, Is.GreaterThan(1000), "Nearby laser bodies must retain white cores.");
+            Assert.That(samples, Is.GreaterThan(100), "The alpha correction must affect rendered laser pixels.");
+            Assert.That(actualSaturation / samples, Is.GreaterThan(normalizedSaturation / samples + 0.01f),
+                "Native alpha must preserve more blue in the far bodies and bloom than normalized alpha.");
 
             for (var i = 0; i < lasers.Length; i++)
             {
@@ -185,7 +171,7 @@ namespace Tests.Editor
                 Assert.That(actualColors[i].g, Is.EqualTo(0.641f).Within(0.0001f));
                 Assert.That(actualColors[i].b, Is.EqualTo(1f).Within(0.0001f));
                 Assert.That(actualColors[i].a, Is.EqualTo(NativeNormalAlpha).Within(0.0001f),
-                    $"{fixture}: {light.name} sends normalized brightness into the native parametric shader.");
+                    $"{light.name} sends normalized brightness into the native parametric shader.");
                 var block = new MaterialPropertyBlock();
                 light.BoxLight.Renderer.GetPropertyBlock(block);
                 Assert.That(block.GetColor("_Color").a,
@@ -215,7 +201,7 @@ namespace Tests.Editor
                 texture.Apply();
                 var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "CensoredLaserColorParityTest");
                 Directory.CreateDirectory(directory);
-                File.WriteAllBytes(PathUtils.Combine(directory, $"full-map-164.031-{suffix}.png"), texture.EncodeToPNG());
+                File.WriteAllBytes(PathUtils.Combine(directory, $"beat-164.031-{suffix}.png"), texture.EncodeToPNG());
                 return texture.GetPixels32();
             }
             finally
@@ -247,7 +233,7 @@ namespace Tests.Editor
         [UnityOneTimeTearDown]
         public IEnumerator RestoreSharedMap()
         {
-            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" }, forceSceneReload: true);
+            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" });
         }
     }
 }

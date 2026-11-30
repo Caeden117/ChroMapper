@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ZLinq;
@@ -13,8 +13,9 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMInput.IModifyingSelectionActions
 {
-    public static HashSet<BaseObject> SelectedObjects = new();
-    public static HashSet<BaseObject> CopiedObjects = new();
+    // Equal enhancement instructions can be selected separately and edited in place.
+    public static HashSet<BaseObject> SelectedObjects = new(ReferenceIdentityComparer<BaseObject>.Instance);
+    public static HashSet<BaseObject> CopiedObjects = new(ReferenceIdentityComparer<BaseObject>.Instance);
 
     public static Action<BaseObject> OnObjectWasSelected;
     // Estimate for visible GLS groups. Their preview ghosts do not subscribe separately.
@@ -664,7 +665,7 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
                 selectedType |= (int)x.ObjectType;
                 return BeatmapFactory.Clone(x);
             })
-            .ToHashSet();
+            .ToHashSet(ReferenceIdentityComparer<BaseObject>.Instance);
 
         var glsMask = (int)ObjectType.GLSColor
             | (int)ObjectType.GLSRotation
@@ -1450,7 +1451,7 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
                                 .Count
                             - 1;
 
-                        var curLane = e.CustomLightID != null
+                        var curLane = e.CustomLightID is { Length: > 0 }
                             ? labels.LightIDToLane(e.Type, e.CustomLightID[0])
                             : -1;
                         var newLane = Math.Min(curLane + leftRight, max);
@@ -1495,13 +1496,12 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
 
                         e.Type = labels.LaneIdToEventType(modified);
 
-                        if (e.CustomLightID != null)
+                        if (e.CustomLightID is { Length: > 0 })
                         {
                             var editorID = labels.LightIDToLane(oldType, e.CustomLightID[0]);
                             e.CustomLightID = new[] { labels.LaneToLightID(e.Type, editorID) };
                         }
 
-                        if (e.CustomLightID is { Length: 0 }) e.CustomLightID = null;
                     }
 
                     if (original.CustomData?.Count <= 0) original.CustomData = null;

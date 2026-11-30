@@ -39,7 +39,7 @@ namespace Tests.Editor
             Application.dataPath,
             "Tests",
             "Fixtures",
-            "WorldCavesInEnvironmentEssence.json");
+            "WorldCavesRingRotationFixture.json");
 
         protected override IEnumerator OnMapLoaded()
         {
