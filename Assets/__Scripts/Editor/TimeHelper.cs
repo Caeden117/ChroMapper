@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
@@ -9,8 +9,10 @@ public class TimeHelper : MonoBehaviour
     private static readonly int timeHelperOffsetId = Shader.PropertyToID("_TimeHelperOffset");
     private static readonly int timeId = Shader.PropertyToID("_Time");
 
-    // A 90 Hz headset cadence gives preview callbacks one stable clock across editor frame rates.
-    private const float PreviewCallbackRate = 90f;
+    // Use a 90 Hz song-time clock for preview callbacks and seek replay across editor frame rates.
+    public const float PreviewCallbackRate = 90f;
+    // Gameplay reads the pose from the previous render. Use a separate 120 Hz interval for those samples.
+    internal const float GameplayRenderSampleInterval = 1f / 120f;
     // Keeping the integer render index authoritative prevents repeated float additions from
     // drifting callback and rendered-state boundaries apart on long maps.
     private const float PreviewBoundaryTolerance = 0.00001f;
@@ -117,4 +119,7 @@ public class TimeHelper : MonoBehaviour
     // clocks cannot independently round opposite ways at an exact 90 Hz boundary.
     public static float GetPreviewCallbackSeconds(float songSeconds) =>
         GetPreviewRenderIndex(songSeconds) / PreviewCallbackRate;
+
+    public static float GetPreviousPreviewSeconds(float songSeconds) =>
+        (GetPreviewRenderIndex(songSeconds) - 1) / PreviewCallbackRate;
 }

@@ -99,7 +99,7 @@ namespace Tests.Editor
         {
             LogAssert.Expect(
                 LogType.Error,
-                "Point for [Color] must have 4 numbers plus an optional time; got 4 and it was skipped. "
+                "Point for [Color] must have 5 numbers (4 values plus a time); got 4 and it was skipped. "
                     + "AnimateTrack at beat 0, track \"malformedTrack\". Property [color], point[0]");
             yield return LoadMapWithEvents(MalformedColorEvent());
 
@@ -133,6 +133,27 @@ namespace Tests.Editor
                 "The fixture binds one Root player track; the LeftHand-targeted event must be skipped because the editor has no hands.");
 
             yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator RootReassignmentDoesNotReplaceTheHeadCamera()
+        {
+            // "you" by Swifter (BeatSaver 43a1f) assigns both tracks at beat zero and animates the head.
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex(
+                "AssignPlayerToTrack uses both Root and Head.*Preview follows the Head track"));
+            yield return LoadMapWithEvents(
+                AssignPlayerToTrackEvent(0f, null),
+                AssignPlayerToTrackEvent(0f, "Head", "head"),
+                JSON.Parse(@"{
+                    ""b"": 70, ""t"": ""AnimateTrack"",
+                    ""d"": { ""track"": ""head"", ""position"": [0, 0.8, -4] }
+                }").AsObject,
+                AssignPlayerToTrackEvent(90f, null, "otherRoot"));
+
+            var camera = Object.FindAnyObjectByType<CameraManager>().PlayerCameraController;
+            var startingPosition = camera.GetPlayerHeadPosition(0f);
+            Assert.That(camera.GetPlayerHeadPosition(92f).z, Is.EqualTo(startingPosition.z - 4f).Within(0.001f));
+            Assert.That(camera.GetPlayerHeadPosition(0f), Is.EqualTo(startingPosition));
         }
 
         private static JSONObject InteractableEvent() => new()
@@ -171,11 +192,11 @@ namespace Tests.Editor
             }
         };
 
-        private static JSONObject AssignPlayerToTrackEvent(float beat, string target)
+        private static JSONObject AssignPlayerToTrackEvent(float beat, string target, string track = PlayerTrackName)
         {
             var data = new JSONObject
             {
-                ["track"] = PlayerTrackName
+                ["track"] = track
             };
             if (target != null)
             {

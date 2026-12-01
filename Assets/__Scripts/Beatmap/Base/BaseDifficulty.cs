@@ -204,13 +204,18 @@ namespace Beatmap.Base
 
         public BaseBpmEvent FindLastBpmEventByJsonTime(float jsonTime, bool inclusive = false)
         {
-            for (var index = BpmEvents.Count - 1; index >= 0; index--)
-            {
-                var evt = BpmEvents[index];
-                if (inclusive ? evt.JsonTime <= jsonTime : evt.JsonTime < jsonTime) return evt;
-            }
+            var events = BpmEvents.AsSpan();
+            if (events.IsEmpty)
+                return null;
 
-            return null;
+            var last = events[^1];
+            if (inclusive ? last.JsonTime <= jsonTime : last.JsonTime < jsonTime)
+                return last;
+
+            var end = inclusive
+                ? events.UpperBoundBy(jsonTime, static evt => evt.JsonTime)
+                : events.LowerBoundBy(jsonTime, static evt => evt.JsonTime);
+            return end > 0 ? events[end - 1] : null;
         }
 
         public BaseBpmEvent FindLastBpmEventBySongBpmTime(float songBpmTime, bool inclusive = false)

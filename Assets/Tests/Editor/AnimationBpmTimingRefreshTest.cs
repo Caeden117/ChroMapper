@@ -270,7 +270,7 @@ namespace Tests.Editor
             StopPlayback();
             Object.FindAnyObjectByType<UIMode>().SetUIMode(UIModeType.Normal, false);
             Object.FindAnyObjectByType<CameraManager>().SelectCamera(CameraType.Editing);
-            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" }, forceSceneReload: true);
+            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" });
             TestUtils.CaptureCurrentMapAsSharedBaseline();
         }
     }

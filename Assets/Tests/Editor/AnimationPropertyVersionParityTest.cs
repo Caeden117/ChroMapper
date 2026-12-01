@@ -15,6 +15,76 @@ namespace Tests.Editor
 {
     public class AnimationPropertyVersionParityTest : PreviewWorkflowTestBase
     {
+        private static readonly string[] MultiPathCases = { "2:Inherited", "3:Inherited", "2:Local", "3:Local" };
+
+        [UnityTest]
+        public IEnumerator MultiTrackPathsComposeUnlessTheObjectOverridesTheProperty(
+            [ValueSource(nameof(MultiPathCases))] string scenario)
+        {
+            var parts = scenario.Split(':');
+            var version = int.Parse(parts[0]);
+            var local = parts[1] == "Local";
+            Settings.Instance.Animations = true;
+            var pathA = AnimationProperties(version);
+            pathA[Key(version, "track")] = "pathA";
+            pathA[Key(version, "definitePosition")] = JSON.Parse("[3,4,5]");
+            var pathB = pathA.Clone().AsObject;
+            pathB[Key(version, "track")] = "pathB";
+            var individual = local
+                ? AnimationProperties(version)
+                : null;
+            if (individual != null)
+                individual[Key(version, "definitePosition")] = JSON.Parse("[3,4,5]");
+
+            var noteData = Note(version, "pathA", individual);
+            noteData[Key(version, "customData")][Key(version, "track")] = JSON.Parse("[\"pathA\",\"pathB\"]");
+            var notes = new JSONArray();
+            notes.Add(noteData);
+            yield return Load(
+                version,
+                notes,
+                Event(version, "AssignPathAnimation", pathA),
+                Event(version, "AssignPathAnimation", pathB));
+            Object.FindAnyObjectByType<UIMode>().SetUIMode(UIModeType.Playing, false);
+            Object.FindAnyObjectByType<CameraManager>().SelectCamera(CameraType.Playing);
+            var clock = Object.FindAnyObjectByType<AudioTimeSyncController>();
+            clock.MoveToJsonTime(19f);
+            yield return null;
+            yield return null;
+            var note = Object.FindObjectsByType<NoteContainer>(FindObjectsSortMode.None).Single();
+            var animator = note.Animator;
+            animator.FlushPendingAnimations();
+            animator.UpdateAnimation();
+            var contributors = local ? 1 : 2;
+            var progress = (clock.CurrentSongBpmTime - note.NoteData.SpawnSongBpmTime)
+                / (2f * note.NoteData.HalfJumpDuration);
+            Assert.That(
+                animator.OffsetPosition.Get(),
+                Is.EqualTo(new Vector3(1, 2, 3) * (contributors * BeatmapConstant.LaneSize)));
+            Assert.That(
+                animator.WorldPosition.Get(),
+                Is.EqualTo(new Vector3(3, 4, 5) * (contributors * BeatmapConstant.LaneSize)));
+            var rotation = Quaternion.Euler(10, 20, 30);
+            var localRotation = Quaternion.Euler(30, 20, 10);
+            Assert.That(
+                Quaternion.Angle(animator.LocalRotation.Get(), local ? localRotation : localRotation * localRotation),
+                Is.LessThan(0.01f));
+            Assert.That(
+                animator.Scale.Get(),
+                Is.EqualTo(local ? new Vector3(2, 3, 4) : new Vector3(4, 9, 16)));
+            var color = new Color(0.2f, 0.3f, 0.4f, 0.5f);
+            Assert.That(
+                Vector4.Distance(animator.Colors.Get(), local ? color : color * color),
+                Is.LessThan(0.0001f));
+            Assert.That(animator.Opacity.Get(), Is.EqualTo(Mathf.Pow(0.6f, contributors)).Within(0.0001f));
+            Assert.That(animator.OpacityArrow.Get(), Is.EqualTo(Mathf.Pow(0.7f, contributors)).Within(0.0001f));
+            Assert.That(animator.Interactable.Get(), Is.EqualTo(Mathf.Pow(1f - progress, contributors)).Within(0.0001f));
+            animator.ApplyAnimation();
+            Assert.That(
+                Quaternion.Angle(animator.WorldTarget.localRotation, local ? rotation : rotation * rotation),
+                Is.LessThan(0.01f));
+        }
+
         [UnityTest]
         public IEnumerator LegacyTrackPropertiesMatchHeckAliases()
         {
@@ -78,7 +148,21 @@ namespace Tests.Editor
             {
                 var prefix = note.NoteData.CustomTrack.Value == "versionPath" ? "track_" : "";
                 var properties = note.Animator.AnimatedProperties;
-                CheckProperties(properties, version, prefix, atsc.CurrentSongBpmTime);
+                // Color paths keep one compiled contributor per track rather than a shared dictionary entry.
+                var colorProperty = properties.Values.OfType<AnimateProperty<Color>>().Single();
+                CheckProperties(properties, version, prefix, atsc.CurrentSongBpmTime, colorProperty);
+                Assert.That(note.ModelController.MpbController.Renderers, Is.Not.Empty);
+                var block = new MaterialPropertyBlock();
+                foreach (var renderer in note.ModelController.MpbController.Renderers)
+                {
+                    renderer.GetPropertyBlock(block);
+                    var color = block.GetColor("_Color");
+                    Assert.That(
+                        Vector3.Distance(new Vector3(color.r, color.g, color.b), new Vector3(0.2f, 0.3f, 0.4f)),
+                        Is.LessThan(0.0001f),
+                        $"V{version} authored color did not reach note renderer '{renderer.name}'.");
+                }
+
                 Assert.That(((AnimateProperty<Vector3>)properties[prefix + Key(version, "definitePosition")])
                     .GetLerpedValue(atsc.CurrentSongBpmTime), Is.EqualTo(new Vector3(3, 4, 5)));
             }
@@ -131,8 +215,12 @@ namespace Tests.Editor
             [Key(version, "interactable")] = JSON.Parse("[[1,0],[0,1]]")
         };
 
-        private static void CheckProperties(Dictionary<string, IAnimateProperty> properties, int version,
-            string prefix, float time)
+        private static void CheckProperties(
+            Dictionary<string, IAnimateProperty> properties,
+            int version,
+            string prefix,
+            float time,
+            AnimateProperty<Color> colorProperty = null)
         {
             var interactable = prefix + Key(version, "interactable");
             Assert.That(properties.ContainsKey(interactable), Is.True,
@@ -147,7 +235,8 @@ namespace Tests.Editor
                 .GetLerpedValue(time), Quaternion.Euler(30, 20, 10)), Is.LessThan(0.01f));
             Assert.That(((AnimateProperty<Vector3>)properties[prefix + Key(version, "scale")]).GetLerpedValue(time),
                 Is.EqualTo(new Vector3(2, 3, 4)));
-            Assert.That(((AnimateProperty<Color>)properties[prefix + Key(version, "color")]).GetLerpedValue(time),
+            Assert.That(
+                (colorProperty ?? (AnimateProperty<Color>)properties[prefix + Key(version, "color")]).GetLerpedValue(time),
                 Is.EqualTo(new Color(0.2f, 0.3f, 0.4f, 0.5f)));
             Assert.That(((AnimateProperty<float>)properties[prefix + Key(version, "dissolve")]).GetLerpedValue(time),
                 Is.EqualTo(0.6f));
@@ -210,7 +299,7 @@ namespace Tests.Editor
         {
             Object.FindAnyObjectByType<UIMode>().SetUIMode(UIModeType.Normal, false);
             Object.FindAnyObjectByType<CameraManager>().SelectCamera(CameraType.Editing);
-            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" }, forceSceneReload: true);
+            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" });
             TestUtils.CaptureCurrentMapAsSharedBaseline();
         }
     }
