@@ -125,15 +125,17 @@ namespace Tests.Editor
             Assert.That(failures, Is.Empty, string.Join("\n", failures));
         }
 
-        // The b225 fake pair (definitePosition [[0,0,12,0.5]]) must hold a fixed world position
-        // while fading: post-LateUpdate sampling pins z at 7.2 (12 x 0.6) under the ring tunnel
-        // and y at the resting lane height + slay225 offset. Regression for the track-parent
-        // jump y leaking into definite-position notes (fixed via Track.HoldDefinitePosition).
+        // The b225 fake pair holds a definite position while fading. Its 12-lane depth is local to the
+        // assigned parent track, and the rendered notes also inherit bruh1's two-meter translation.
+        // The track offset raises the notes without letting jump travel leak into the definite position.
         [UnityTest]
         public IEnumerator FirstFakePairHoldsDefinitePositionUnderRingsWhileFading()
         {
             yield return EnterPlayingFromBasicEventWorkspace();
 
+            const float definiteDepth = 12f * 0.6f;
+            const float parentDepth = 2f;
+            const float expectedWorldDepth = definiteDepth + parentDepth;
             var failures = new List<string>();
             // Baseline center.y captured at 219.5; definite-position notes must not drift while
             // fading in (Heck DefiniteNoteJump pins them at definite pos + internal offset).
@@ -172,7 +174,7 @@ namespace Tests.Editor
                     // SeekTo samples between Update() (track jump travel) and LateUpdate()
                     // (definite WorldPosition + Track.HoldDefinitePosition). Run LateUpdate once
                     // to align with the runtime end-of-frame phase; aggregator counts only, no Get().
-                    animator.LateUpdate();
+                    animator.ApplyAnimation();
                     var renderer = note.GetComponentsInChildren<MeshRenderer>(true)
                         .FirstOrDefault(r => r.enabled && r.gameObject.activeInHierarchy
                             && r.name == "CubeNoteSmooth_LOD0");
@@ -183,9 +185,18 @@ namespace Tests.Editor
                     }
                     var center = renderer.bounds.center;
                     centers.Add(center);
-                    if (Mathf.Abs(center.z - 7.2f) > 0.15f)
-                        failures.Add($"beat {beat}: fake@225 c{note.NoteData.Type} center z={center.z:F2}, " +
-                            "expected 7.2 (definitePosition z12 x 0.6).");
+                    var parentSpaceDepth = animator.AnimationTrack.transform.parent.InverseTransformPoint(center).z;
+                    if (Mathf.Abs(parentSpaceDepth - definiteDepth) > 0.15f)
+                    {
+                        failures.Add($"beat {beat}: fake@225 c{note.NoteData.Type} parent-space z={parentSpaceDepth:F2}, " +
+                            $"expected {definiteDepth:F2} (definitePosition z12 x 0.6).");
+                    }
+
+                    if (Mathf.Abs(center.z - expectedWorldDepth) > 0.15f)
+                    {
+                        failures.Add($"beat {beat}: fake@225 c{note.NoteData.Type} world z={center.z:F2}, " +
+                            $"expected {expectedWorldDepth:F2} (definite position plus bruh1's translation).");
+                    }
                     var expectedY = note.NoteData.GetPosition().y
                         + BeatmapConstant.YOffset + BeatmapConstant.PlayerYOffset
                         + 4f * BeatmapConstant.LaneSize;

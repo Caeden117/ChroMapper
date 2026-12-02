@@ -6,6 +6,7 @@ namespace Beatmap.Containers
 {
     public class ObstacleContainer : ObjectContainer
     {
+        internal const float AnimationZOffset = 0.25f;
         // Match the shipped obstacle prefab override, not the native constructor default.
         private const float addColorMultiplier = 0.2f;
         private const float coreLerpToWhiteFactor = 0.75f;
@@ -21,6 +22,11 @@ namespace Beatmap.Containers
         [SerializeField] public MeshRenderer CoreRenderer;
         [SerializeField] private Material simpleObstacle;
         [SerializeField] private Material distortObstacle;
+        [SerializeField] private Material flatPreviewObstacle;
+        [SerializeField] private Material editorOutline;
+        [SerializeField] private Material previewOutline;
+        [SerializeField] private MeshFilter outlineFilter;
+        [SerializeField] private Mesh previewOutlineMesh;
 
         [Header("Transform")] [SerializeField] public Transform CoreTransform;
         [SerializeField] public Transform OutlineTransform;
@@ -31,6 +37,8 @@ namespace Beatmap.Containers
         [SerializeField] private MeshRenderer outlineRenderer;
 
         public BaseObstacle ObstacleData;
+        private ScreenDisplacementRenderer displacementRenderer;
+        private Mesh editorOutlineMesh;
 
         public override BaseObject ObjectData
         {
@@ -43,6 +51,9 @@ namespace Beatmap.Containers
         // Prevent the wall selection box from scaling proportionally larger than the wall, unlike other outlined objects.
         public override void Setup()
         {
+            displacementRenderer = CoreRenderer.GetComponent<ScreenDisplacementRenderer>();
+            // The box-selection prefab has no outline filter; only the obstacle prefab wires one.
+            editorOutlineMesh = outlineFilter != null ? outlineFilter.sharedMesh : null;
             SelectionMpbController.Mpb.SetFloat(handleScaleId, 1f);
             SelectionMpbController.ApplyChanges();
         }
@@ -60,22 +71,36 @@ namespace Beatmap.Containers
 
         public void SwitchMaterial()
         {
-            CoreRenderer.sharedMaterial = UIMode.PreviewMode ? distortObstacle : simpleObstacle;
+            // Native ObstacleMaterialSetter falls back to ObstacleCoreLW when screen displacement is disabled.
+            CoreRenderer.sharedMaterial = !UIMode.PreviewMode ? simpleObstacle
+                : Animator.Context.ScreenDisplacementEnabled ? distortObstacle : flatPreviewObstacle;
+            displacementRenderer.RefreshMaterial();
+            outlineFilter.sharedMesh = UIMode.PreviewMode
+                ? previewOutlineMesh
+                : editorOutlineMesh;
+            // Editor frames use bounded transparency so overlapping decorative walls cannot add their colors indefinitely.
+            outlineRenderer.sharedMaterial = UIMode.PreviewMode
+                ? previewOutline
+                : editorOutline;
             MpbController.ApplyChanges();
         }
 
         public void SetColor(Color c)
         {
-            // Negative bloom alpha hides the frame in gameplay. Disable its renderer in preview to avoid
-            // white lines along distant water boundaries. (See the "water" wall edges on The 15 Sublimit for example)
-            outlineRenderer.enabled = !UIMode.PreviewMode || c.a >= 0f;
+            WriteColor(c);
+            UpdateMaterials();
+        }
+
+        internal void WriteColor(Color c)
+        {
+            // Native frames retain their RGB when signed alpha suppresses bloom, including HDR prism colors.
+            outlineRenderer.enabled = true;
             MpbController.Mpb.SetColor(ColorId, c);
             MpbController.Mpb.SetColor(tintColorId, Color.Lerp(c, Color.white, coreLerpToWhiteFactor));
 
             var addColor = c * addColorMultiplier;
             addColor.a = 0f;
             MpbController.Mpb.SetColor(addColorId, addColor);
-            UpdateMaterials();
         }
 
         public void SetScale(Vector3 scale)
@@ -86,12 +111,20 @@ namespace Beatmap.Containers
             var cubeOffset = scale / 2f;
             cubeOffset.x = 0f;
 
-            CoreTransform.localScale = scale - (Vector3.one * 0.01f);
+            var coreScale = scale - (Vector3.one * 0.01f);
+            var outlineScale = new Vector3(scale.x, Mathf.Max(scale.y, obstacleEdgeSize), scale.z);
+            if (!UIMode.PreviewMode)
+            {
+                // These editor shaders draw both cube faces. Positive scales preserve the same
+                // bounds while avoiding mirrored-transform breaks between instancing batches.
+                coreScale = new Vector3(Mathf.Abs(coreScale.x), Mathf.Abs(coreScale.y), Mathf.Abs(coreScale.z));
+                outlineScale = new Vector3(Mathf.Abs(outlineScale.x), Mathf.Abs(outlineScale.y), Mathf.Abs(outlineScale.z));
+            }
+            CoreTransform.localScale = coreScale;
             CoreTransform.localPosition = cubeOffset;
 
             // The cube adapter needs a visible envelope for native frame beams below their edge thickness.
-            OutlineTransform.localScale = new Vector3(
-                scale.x, Mathf.Max(scale.y, obstacleEdgeSize), scale.z);
+            OutlineTransform.localScale = outlineScale;
             OutlineTransform.localPosition = cubeOffset;
 
             MpbController.Mpb.SetVector(worldScaleId, OutlineTransform.localScale);
@@ -115,6 +148,7 @@ namespace Beatmap.Containers
         {
             if (ObstacleData.CustomSize != null
                 && ObstacleData.CustomSize.IsArray
+                && ObstacleData.CustomSize.Count > 2
                 && ObstacleData.CustomSize[2].IsNumber)
                 return ObstacleData.CustomSize[2].AsFloat * BeatmapConstant.LaneSize;
 
@@ -171,9 +205,10 @@ namespace Beatmap.Containers
         public override void UpdateGridPosition()
         {
             var localRotation = Vector3.zero;
+            // Match Track.UpdateSpawning's distance per beat so refreshing a retained wall cannot change its length.
             var length = GetLength(
                 UIMode.AnimationMode
-                    ? ObstacleData.HalfJumpDistance
+                    ? ObstacleData.HalfJumpDistance / ObstacleData.HalfJumpDuration
                     : EditorScaleController.EditorScale * BeatmapConstant.LaneSize);
 
             if (ObstacleData.CustomLocalRotation != null)
@@ -187,12 +222,16 @@ namespace Beatmap.Containers
             }
 
             // Enforce positive scale, offset our obstacles to match.
-            transform.localPosition = new Vector3(
-                0f,
-                BeatmapConstant.YOffset + BeatmapConstant.ObstacleYOffset,
-                (ObstacleData.SongBpmTime * EditorScaleController.EditorScale * BeatmapConstant.LaneSize)
-                + (length < 0f ? length : 0f)
-                + BeatmapConstant.ZOffset);
+            // Editor-scale changes redraw retained walls too. Their animation track already owns
+            // travel, so putting editor depth on the container would add that depth a second time.
+            transform.localPosition = UIMode.AnimationMode && Animator.AnimatedTrack
+                ? Vector3.zero
+                : new Vector3(
+                    0f,
+                    BeatmapConstant.YOffset + BeatmapConstant.ObstacleYOffset,
+                    (ObstacleData.SongBpmTime * EditorScaleController.EditorScale * BeatmapConstant.LaneSize)
+                    + (length < 0f ? length : 0f)
+                    + BeatmapConstant.ZOffset);
             Animator.LocalTarget.localPosition = ReadPosition();
             // Noodle "scale" resizes the visual child. Scaling the container root would also move
             // its coordinate-derived position.
@@ -216,8 +255,10 @@ namespace Beatmap.Containers
             }
         }
 
+        // Decorative walls usually have no rotation label. Leave their prefab text inactive
+        // so growing the wall pool does not subscribe thousands of unused TextMeshPro labels.
         public void SetIndicators(bool visible) =>
-            text.gameObject.SetActive(visible && Settings.Instance.DisplayNoteText);
+            text.gameObject.SetActive(visible && Settings.Instance.DisplayNoteText && ObstacleData.Rotation != 0);
     }
 
 }

@@ -56,7 +56,7 @@ public class ArcPlacement : BasePlacement<BaseArc, ArcContainer, ArcGridContaine
             foreach (var arcData in generatedObjects) ObjectContainerCollection.SpawnObject(arcData, false);
 
             SelectionController.DeselectAll();
-            SelectionController.SelectedObjects = new HashSet<BaseObject>(generatedObjects);
+            SelectionController.SelectedObjects.UnionWith(generatedObjects);
             SelectionController.NotifySelectionChanged();
             SelectionController.RefreshSelectionMaterial(false);
             BeatmapActionContainer.AddAction(

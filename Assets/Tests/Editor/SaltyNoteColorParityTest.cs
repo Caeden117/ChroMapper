@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Beatmap.Animations;
+using Beatmap.Info;
 using NUnit.Framework;
 using SimpleJSON;
 using Tests.Infrastructure;
@@ -15,7 +17,7 @@ namespace Tests.Editor
     // (original indices 116-220, tracks bass/seeman/dropL/dropR), the single authored
     // burstSlider (b176 c1 tb176.25 sc8 on dropR), the b0 AssignPathAnimation on
     // dropL/dropR (original index 2) and the nine b153-189 AnimateTrack events (original
-    // indices 364-372, including the six color events). baseNote0Color/baseNote1Color are
+    // indices 694-702, including the six color events). baseNote0Color/baseNote1Color are
     // live ColorScheme base providers, not named pointDefinitions. Fixture preserves authored
     // order; the user's Info.dat keeps EditingMode.BasicEvent so tests enter Playing from it.
     public class SaltyNoteColorParityTest : TestBase
@@ -29,8 +31,10 @@ namespace Tests.Editor
         private EditModeContext editMode;
         private EditingMode previousEditingMode;
         private bool editingModeChanged;
+        private AudioTimeSyncController captureClock;
+        private bool captureClockWasEnabled;
 
-        private static string FixturePath => Path.Combine(
+        private static string FixturePath => PathUtils.Combine(
             Application.dataPath,
             "Tests",
             "Fixtures",
@@ -61,6 +65,60 @@ namespace Tests.Editor
         protected override void CleanupTestObjects()
         {
         }
+
+        [UnityTest]
+        public IEnumerator CapturedFlashMatchesNativeNotesAndChain([Values(0, 1)] int capture)
+        {
+            var captures = JSON.Parse(File.ReadAllText(PathUtils.Combine(
+                Application.dataPath, "Tests", "Fixtures", "SaltyBeat176NativeExpectations.json")));
+            var expected = captures[capture];
+            yield return EnterPlayingFromBasicEventWorkspace();
+            captureClock = Object.FindAnyObjectByType<AudioTimeSyncController>();
+            captureClockWasEnabled = captureClock.enabled;
+            captureClock.enabled = false;
+            captureClock.SongAudioSource.Stop();
+            captureClock.MoveToTimeInSeconds(expected["previousRenderedSongSeconds"].AsFloat);
+            TestUtils.StartDeterministicPlaybackAtSongBpmTime(captureClock, captureClock.CurrentSongBpmTime);
+            TestUtils.AdvanceDeterministicPlaybackAtSongBpmTime(captureClock,
+                captureClock.GetBeatFromSeconds(expected["previousRenderedSongSeconds"].AsFloat));
+            TestUtils.AdvanceDeterministicPlaybackAtSongBpmTime(captureClock,
+                captureClock.GetBeatFromSeconds(expected["songSeconds"].AsFloat));
+            yield return null;
+            yield return null;
+
+            Assert.That(captureClock.CurrentJsonTime,
+                Is.EqualTo(expected["sourceBeat"].AsFloat).Within(0.0001f));
+            Assert.That(captureClock.PreviousFrameJsonTime,
+                Is.EqualTo(expected["previousSourceBeat"].AsFloat).Within(0.0001f));
+            var failures = new List<string>();
+            foreach (JSONNode note in expected["notes"].AsArray)
+            {
+                var raw = ReadColor(note["trackColor"]);
+                CheckTrackColor(failures, captureClock.CurrentJsonTime, note["track"], raw);
+                var container = Object.FindAnyObjectByType<NoteGridContainer>()
+                    .LoadedContainers.Values.OfType<Beatmap.Containers.NoteContainer>()
+                    .Single(candidate => candidate.NoteData.JsonTime == note["beat"].AsFloat
+                        && candidate.NoteData.CustomTrack?.Value == note["track"].Value);
+                var material = ReadColor(note["materialColor"]);
+                Assert.That(ColorMatches(container.ModelController.MpbController.Mpb.GetColor("_Color"), material),
+                    Is.True, $"{expected["capture"]}: {note["track"]} must match the captured native material RGBA.");
+                var block = new MaterialPropertyBlock();
+                container.ModelController.MpbController.Renderers[0].GetPropertyBlock(block);
+                Assert.That(ColorMatches(block.GetColor("_Color"), material), Is.True,
+                    $"{expected["capture"]}: {note["track"]} must publish the native RGBA to its renderer.");
+            }
+
+            var chain = expected["chain"];
+            var chainMaterial = ReadColor(chain["materialColor"]);
+            var right = expected["notes"][1];
+            Assert.That(ColorMatches(ReadColor(right["trackColor"]).WithAlpha(1f), chainMaterial), Is.True);
+            CheckChainColors(failures, captureClock.CurrentJsonTime, chain["beat"].AsFloat,
+                chain["track"], ReadColor(right["trackColor"]));
+            Assert.That(failures, Is.Empty, string.Join("\n", failures));
+        }
+
+        private static Color ReadColor(JSONNode color) =>
+            new(color[0].AsFloat, color[1].AsFloat, color[2].AsFloat, color[3].AsFloat);
 
         // User report: notes/chains on tracks `bass`, `dropL`, `dropR` between beats 161-195
         // should follow the authored track color animations (gray/black strobe at 176, base
@@ -94,7 +152,7 @@ namespace Tests.Editor
             Assert.That(failures, Is.Empty, string.Join("\n", failures));
         }
 
-        // Authored b176 events [367]/[368]: 0.125-beat .42/.2 gray -> clear strobe, repeat 6969.
+        // Authored b176 events [697]/[698]: 0.125-beat .42/.2 gray -> clear strobe, repeat 6969.
         // The b176 c1 burstSlider (tb=176.25, sc=8) on dropR must color every active chain node.
         // Single-point b177 base-note-color points restore the base color immediately.
         // Regression pin for the fixed repeat-overrun bug: the strobe's expanded repeats must die at
@@ -134,7 +192,7 @@ namespace Tests.Editor
             Assert.That(failures, Is.Empty, string.Join("\n", failures));
         }
 
-        // Authored b189 events [371]/[372]: 4-beat linear fade dropL clear->baseNote0Color,
+        // Authored b189 events [701]/[702]: 4-beat linear fade dropL clear->baseNote0Color,
         // dropR (0.2 gray)->baseNote1Color, finishing at b193.
         // Regression pin for the fixed reverse-seek staleness: a stopped scrub back before the first
         // color event must restore authored note colors, not keep the last animated clear.
@@ -275,9 +333,29 @@ namespace Tests.Editor
             && Mathf.Abs(actual.b - expected.b) <= 0.03f
             && Mathf.Abs(actual.a - expected.a) <= 0.03f;
 
+        private static void CheckTrackColor(List<string> failures, float beat, string track, Color expected)
+        {
+            if (beat < 176f)
+                return;
+
+            var manager = Object.FindAnyObjectByType<TracksManager>();
+            if (!manager.TryGetAnimationTrack(track, out var animator)
+                || !animator.AnimatedProperties.TryGetValue(AnimationPropertyKeys.ColorKey, out var property)
+                || property is not AnimateProperty<Color> colorProperty
+                || !colorProperty.TryGetEvaluatedValue(out var actual))
+            {
+                failures.Add($"beat {beat}: '{track}' has no evaluated track color.");
+                return;
+            }
+
+            if (!ColorMatches(actual, expected))
+                failures.Add($"beat {beat}: '{track}' raw track color={actual} expected={expected}.");
+        }
+
         private static void CheckNoteColor(
             List<string> failures, float beat, string track, int? type, Color expected)
         {
+            CheckTrackColor(failures, beat, track, expected);
             var note = NearestLoadedNote(track, beat, type);
             if (note == null)
             {
@@ -286,28 +364,20 @@ namespace Tests.Editor
                 return;
             }
 
+            var scheme = Object.FindAnyObjectByType<BeatmapRuntimeContext>().ColorScheme;
+            var baseColor = note.NoteData.Type == 0 ? scheme.LeftNoteColor : scheme.RightNoteColor;
+            // Chroma's previous-render RGB uses a fixed song-time sample. The note keeps its material alpha.
+            expected = GetRenderedTrackColor(track, baseColor).WithAlpha(1f);
             var modelMpb = note.ModelController.MpbController.Mpb.GetColor("_Color");
-            var containerMpb = note.MpbController.Mpb.GetColor("_Color");
             var renderers = note.ModelController.MpbController.Renderers;
             var rendererColor = (Color?)null;
-            string rendererColorText = "<none>";
             if (renderers != null && renderers.Count > 0)
             {
                 var block = new MaterialPropertyBlock();
                 renderers[0].GetPropertyBlock(block);
                 if (!block.isEmpty)
-                {
                     rendererColor = block.GetColor("_Color");
-                    rendererColorText = rendererColor.Value.ToString();
-                }
-                else
-                {
-                    rendererColorText = "<empty>";
-                }
             }
-            Debug.Log($"[SaltyDiag] beat {beat}: note JsonTime={note.NoteData.JsonTime} " +
-                $"track={track} type={note.NoteData.Type} modelMpb={modelMpb} " +
-                $"containerMpb={containerMpb} rendererMpb={rendererColorText} expected={expected}");
 
             if (!ColorMatches(modelMpb, expected))
                 failures.Add($"beat {beat}: '{track}' note JsonTime={note.NoteData.JsonTime} " +
@@ -320,6 +390,7 @@ namespace Tests.Editor
         private static void CheckChainColors(
             List<string> failures, float beat, float chainJsonTime, string track, Color expected)
         {
+            CheckTrackColor(failures, beat, track, expected);
             var chain = Object.FindAnyObjectByType<ChainGridContainer>()
                 .LoadedContainers.Values.OfType<Beatmap.Containers.ChainContainer>()
                 .FirstOrDefault(c => Mathf.Approximately(c.ChainData.JsonTime, chainJsonTime)
@@ -333,6 +404,15 @@ namespace Tests.Editor
                     $"not loaded (loaded chain times: {loaded}).");
                 return;
             }
+
+            var scheme = Object.FindAnyObjectByType<BeatmapRuntimeContext>().ColorScheme;
+            expected = GetRenderedTrackColor(track, scheme.RightNoteColor);
+            var sourceColor = chain.MpbController.Mpb.GetColor("_Color");
+            if (!ColorMatches(sourceColor, expected))
+                failures.Add($"beat {beat}: chain source color={sourceColor} expected={expected}.");
+
+            // Burst slices are native notes and retain the same material alpha as ordinary notes.
+            expected = expected.WithAlpha(1f);
 
             var active = chain.Nodes.Where(n => n.gameObject.activeSelf).ToList();
             if (active.Count < 7)
@@ -349,8 +429,27 @@ namespace Tests.Editor
                     failures.Add($"beat {beat}: chain node '{node.name}' _Color={color} " +
                         $"expected={expected}.");
             }
-            Debug.Log($"[SaltyDiag] beat {beat}: chain {chainJsonTime} '{track}' " +
-                $"activeNodes={active.Count} node0Color={active[0].ModelController.MpbController.Mpb.GetColor("_Color")} expected={expected}");
+        }
+
+        private static Color GetRenderedTrackColor(string track, Color baseColor)
+        {
+            var clock = Object.FindAnyObjectByType<AudioTimeSyncController>();
+            var map = BeatSaberSongContainer.Instance.Map;
+            var sampleBeat = (float)map.SongBpmTimeToJsonTime(
+                clock.GetBeatFromSeconds(clock.CurrentSeconds - 1f / 120f)).Value;
+            // Source events 697/698 alternate gray and clear every half of a 0.125-beat repeat until 177.
+            if (sampleBeat >= 176f && sampleBeat < 177f)
+            {
+                var gray = Mathf.Repeat(sampleBeat - 176f, 0.125f) < 0.0625f;
+                var value = track == "dropL" ? 0.2f : 0.42f;
+                return gray ? new Color(value, value, value, value) : Color.clear;
+            }
+            if (sampleBeat >= 189f && sampleBeat < 193f)
+            {
+                var start = track == "dropL" ? Color.clear : new Color(0.2f, 0.2f, 0.2f, 0.2f);
+                return Color.LerpUnclamped(start, baseColor, (sampleBeat - 189f) / 4f);
+            }
+            return baseColor;
         }
 
         private static IEnumerator SeekTo(float beat)
@@ -364,6 +463,13 @@ namespace Tests.Editor
         [UnityTearDown]
         public IEnumerator RestoreEditingMode()
         {
+            if (captureClock != null)
+            {
+                if (captureClock.IsPlaying)
+                    TestUtils.PauseDeterministicPlayback(captureClock);
+                captureClock.enabled = captureClockWasEnabled;
+                captureClock = null;
+            }
             if (uiMode != null)
                 uiMode.SetUIMode(UIModeType.Normal, false);
             if (cameraManager != null)
@@ -377,6 +483,7 @@ namespace Tests.Editor
                 editMode.EditingMode = previousEditingMode;
                 editingModeChanged = false;
             }
+
             yield break;
         }
     }

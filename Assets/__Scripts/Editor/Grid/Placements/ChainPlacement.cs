@@ -118,13 +118,6 @@ public class ChainPlacement : BasePlacement<BaseChain, ChainContainer, ChainGrid
             var deleted = new List<BaseObject>(removedTailNotes);
             deleted.AddRange(modifiedHeadOld);
 
-            var selectedBefore = new HashSet<BaseObject>(SelectionController.SelectedObjects);
-            var selectedAfter = new HashSet<BaseObject>(selectedBefore);
-            selectedAfter.UnionWith(spawned);
-            foreach (var obj in deleted) selectedAfter.Remove(obj);
-
-            var finalSelection = new HashSet<BaseObject>(generatedChains);
-
             SelectionController.DeselectAll();
 
             foreach (var obj in deleted)
@@ -137,7 +130,7 @@ public class ChainPlacement : BasePlacement<BaseChain, ChainContainer, ChainGrid
 
             BeatmapObjectContainerCollection.RefreshAllPools();
 
-            SelectionController.SelectedObjects = finalSelection;
+            SelectionController.SelectedObjects.UnionWith(generatedChains);
             SelectionController.NotifySelectionChanged();
             SelectionController.RefreshSelectionMaterial(false);
 
