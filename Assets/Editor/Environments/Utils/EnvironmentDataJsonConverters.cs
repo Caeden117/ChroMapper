@@ -1,5 +1,7 @@
 using System;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
 
 [JsonConverter(typeof(EventTypeJsonConverter))]
 public readonly struct EnvironmentEventType
@@ -143,4 +145,27 @@ public sealed class RotationStepTypeJsonConverter : JsonConverter<EnvironmentRot
 
     public override void WriteJson(JsonWriter writer, EnvironmentRotationStepType value, JsonSerializer serializer) =>
         writer.WriteValue(value.Value.ToString());
+}
+
+public sealed class RigidbodyStartupRotationConverter : JsonConverter<Quaternion>
+{
+    public override Quaternion ReadJson(
+        JsonReader reader,
+        Type objectType,
+        Quaternion existingValue,
+        bool hasExistingValue,
+        JsonSerializer serializer)
+    {
+        var rotation = JArray.Load(reader);
+        return rotation.Count switch
+        {
+            3 => Quaternion.Euler(rotation[0].Value<float>(), rotation[1].Value<float>(), rotation[2].Value<float>()),
+            4 => new Quaternion(rotation[0].Value<float>(), rotation[1].Value<float>(),
+                rotation[2].Value<float>(), rotation[3].Value<float>()),
+            _ => throw new JsonSerializationException("Expected three Euler angles or four quaternion components for Rigidbody startup rotation.")
+        };
+    }
+
+    public override void WriteJson(JsonWriter writer, Quaternion value, JsonSerializer serializer) =>
+        serializer.Serialize(writer, new[] { value.x, value.y, value.z, value.w });
 }

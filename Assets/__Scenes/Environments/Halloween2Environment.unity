@@ -151,6 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[7]Grave0
+  NativeTransformInstanceId: 1197492
 --- !u!23 &16593112
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -328,6 +329,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197532
 --- !u!114 &20686229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,6 +461,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197564
 --- !u!114 &24971697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -514,7 +517,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 27168056}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.059141126, y: -0.034318246, z: -0.027408542, w: -0.997283}
+  m_LocalRotation: {x: 0.039569035, y: -0.15362436, z: -0.03157521, w: 0.9868317}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -535,6 +538,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[1]SkeletonHand
     (11).[0]SkeletonHand
+  NativeTransformInstanceId: 1197752
 --- !u!114 &27168060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,6 +684,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13)
+  NativeTransformInstanceId: 1197372
 --- !u!114 &31046207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -764,6 +769,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting.[0]LightManager
+  NativeTransformInstanceId: 1197348
 --- !u!114 &31312160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -825,6 +831,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[68]Pumpkins.[0]PumpkinsMain
+  NativeTransformInstanceId: 1197886
 --- !u!114 &44997539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1026,6 +1033,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[50]GroundStone
     (51)
+  NativeTransformInstanceId: 1197182
 --- !u!1 &63955138
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,6 +1065,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[3]BakedReflectionProbe
+  NativeTransformInstanceId: 1197798
 --- !u!114 &63955140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1073,7 +1082,8 @@ MonoBehaviour:
   DownsampleByHalfCount: 1
   Size: {x: 200, y: 200, z: 200}
   Offset: {x: 0, y: 0, z: 0}
-  ReflectionProbeData: {fileID: 0}
+  ReflectionProbeData: {fileID: 11400000, guid: 0f5b28afdf6f49a493e6017c01aa1d7b,
+    type: 2}
 --- !u!4 &63955141
 Transform:
   m_ObjectHideFlags: 0
@@ -1121,6 +1131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[13]TombStone (7)
+  NativeTransformInstanceId: 1197514
 --- !u!23 &71791561
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1241,6 +1252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197660
 --- !u!114 &73792212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1405,6 +1417,7 @@ GameObject:
   m_Component:
   - component: {fileID: 87543200}
   - component: {fileID: 87543201}
+  - component: {fileID: 87543202}
   m_Layer: 0
   m_Name: SkeletonHand (6)
   m_TagString: Untagged
@@ -1442,6 +1455,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[0]SkeletonHand
     (6)
+  NativeTransformInstanceId: 1197848
+--- !u!114 &87543202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87543199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &97527956
 GameObject:
   m_ObjectHideFlags: 0
@@ -1547,6 +1575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[72]GroundStone
     (73)
+  NativeTransformInstanceId: 1197186
 --- !u!1 &107850296
 GameObject:
   m_ObjectHideFlags: 0
@@ -1599,6 +1628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting.[4]TopRight
+  NativeTransformInstanceId: 1197318
 --- !u!114 &107850311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1729,6 +1759,7 @@ GameObject:
   m_Component:
   - component: {fileID: 111234350}
   - component: {fileID: 111234351}
+  - component: {fileID: 111234352}
   m_Layer: 0
   m_Name: SkeletonHand (11)
   m_TagString: Untagged
@@ -1766,6 +1797,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[1]SkeletonHand
     (11)
+  NativeTransformInstanceId: 1197764
+--- !u!114 &111234352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111234349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &123756963
 GameObject:
   m_ObjectHideFlags: 0
@@ -1871,6 +1917,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[4]TreeCutout
     (3)
+  NativeTransformInstanceId: 1197790
 --- !u!1 &124303166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1976,6 +2023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197582
 --- !u!114 &124303172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2107,6 +2155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[6]TreeCutout
     (4)
+  NativeTransformInstanceId: 1197762
 --- !u!1 &139740551
 GameObject:
   m_ObjectHideFlags: 0
@@ -2212,6 +2261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[63]GroundStone
     (64)
+  NativeTransformInstanceId: 1197180
 --- !u!1 &145289742
 GameObject:
   m_ObjectHideFlags: 0
@@ -2270,6 +2320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft
+  NativeTransformInstanceId: 1197074
 --- !u!1 &153020808
 GameObject:
   m_ObjectHideFlags: 0
@@ -2375,6 +2426,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[70]GroundStone
     (71)
+  NativeTransformInstanceId: 1197064
+--- !u!1 &163376562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 163376564}
+  - component: {fileID: 163376563}
+  m_Layer: 0
+  m_Name: FloatFxGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &163376563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163376562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
+  effectEntries: []
+--- !u!4 &163376564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 163376562}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 988210108}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &184829845
 GameObject:
   m_ObjectHideFlags: 0
@@ -2423,6 +2520,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197716
 --- !u!114 &184829851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2625,6 +2723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197644
 --- !u!114 &189596175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2883,6 +2982,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[1]Fence (13)
+  NativeTransformInstanceId: 1197154
 --- !u!1 &217509870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2987,6 +3087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[12]Fence (24)
+  NativeTransformInstanceId: 1197258
 --- !u!1 &230295599
 GameObject:
   m_ObjectHideFlags: 0
@@ -3092,6 +3193,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[82]GroundStone
     (81)
+  NativeTransformInstanceId: 1197228
 --- !u!1 &240686786
 GameObject:
   m_ObjectHideFlags: 0
@@ -3197,6 +3299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[10]GroundStone
     (12)
+  NativeTransformInstanceId: 1197162
 --- !u!1 &243141437
 GameObject:
   m_ObjectHideFlags: 0
@@ -3243,6 +3346,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[0]BaseL
+  NativeTransformInstanceId: 1197458
 --- !u!1 &244744919
 GameObject:
   m_ObjectHideFlags: 0
@@ -3289,6 +3393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[0]BaseL
+  NativeTransformInstanceId: 1197474
 --- !u!1 &247480376
 GameObject:
   m_ObjectHideFlags: 0
@@ -3394,6 +3499,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[46]GroundStone
     (47)
+  NativeTransformInstanceId: 1197286
 --- !u!1 &252031661
 GameObject:
   m_ObjectHideFlags: 0
@@ -3499,6 +3605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[53]GroundStone
     (92)
+  NativeTransformInstanceId: 1197298
 --- !u!1 &252190353
 GameObject:
   m_ObjectHideFlags: 0
@@ -3604,6 +3711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197570
 --- !u!114 &252190359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3678,6 +3786,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197650
 --- !u!114 &254136546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3881,6 +3990,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23)
+  NativeTransformInstanceId: 1197390
 --- !u!114 &256719173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4024,6 +4134,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[13]GroundStone
     (15)
+  NativeTransformInstanceId: 1197072
 --- !u!1 &262456997
 GameObject:
   m_ObjectHideFlags: 0
@@ -4129,6 +4240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[28]GroundStone
     (30)
+  NativeTransformInstanceId: 1197240
 --- !u!1 &273903777
 GameObject:
   m_ObjectHideFlags: 0
@@ -4177,6 +4289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[43]Moon
+  NativeTransformInstanceId: 1197206
 --- !u!212 &273903782
 SpriteRenderer:
   serializedVersion: 2
@@ -4227,7 +4340,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 705c4bd64627e2c46a9c3ffa2443f333, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.75774294, g: 0.93736297, b: 1.245283, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -4309,6 +4422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197708
 --- !u!114 &274733018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4509,6 +4623,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[1]BaseR
+  NativeTransformInstanceId: 1197418
 --- !u!1 &280709976
 GameObject:
   m_ObjectHideFlags: 0
@@ -4614,6 +4729,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[1]GroundStone
     (2)
+  NativeTransformInstanceId: 1197112
 --- !u!1 &283773460
 GameObject:
   m_ObjectHideFlags: 0
@@ -4661,6 +4777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[69]Trees
+  NativeTransformInstanceId: 1197788
 --- !u!1 &286246875
 GameObject:
   m_ObjectHideFlags: 0
@@ -4766,6 +4883,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[55]GroundStone
     (56)
+  NativeTransformInstanceId: 1197320
 --- !u!1 &288228068
 GameObject:
   m_ObjectHideFlags: 0
@@ -4814,6 +4932,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197730
 --- !u!114 &288228074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5073,6 +5192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197594
 --- !u!114 &288601605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5204,6 +5324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[39]NeonTubeR.[1]BoxLight
+  NativeTransformInstanceId: 1197834
 --- !u!114 &294801120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5335,6 +5456,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[65]GroundStone
     (66)
+  NativeTransformInstanceId: 1197146
 --- !u!1 &300816827
 GameObject:
   m_ObjectHideFlags: 0
@@ -5393,6 +5515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight
+  NativeTransformInstanceId: 1197302
 --- !u!1 &302354677
 GameObject:
   m_ObjectHideFlags: 0
@@ -5497,6 +5620,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[6]Fence (10)
+  NativeTransformInstanceId: 1197100
 --- !u!1 &303017367
 GameObject:
   m_ObjectHideFlags: 0
@@ -5602,6 +5726,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[78]GroundStone
     (76)
+  NativeTransformInstanceId: 1197222
 --- !u!1 &310580542
 GameObject:
   m_ObjectHideFlags: 0
@@ -5634,6 +5759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[12]TombStone (4)
+  NativeTransformInstanceId: 1197512
 --- !u!23 &310580544
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5811,6 +5937,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[77]GroundStone
     (75)
+  NativeTransformInstanceId: 1197332
 --- !u!1 &329826440
 GameObject:
   m_ObjectHideFlags: 0
@@ -5860,6 +5987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20)
+  NativeTransformInstanceId: 1197374
 --- !u!114 &329826444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5898,6 +6026,51 @@ MonoBehaviour:
   RightEventType: 13
   SwitchEventType: -1
   Visual: {fileID: 329826444}
+--- !u!1 &330893481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 330893483}
+  - component: {fileID: 330893482}
+  m_Layer: 0
+  m_Name: LightColorGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &330893482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330893481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
+  effectEntries: []
+--- !u!4 &330893483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330893481}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 988210108}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &332548580
 GameObject:
   m_ObjectHideFlags: 0
@@ -6003,6 +6176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[71]GroundStone
     (72)
+  NativeTransformInstanceId: 1197144
 --- !u!1 &335324929
 GameObject:
   m_ObjectHideFlags: 0
@@ -6071,7 +6245,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 335324929}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -6134,6 +6308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel.[5]Laser.[0]BoxLight
+  NativeTransformInstanceId: 1197736
 --- !u!1 &347695158
 GameObject:
   m_ObjectHideFlags: 0
@@ -6181,6 +6356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[42]GateLight
+  NativeTransformInstanceId: 1197316
 --- !u!114 &347695163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6440,6 +6616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[61]GroundStone
     (62)
+  NativeTransformInstanceId: 1197262
 --- !u!1 &355540320
 GameObject:
   m_ObjectHideFlags: 0
@@ -6486,6 +6663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[1]BaseR
+  NativeTransformInstanceId: 1197408
 --- !u!1 &359785698
 GameObject:
   m_ObjectHideFlags: 0
@@ -6591,6 +6769,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[74]GroundStone
     (77)
+  NativeTransformInstanceId: 1197308
 --- !u!1 &362594992
 GameObject:
   m_ObjectHideFlags: 0
@@ -6696,6 +6875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197598
 --- !u!114 &362594998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6768,6 +6948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[0]BaseL
+  NativeTransformInstanceId: 1197478
 --- !u!1 &365547225
 GameObject:
   m_ObjectHideFlags: 0
@@ -6873,6 +7054,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[67]GroundStone
     (68)
+  NativeTransformInstanceId: 1197068
 --- !u!1 &367420725
 GameObject:
   m_ObjectHideFlags: 0
@@ -6977,6 +7159,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[11]Fence (23)
+  NativeTransformInstanceId: 1197076
 --- !u!1 &379315604
 GameObject:
   m_ObjectHideFlags: 0
@@ -7010,6 +7193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel.[5]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 1197738
 --- !u!114 &379315606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7017,7 +7201,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 379315604}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a71ca58c4d04ba89f300d604bb8a3c5, type: 3}
   m_Name: 
@@ -7042,7 +7226,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 379315604}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -7155,6 +7339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197704
 --- !u!114 &382727591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7357,6 +7542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[45]GlowLineL (6)
+  NativeTransformInstanceId: 1197160
 --- !u!114 &385915849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7559,6 +7745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197712
 --- !u!114 &390416955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7759,6 +7946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[0]BaseL
+  NativeTransformInstanceId: 1197464
 --- !u!1 &397817990
 GameObject:
   m_ObjectHideFlags: 0
@@ -7812,6 +8000,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper
+  NativeTransformInstanceId: 1197852
 --- !u!1 &403592137
 GameObject:
   m_ObjectHideFlags: 0
@@ -7860,6 +8049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197728
 --- !u!114 &403592143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8119,6 +8309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197566
 --- !u!114 &404813081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8250,6 +8441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197546
 --- !u!114 &406397202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8327,6 +8519,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[67]HauntedHouse.[0]HouseMain
+  NativeTransformInstanceId: 1197866
 --- !u!114 &410738789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8506,6 +8699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197710
 --- !u!114 &412683925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8706,6 +8900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[1]BaseR
+  NativeTransformInstanceId: 1197436
 --- !u!1 &422234089
 GameObject:
   m_ObjectHideFlags: 0
@@ -8811,6 +9006,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[13]TreeCutout
     (14)
+  NativeTransformInstanceId: 1197844
 --- !u!1 &446085742
 GameObject:
   m_ObjectHideFlags: 0
@@ -8859,6 +9055,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197734
 --- !u!114 &446085748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9118,6 +9315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[62]GroundStone
     (63)
+  NativeTransformInstanceId: 1197130
 --- !u!1 &455826626
 GameObject:
   m_ObjectHideFlags: 0
@@ -9164,6 +9362,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[1]BaseR
+  NativeTransformInstanceId: 1197412
 --- !u!1 &467501688
 GameObject:
   m_ObjectHideFlags: 0
@@ -9269,6 +9468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[16]TreeCutout
     (17)
+  NativeTransformInstanceId: 1197768
 --- !u!1 &478494105
 GameObject:
   m_ObjectHideFlags: 0
@@ -9302,6 +9502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[30]Bats
+  NativeTransformInstanceId: 1197860
 --- !u!199 &478494107
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -9458,7 +9659,7 @@ ParticleSystem:
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 2
-  randomSeed: 673689421
+  randomSeed: 1034837343
   InitialModule:
     serializedVersion: 3
     enabled: 1
@@ -14266,6 +14467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[44]GlowLineL (7).[1]BoxLight
+  NativeTransformInstanceId: 1197252
 --- !u!114 &485533729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14340,6 +14542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197732
 --- !u!114 &497602070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14598,6 +14801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[0]GrassCutout
+  NativeTransformInstanceId: 1197786
 --- !u!1 &508121445
 GameObject:
   m_ObjectHideFlags: 0
@@ -14703,6 +14907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197596
 --- !u!114 &508121451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14766,6 +14971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting.[5]Moon
+  NativeTransformInstanceId: 1197058
 --- !u!4 &529530949
 Transform:
   m_ObjectHideFlags: 0
@@ -15006,6 +15212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[5]GroundStone
     (7)
+  NativeTransformInstanceId: 1197140
 --- !u!1 &537470675
 GameObject:
   m_ObjectHideFlags: 0
@@ -15111,6 +15318,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197574
 --- !u!114 &537470681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15185,6 +15393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197642
 --- !u!114 &537586886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15385,6 +15594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[0]BaseL
+  NativeTransformInstanceId: 1197470
 --- !u!1 &551400125
 GameObject:
   m_ObjectHideFlags: 0
@@ -15417,6 +15627,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[17]TombStone (14)
+  NativeTransformInstanceId: 1197498
 --- !u!23 &551400127
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15594,6 +15805,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[1]TreeCutout
     (8)
+  NativeTransformInstanceId: 1197864
 --- !u!1 &554760459
 GameObject:
   m_ObjectHideFlags: 0
@@ -15643,6 +15855,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10)
+  NativeTransformInstanceId: 1197382
 --- !u!114 &554760463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15785,6 +15998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[0]Fence (4)
+  NativeTransformInstanceId: 1197282
 --- !u!1 &559346998
 GameObject:
   m_ObjectHideFlags: 0
@@ -15817,6 +16031,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[20]TombStone (21)
+  NativeTransformInstanceId: 1197508
 --- !u!23 &559347000
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15994,6 +16209,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[2]TreeCutout
     (1)
+  NativeTransformInstanceId: 1197876
 --- !u!1 &572706992
 GameObject:
   m_ObjectHideFlags: 0
@@ -16023,7 +16239,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 572706992}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.05073305, y: -0.08584747, z: -0.04574063, w: -0.9939639}
+  m_LocalRotation: {x: -0.005979493, y: -0.005908822, z: 0.00590889, w: 0.9999472}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -16044,6 +16260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[4]SkeletonHand
     (9).[0]SkeletonHand
+  NativeTransformInstanceId: 1197800
 --- !u!114 &572706996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16188,6 +16405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197656
 --- !u!114 &577749769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16447,6 +16665,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197588
 --- !u!114 &587429984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16505,6 +16724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[21]TombStone (22)
+  NativeTransformInstanceId: 1197516
 --- !u!23 &588666851
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16682,6 +16902,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[4]GroundStone
     (6)
+  NativeTransformInstanceId: 1197214
 --- !u!1 &601048771
 GameObject:
   m_ObjectHideFlags: 0
@@ -16787,6 +17008,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[17]GroundStone
     (19)
+  NativeTransformInstanceId: 1197086
 --- !u!1 &606433433
 GameObject:
   m_ObjectHideFlags: 0
@@ -16891,6 +17113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[12]Fence
+  NativeTransformInstanceId: 1197750
 --- !u!1 &608667375
 GameObject:
   m_ObjectHideFlags: 0
@@ -16996,6 +17219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[52]GroundStone
     (55)
+  NativeTransformInstanceId: 1197124
 --- !u!1 &611581702
 GameObject:
   m_ObjectHideFlags: 0
@@ -17044,6 +17268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197636
 --- !u!114 &611581707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17303,6 +17528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[90]GroundStone
     (89)
+  NativeTransformInstanceId: 1197226
 --- !u!1 &619179969
 GameObject:
   m_ObjectHideFlags: 0
@@ -17408,6 +17634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197562
 --- !u!114 &619179975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17482,6 +17709,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[43]Moon.[0]NeonTube
+  NativeTransformInstanceId: 1197202
 --- !u!114 &619627959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17741,6 +17969,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[39]GroundStone
     (40)
+  NativeTransformInstanceId: 1197116
 --- !u!1 &626410233
 GameObject:
   m_ObjectHideFlags: 0
@@ -17846,6 +18075,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197552
 --- !u!114 &626410239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17920,6 +18150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197720
 --- !u!114 &639524385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18106,6 +18337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[9]Grave0 (3)
+  NativeTransformInstanceId: 1197156
 --- !u!23 &646254143
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18226,6 +18458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197706
 --- !u!114 &649145373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18485,6 +18718,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[47]GroundStone
     (48)
+  NativeTransformInstanceId: 1197260
 --- !u!1 &663624403
 GameObject:
   m_ObjectHideFlags: 0
@@ -18534,6 +18768,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19)
+  NativeTransformInstanceId: 1197388
 --- !u!114 &663624407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18677,6 +18912,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.[1]HorizontCutout
     (1)
+  NativeTransformInstanceId: 1197858
 --- !u!1 &675085898
 GameObject:
   m_ObjectHideFlags: 0
@@ -18782,6 +19018,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[59]GroundStone
     (60)
+  NativeTransformInstanceId: 1197288
 --- !u!1 &679597636
 GameObject:
   m_ObjectHideFlags: 0
@@ -18828,6 +19065,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[0]BaseL
+  NativeTransformInstanceId: 1197476
 --- !u!1 &684147797
 GameObject:
   m_ObjectHideFlags: 0
@@ -18875,6 +19113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[68]Pumpkins.[1]PumpkinsLight
+  NativeTransformInstanceId: 1197808
 --- !u!23 &684147800
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19036,6 +19275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[4]Fence (8)
+  NativeTransformInstanceId: 1197338
 --- !u!1 &687574935
 GameObject:
   m_ObjectHideFlags: 0
@@ -19069,6 +19309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[32]BigSmokePS
+  NativeTransformInstanceId: 1197446
 --- !u!199 &687574937
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -24006,6 +24247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197584
 --- !u!114 &688502840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24137,6 +24379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197576
 --- !u!114 &691016849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24195,6 +24438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[11]TombStone (2)
+  NativeTransformInstanceId: 1197504
 --- !u!23 &695674076
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -24315,6 +24559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197666
 --- !u!114 &712606541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24517,6 +24762,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197648
 --- !u!114 &718815450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24776,6 +25022,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[34]GroundStone
     (36)
+  NativeTransformInstanceId: 1197266
 --- !u!1 &720028497
 GameObject:
   m_ObjectHideFlags: 0
@@ -24805,7 +25052,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 720028497}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.026726533, y: 0.07382869, z: 0.03363316, w: 0.9963452}
+  m_LocalRotation: {x: 0.1642552, y: 0.034786064, z: 0.008358344, w: 0.9857689}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -24826,6 +25073,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[0]SkeletonHand
     (6).[0]SkeletonHand
+  NativeTransformInstanceId: 1197814
 --- !u!114 &720028501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25027,6 +25275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[41]GroundStone
     (42)
+  NativeTransformInstanceId: 1197066
 --- !u!1 &758827804
 GameObject:
   m_ObjectHideFlags: 0
@@ -25062,6 +25311,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[6]SkeletonHand
     (10).[0]SkeletonHand
+  NativeTransformInstanceId: 1197782
 --- !u!4 &758827806
 Transform:
   m_ObjectHideFlags: 0
@@ -25070,7 +25320,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758827804}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.14788377, y: 0.030299038, z: 0.00761335, w: 0.98851126}
+  m_LocalRotation: {x: 0.056427553, y: -0.028281705, z: -0.025033543, w: -0.99769205}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -25278,6 +25528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[88]GroundStone
     (87)
+  NativeTransformInstanceId: 1197108
 --- !u!1 &762126332
 GameObject:
   m_ObjectHideFlags: 0
@@ -25324,6 +25575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[0]BaseL
+  NativeTransformInstanceId: 1197480
 --- !u!1 &762550258
 GameObject:
   m_ObjectHideFlags: 0
@@ -25429,6 +25681,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[36]GroundStone
     (37)
+  NativeTransformInstanceId: 1197232
 --- !u!1 &762676475
 GameObject:
   m_ObjectHideFlags: 0
@@ -25534,6 +25787,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[80]GroundStone
     (79)
+  NativeTransformInstanceId: 1197322
 --- !u!1 &763339697
 GameObject:
   m_ObjectHideFlags: 0
@@ -25580,6 +25834,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[0]BaseL
+  NativeTransformInstanceId: 1197472
 --- !u!1 &766629069
 GameObject:
   m_ObjectHideFlags: 0
@@ -25629,6 +25884,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8)
+  NativeTransformInstanceId: 1197376
 --- !u!114 &766629073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25771,6 +26027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[1]Fence (5)
+  NativeTransformInstanceId: 1197334
 --- !u!1 &780550944
 GameObject:
   m_ObjectHideFlags: 0
@@ -25819,6 +26076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197658
 --- !u!114 &780550949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26022,6 +26280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15)
+  NativeTransformInstanceId: 1197392
 --- !u!114 &790879531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26165,6 +26424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[84]GroundStone
     (83)
+  NativeTransformInstanceId: 1197168
 --- !u!1 &791550829
 GameObject:
   m_ObjectHideFlags: 0
@@ -26214,6 +26474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7)
+  NativeTransformInstanceId: 1197380
 --- !u!114 &791550833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26356,6 +26617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[10]Fence (2)
+  NativeTransformInstanceId: 1197188
 --- !u!1 &797357084
 GameObject:
   m_ObjectHideFlags: 0
@@ -26461,6 +26723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197548
 --- !u!114 &797357090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26592,6 +26855,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[30]GroundStone
     (32)
+  NativeTransformInstanceId: 1197082
+--- !u!1 &813058366
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 813058368}
+  - component: {fileID: 813058367}
+  m_Layer: 0
+  m_Name: LightTranslationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &813058367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813058366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
+  effectEntries: []
+--- !u!4 &813058368
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813058366}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 988210108}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &818185146
 GameObject:
   m_ObjectHideFlags: 0
@@ -26638,6 +26947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[1]BaseR
+  NativeTransformInstanceId: 1197426
 --- !u!1 &822028070
 GameObject:
   m_ObjectHideFlags: 0
@@ -26742,6 +27052,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[10]Fence (22)
+  NativeTransformInstanceId: 1197208
 --- !u!1 &825251664
 GameObject:
   m_ObjectHideFlags: 0
@@ -26790,6 +27101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197652
 --- !u!114 &825251669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27049,6 +27361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197572
 --- !u!114 &825366661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27107,6 +27420,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[18]TombStone (16)
+  NativeTransformInstanceId: 1197510
 --- !u!23 &828719665
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27212,6 +27526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.[5]HorizontCutout
     (3)
+  NativeTransformInstanceId: 1197884
 --- !u!23 &830174529
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27330,6 +27645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[1]BaseR
+  NativeTransformInstanceId: 1197406
 --- !u!1 &837735338
 GameObject:
   m_ObjectHideFlags: 0
@@ -27435,6 +27751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[87]GroundStone
     (86)
+  NativeTransformInstanceId: 1197178
 --- !u!1 &843470120
 GameObject:
   m_ObjectHideFlags: 0
@@ -27573,6 +27890,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones
+  NativeTransformInstanceId: 1197330
 --- !u!1 &849013602
 GameObject:
   m_ObjectHideFlags: 0
@@ -27678,6 +27996,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[86]GroundStone
     (85)
+  NativeTransformInstanceId: 1197122
 --- !u!1 &850559744
 GameObject:
   m_ObjectHideFlags: 0
@@ -27783,6 +28102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197550
 --- !u!114 &850559750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27841,6 +28161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[26]Grave1 (1)
+  NativeTransformInstanceId: 1197304
 --- !u!23 &852053757
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28018,6 +28339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197578
 --- !u!114 &860054550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28149,6 +28471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[6]GrassCutout
     (2)
+  NativeTransformInstanceId: 1197878
 --- !u!1 &873428327
 GameObject:
   m_ObjectHideFlags: 0
@@ -28254,6 +28577,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[8]GroundStone
     (10)
+  NativeTransformInstanceId: 1197192
 --- !u!1 &879172818
 GameObject:
   m_ObjectHideFlags: 0
@@ -28359,6 +28683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[18]GroundStone
     (20)
+  NativeTransformInstanceId: 1197216
 --- !u!1 &897894671
 GameObject:
   m_ObjectHideFlags: 0
@@ -28464,6 +28789,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[66]GroundStone
     (67)
+  NativeTransformInstanceId: 1197310
 --- !u!1 &900336537
 GameObject:
   m_ObjectHideFlags: 0
@@ -28569,6 +28895,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[16]GroundStone
     (18)
+  NativeTransformInstanceId: 1197312
 --- !u!1 &917413048
 GameObject:
   m_ObjectHideFlags: 0
@@ -28674,6 +29001,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[14]GroundStone
     (16)
+  NativeTransformInstanceId: 1197368
 --- !u!1 &917769429
 GameObject:
   m_ObjectHideFlags: 0
@@ -28706,6 +29034,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[16]TombStone (12)
+  NativeTransformInstanceId: 1197506
 --- !u!23 &917769431
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28882,6 +29211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[0]Fence (12)
+  NativeTransformInstanceId: 1197328
 --- !u!1 &931350830
 GameObject:
   m_ObjectHideFlags: 0
@@ -28930,6 +29260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[44]GlowLineL (7)
+  NativeTransformInstanceId: 1197242
 --- !u!114 &931350835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29117,6 +29448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[49]GroundFog
+  NativeTransformInstanceId: 1197256
 --- !u!23 &931726425
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29314,6 +29646,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[49]GroundStone
     (50)
+  NativeTransformInstanceId: 1197336
 --- !u!1 &964304582
 GameObject:
   m_ObjectHideFlags: 0
@@ -29419,6 +29752,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197592
 --- !u!114 &964304588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29477,6 +29811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[8]Grave0 (1)
+  NativeTransformInstanceId: 1197274
 --- !u!23 &975909748
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29654,6 +29989,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[15]GroundStone
     (17)
+  NativeTransformInstanceId: 1197290
 --- !u!1 &987528996
 GameObject:
   m_ObjectHideFlags: 0
@@ -29759,6 +30095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[1]GrassCutout
     (6)
+  NativeTransformInstanceId: 1197820
 --- !u!1 &988210105
 GameObject:
   m_ObjectHideFlags: 0
@@ -29793,6 +30130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment
+  NativeTransformInstanceId: 1197294
 --- !u!4 &988210108
 Transform:
   m_ObjectHideFlags: 0
@@ -29873,11 +30211,11 @@ Transform:
   - {fileID: 478494109}
   - {fileID: 2126971095}
   - {fileID: 687574939}
-  - {fileID: 1321079728}
-  - {fileID: 1053191999}
-  - {fileID: 1818088149}
-  - {fileID: 1741024423}
-  - {fileID: 1544917936}
+  - {fileID: 2097587737}
+  - {fileID: 330893483}
+  - {fileID: 1029979678}
+  - {fileID: 813058368}
+  - {fileID: 163376564}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &988210109
@@ -29893,13 +30231,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::EnvironmentDescriptor
   ID: Halloween2Environment
-  BasicEventEffectManager: {fileID: 1321079721}
-  LightColorGroupEffectManager: {fileID: 1053191998}
-  LightRotationGroupEffectManager: {fileID: 1818088148}
-  LightTranslationGroupEffectManager: {fileID: 1741024422}
-  FloatFxGroupEffectManager: {fileID: 1544917935}
+  BasicEventEffectManager: {fileID: 2097587730}
+  LightColorGroupEffectManager: {fileID: 330893482}
+  LightRotationGroupEffectManager: {fileID: 1029979677}
+  LightTranslationGroupEffectManager: {fileID: 813058367}
+  FloatFxGroupEffectManager: {fileID: 163376563}
   ColorSchemeProvider: {fileID: 988210111}
   SpectrogramDataProvider: {fileID: 988210110}
+  FakeMirrorSettings: {fileID: 0}
   SizeData:
     FloorType: 1
     CeilingType: 0
@@ -29910,6 +30249,7 @@ MonoBehaviour:
     StartY: -2
     Attenuation: 0.002
     AutoExposureLimit: 1000
+    NoteSpawnIntensity: 1
     LegacyAutoExposure: 0
     defaultsCaptured: 1
     defaultOffset: 0
@@ -29917,6 +30257,7 @@ MonoBehaviour:
     defaultStartY: -2
     defaultAttenuation: 0.002
     defaultAutoExposureLimit: 1000
+    defaultNoteSpawnIntensity: 1
     defaultLegacyAutoExposure: 0
   ChromaIDMarkers:
   - {fileID: 988210107}
@@ -30285,6 +30626,285 @@ MonoBehaviour:
   - {fileID: 335324934}
   - {fileID: 379315605}
   - {fileID: 687574936}
+  NativeSiblingCounts:
+  - ParentId: Halloween2Environment.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.
+    ChildCount: 74
+  - ParentId: Halloween2Environment.[0]Environment.[23]FencesLeft.
+    ChildCount: 13
+  - ParentId: Halloween2Environment.[0]Environment.[24]FencesRight.
+    ChildCount: 13
+  - ParentId: Halloween2Environment.[0]Environment.[28]GroundStones.
+    ChildCount: 93
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel.
+    ChildCount: 7
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel.[4]EnergyBarWrapper.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel.[5]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[1]LeftPanel.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[1]LeftPanel.[0]ComboPanel.
+    ChildCount: 4
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[1]LeftPanel.[0]ComboPanel.[1]ComboCanvas.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[1]LeftPanel.[1]ScoreCanvas.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.
+    ChildCount: 6
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.[3]TextOverlayPanelOutline1.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.[4]TextOverlayPanelOutline0.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.[5]TextPanel.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[1]Slider.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[1]Slider.[1]Handle
+      Slide Area.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[2]ProgressText.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[2]ProgressText.[0]Progress.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[2]ProgressText.[2]Duration.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[33]Crow (3).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[35]CoreLighting.
+    ChildCount: 6
+  - ParentId: Halloween2Environment.[0]Environment.[39]NeonTubeR.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[40]NeonTubeL.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[43]Moon.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[43]Moon.[0]NeonTube.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[44]GlowLineL (7).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[45]GlowLineL (6).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[46]GlowLineL (8).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[47]GlowLineL (9).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[5]PlayersPlace.
+    ChildCount: 4
+  - ParentId: Halloween2Environment.[0]Environment.[5]PlayersPlace.[1]SaberBurnMarksParticles.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[0]BaseL.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[1]BaseR.
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[67]HauntedHouse.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[68]Pumpkins.
+    ChildCount: 3
+  - ParentId: Halloween2Environment.[0]Environment.[69]Trees.
+    ChildCount: 2
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.
+    ChildCount: 7
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[0]SkeletonHand
+      (6).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[1]SkeletonHand
+      (11).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[2]SkeletonHand
+      (7).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[3]SkeletonHand
+      (8).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[4]SkeletonHand
+      (9).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[5]SkeletonHand
+      (12).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[70]SkeletonHands.[6]SkeletonHand
+      (10).
+    ChildCount: 1
+  - ParentId: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.
+    ChildCount: 20
+  - ParentId: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.
+    ChildCount: 6
+  - ParentId: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.
+    ChildCount: 8
 --- !u!114 &988210110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30429,6 +31049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197534
 --- !u!114 &991186284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30489,6 +31110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[69]Trees.[1]Spooky2_3DTrees
+  NativeTransformInstanceId: 1197520
 --- !u!4 &991780453
 Transform:
   m_ObjectHideFlags: 0
@@ -30646,6 +31268,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[0]BaseL
+  NativeTransformInstanceId: 1197452
 --- !u!1 &1005239600
 GameObject:
   m_ObjectHideFlags: 0
@@ -30750,6 +31373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[5]Fence (17)
+  NativeTransformInstanceId: 1197164
 --- !u!1 &1010744242
 GameObject:
   m_ObjectHideFlags: 0
@@ -30855,6 +31479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[54]GroundStone
     (93)
+  NativeTransformInstanceId: 1197098
 --- !u!1 &1016645689
 GameObject:
   m_ObjectHideFlags: 0
@@ -30887,6 +31512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[6]Ground
+  NativeTransformInstanceId: 1197190
 --- !u!23 &1016645691
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31063,6 +31689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[6]Fence (18)
+  NativeTransformInstanceId: 1197324
 --- !u!1 &1018719956
 GameObject:
   m_ObjectHideFlags: 0
@@ -31167,6 +31794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[8]Fence (20)
+  NativeTransformInstanceId: 1197200
 --- !u!1 &1022428164
 GameObject:
   m_ObjectHideFlags: 0
@@ -31215,6 +31843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[40]NeonTubeL
+  NativeTransformInstanceId: 1197824
 --- !u!114 &1022428169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31474,6 +32103,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[5]GrassCutout
     (5)
+  NativeTransformInstanceId: 1197528
+--- !u!1 &1029979676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1029979678}
+  - component: {fileID: 1029979677}
+  m_Layer: 0
+  m_Name: LightRotationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1029979677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029979676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
+  effectEntries: []
+--- !u!4 &1029979678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029979676}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 988210108}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1032455466
 GameObject:
   m_ObjectHideFlags: 0
@@ -31506,6 +32181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[5]PlayersPlace.[0]Feet
+  NativeTransformInstanceId: 1197440
 --- !u!114 &1032455468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31581,7 +32257,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4ed05fcb0e254124fb311dee1f7d099e, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.18943574, g: 0.23434074, b: 0.31132075, a: 0.25}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -31651,6 +32327,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[1]BaseR
+  NativeTransformInstanceId: 1197424
 --- !u!1 &1041628832
 GameObject:
   m_ObjectHideFlags: 0
@@ -31756,6 +32433,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[22]GroundStone
     (24)
+  NativeTransformInstanceId: 1197136
 --- !u!1 &1049883235
 GameObject:
   m_ObjectHideFlags: 0
@@ -31861,6 +32539,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[48]GroundStone
     (49)
+  NativeTransformInstanceId: 1197096
 --- !u!1 &1050707741
 GameObject:
   m_ObjectHideFlags: 0
@@ -31894,6 +32573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[7]GrassCutout
     (3)
+  NativeTransformInstanceId: 1197818
 --- !u!23 &1050707743
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31965,51 +32645,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 397817991}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1053191997
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1053191999}
-  - component: {fileID: 1053191998}
-  m_Layer: 0
-  m_Name: LightColorGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1053191998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053191997}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
-  effectEntries: []
---- !u!4 &1053191999
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1053191997}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 988210108}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1065015219
 GameObject:
@@ -32116,6 +32751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[91]GroundStone
     (90)
+  NativeTransformInstanceId: 1197132
 --- !u!1 &1075815788
 GameObject:
   m_ObjectHideFlags: 0
@@ -32221,6 +32857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[3]GroundStone
     (5)
+  NativeTransformInstanceId: 1197340
 --- !u!1 &1076807773
 GameObject:
   m_ObjectHideFlags: 0
@@ -32254,6 +32891,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[92]GroundStone
     (91)
+  NativeTransformInstanceId: 1197114
 --- !u!23 &1076807775
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32431,6 +33069,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[60]GroundStone
     (61)
+  NativeTransformInstanceId: 1197362
 --- !u!1 &1084009566
 GameObject:
   m_ObjectHideFlags: 0
@@ -32536,6 +33175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[15]TreeCutout
     (7)
+  NativeTransformInstanceId: 1197812
 --- !u!1 &1085798511
 GameObject:
   m_ObjectHideFlags: 0
@@ -32584,6 +33224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197718
 --- !u!114 &1085798517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32771,6 +33412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197586
 --- !u!23 &1106655654
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32917,6 +33559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[68]Pumpkins
+  NativeTransformInstanceId: 1197872
 --- !u!1 &1119730170
 GameObject:
   m_ObjectHideFlags: 0
@@ -32927,6 +33570,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1119730171}
   - component: {fileID: 1119730172}
+  - component: {fileID: 1119730173}
   m_Layer: 0
   m_Name: SkeletonHand (7)
   m_TagString: Untagged
@@ -32964,6 +33608,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[2]SkeletonHand
     (7)
+  NativeTransformInstanceId: 1197766
+--- !u!114 &1119730173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119730170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &1124180363
 GameObject:
   m_ObjectHideFlags: 0
@@ -33010,6 +33669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[0]BaseL
+  NativeTransformInstanceId: 1197466
 --- !u!1 &1138341336
 GameObject:
   m_ObjectHideFlags: 0
@@ -33039,7 +33699,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138341336}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.045027647, y: -0.042078476, z: 0.031871848, w: 0.9975902}
+  m_LocalRotation: {x: -0.0010140514, y: 0.104884304, z: 0.035253722, w: -0.9938589}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -33060,6 +33720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[5]SkeletonHand
     (12).[0]SkeletonHand
+  NativeTransformInstanceId: 1197778
 --- !u!114 &1138341340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33261,6 +33922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[40]GroundStone
     (41)
+  NativeTransformInstanceId: 1197354
 --- !u!1 &1147651168
 GameObject:
   m_ObjectHideFlags: 0
@@ -33365,6 +34027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[5]Fence (9)
+  NativeTransformInstanceId: 1197102
 --- !u!1 &1149124910
 GameObject:
   m_ObjectHideFlags: 0
@@ -33469,6 +34132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[7]Fence (19)
+  NativeTransformInstanceId: 1197118
 --- !u!1 &1155246679
 GameObject:
   m_ObjectHideFlags: 0
@@ -33573,6 +34237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[4]Fence (16)
+  NativeTransformInstanceId: 1197346
 --- !u!1 &1155820310
 GameObject:
   m_ObjectHideFlags: 0
@@ -33678,6 +34343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[89]GroundStone
     (88)
+  NativeTransformInstanceId: 1197234
 --- !u!1 &1158743425
 GameObject:
   m_ObjectHideFlags: 0
@@ -33783,6 +34449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[45]GlowLineL (6).[1]BoxLight
+  NativeTransformInstanceId: 1197152
 --- !u!114 &1158743431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33914,6 +34581,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[7]TreeCutout
     (9)
+  NativeTransformInstanceId: 1197796
 --- !u!1 &1206743377
 GameObject:
   m_ObjectHideFlags: 0
@@ -33964,6 +34632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[2]SkeletonHand
     (7).[0]SkeletonHand
+  NativeTransformInstanceId: 1197744
 --- !u!114 &1206743381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34165,6 +34834,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[47]GlowLineL (9).[1]BoxLight
+  NativeTransformInstanceId: 1197150
 --- !u!114 &1223193195
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34240,6 +34910,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18)
+  NativeTransformInstanceId: 1197386
 --- !u!114 &1231019232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34327,6 +34998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[65]RotatingLasersPair (22)
+  NativeTransformInstanceId: 1197398
 --- !u!114 &1237449295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34397,6 +35069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[14]TombStone (8)
+  NativeTransformInstanceId: 1197496
 --- !u!23 &1237477402
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34574,6 +35247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[11]TreeCutout
     (13)
+  NativeTransformInstanceId: 1197850
 --- !u!1 &1268362403
 GameObject:
   m_ObjectHideFlags: 0
@@ -34679,6 +35353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[51]GroundStone
     (54)
+  NativeTransformInstanceId: 1197350
 --- !u!1 &1280411820
 GameObject:
   m_ObjectHideFlags: 0
@@ -34784,6 +35459,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[11]GroundStone
     (13)
+  NativeTransformInstanceId: 1197224
 --- !u!1 &1287248922
 GameObject:
   m_ObjectHideFlags: 0
@@ -34889,6 +35565,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[24]GroundStone
     (26)
+  NativeTransformInstanceId: 1197092
 --- !u!1 &1296646508
 GameObject:
   m_ObjectHideFlags: 0
@@ -34994,6 +35671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.[2]HorizontCutout
     (4)
+  NativeTransformInstanceId: 1197484
 --- !u!1 &1303038879
 GameObject:
   m_ObjectHideFlags: 0
@@ -35026,6 +35704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[33]Crow (3).[0]Crow
+  NativeTransformInstanceId: 1197772
 --- !u!23 &1303038881
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35091,9 +35770,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1303038879}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.09843903, z: 0, w: 0.9951431}
+  m_LocalRotation: {x: 0, y: 0.04539256, z: 0, w: -0.99896926}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.0019602, z: 1}
+  m_LocalScale: {x: 1, y: 0.9780236, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1317212058}
@@ -35146,6 +35825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[39]NeonTubeR
+  NativeTransformInstanceId: 1197828
 --- !u!114 &1312128011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35348,6 +36028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[47]GlowLineL (9)
+  NativeTransformInstanceId: 1197120
 --- !u!114 &1313649302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35512,6 +36193,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1317212058}
   - component: {fileID: 1317212059}
+  - component: {fileID: 1317212060}
   m_Layer: 0
   m_Name: Crow (3)
   m_TagString: Untagged
@@ -35548,347 +36230,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[33]Crow (3)
---- !u!1 &1321079720
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1321079728}
-  - component: {fileID: 1321079721}
-  - component: {fileID: 1321079727}
-  - component: {fileID: 1321079726}
-  - component: {fileID: 1321079725}
-  - component: {fileID: 1321079724}
-  - component: {fileID: 1321079723}
-  - component: {fileID: 1321079722}
-  m_Layer: 0
-  m_Name: BasicEventEffectController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1321079721
+  NativeTransformInstanceId: 1197804
+--- !u!114 &1317212060
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
+  m_GameObject: {fileID: 1317212057}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Main::BasicEventEffectManager
-  effectEntries:
-  - Type: 5
-    Manager: {fileID: 1321079727}
-  - Type: 0
-    Manager: {fileID: 1321079726}
-  - Type: 1
-    Manager: {fileID: 1321079725}
-  - Type: 2
-    Manager: {fileID: 1321079724}
-  - Type: 3
-    Manager: {fileID: 1321079723}
-  - Type: 4
-    Manager: {fileID: 1321079722}
-  - Type: 12
-    Manager: {fileID: 31046208}
-  - Type: 13
-    Manager: {fileID: 31046208}
-  - Type: 12
-    Manager: {fileID: 1787970866}
-  - Type: 13
-    Manager: {fileID: 1787970866}
-  - Type: 12
-    Manager: {fileID: 791550834}
-  - Type: 13
-    Manager: {fileID: 791550834}
-  - Type: 12
-    Manager: {fileID: 766629074}
-  - Type: 13
-    Manager: {fileID: 766629074}
-  - Type: 12
-    Manager: {fileID: 2045316359}
-  - Type: 13
-    Manager: {fileID: 2045316359}
-  - Type: 12
-    Manager: {fileID: 554760464}
-  - Type: 13
-    Manager: {fileID: 554760464}
-  - Type: 12
-    Manager: {fileID: 1669657440}
-  - Type: 13
-    Manager: {fileID: 1669657440}
-  - Type: 12
-    Manager: {fileID: 1326540894}
-  - Type: 13
-    Manager: {fileID: 1326540894}
-  - Type: 12
-    Manager: {fileID: 790879532}
-  - Type: 13
-    Manager: {fileID: 790879532}
-  - Type: 12
-    Manager: {fileID: 1491993887}
-  - Type: 13
-    Manager: {fileID: 1491993887}
-  - Type: 12
-    Manager: {fileID: 2112637180}
-  - Type: 13
-    Manager: {fileID: 2112637180}
-  - Type: 12
-    Manager: {fileID: 1231019233}
-  - Type: 13
-    Manager: {fileID: 1231019233}
-  - Type: 12
-    Manager: {fileID: 663624408}
-  - Type: 13
-    Manager: {fileID: 663624408}
-  - Type: 12
-    Manager: {fileID: 329826445}
-  - Type: 13
-    Manager: {fileID: 329826445}
-  - Type: 12
-    Manager: {fileID: 1479681833}
-  - Type: 13
-    Manager: {fileID: 1479681833}
-  - Type: 12
-    Manager: {fileID: 1237449296}
-  - Type: 13
-    Manager: {fileID: 1237449296}
-  - Type: 12
-    Manager: {fileID: 256719174}
-  - Type: 13
-    Manager: {fileID: 256719174}
---- !u!114 &1321079722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 4
-  ColorBoostEffect: {fileID: 1321079727}
-  ColorSchemeProvider: {fileID: 988210111}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1032455468}
-  - {fileID: 1138341344}
-  - {fileID: 1779077664}
-  - {fileID: 758827812}
-  - {fileID: 1312128011}
-  - {fileID: 1022428169}
-  - {fileID: 991780459}
-  - {fileID: 410738789}
-  - {fileID: 1206743385}
-  - {fileID: 1971165982}
-  - {fileID: 44997543}
-  - {fileID: 27168064}
-  - {fileID: 1463981137}
-  - {fileID: 1623806307}
-  - {fileID: 572707000}
-  - {fileID: 720028505}
-  - {fileID: 107850313}
-  - {fileID: 347695163}
-  - {fileID: 1537598483}
-  - {fileID: 1971645812}
-  - {fileID: 529530957}
---- !u!114 &1321079723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 3
-  ColorBoostEffect: {fileID: 1321079727}
-  ColorSchemeProvider: {fileID: 988210111}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1779077665}
-  - {fileID: 1984094666}
-  - {fileID: 1971165983}
-  - {fileID: 73792212}
-  - {fileID: 1909572730}
-  - {fileID: 1435008461}
-  - {fileID: 712606541}
-  - {fileID: 1971367540}
-  - {fileID: 577749769}
-  - {fileID: 780550949}
-  - {fileID: 254136546}
-  - {fileID: 718815450}
-  - {fileID: 825251669}
-  - {fileID: 2033974932}
-  - {fileID: 611581707}
-  - {fileID: 1471509827}
-  - {fileID: 1567630655}
-  - {fileID: 537586886}
-  - {fileID: 189596175}
-  - {fileID: 2008671304}
-  - {fileID: 107850314}
-  - {fileID: 1537598484}
-  - {fileID: 1971645813}
-  - {fileID: 529530958}
---- !u!114 &1321079724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 2
-  ColorBoostEffect: {fileID: 1321079727}
-  ColorSchemeProvider: {fileID: 988210111}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1779077666}
-  - {fileID: 1346143916}
-  - {fileID: 1971165984}
-  - {fileID: 403592143}
-  - {fileID: 288228074}
-  - {fileID: 497602070}
-  - {fileID: 446085748}
-  - {fileID: 1732827172}
-  - {fileID: 1351442492}
-  - {fileID: 1947002027}
-  - {fileID: 184829851}
-  - {fileID: 639524385}
-  - {fileID: 1085798517}
-  - {fileID: 1928729912}
-  - {fileID: 382727591}
-  - {fileID: 649145373}
-  - {fileID: 274733018}
-  - {fileID: 412683925}
-  - {fileID: 390416955}
-  - {fileID: 1614885401}
-  - {fileID: 107850315}
-  - {fileID: 1537598485}
-  - {fileID: 1971645814}
-  - {fileID: 529530959}
---- !u!114 &1321079725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 1
-  ColorBoostEffect: {fileID: 1321079727}
-  ColorSchemeProvider: {fileID: 988210111}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1779077667}
-  - {fileID: 1862237254}
-  - {fileID: 1971165985}
-  - {fileID: 107850316}
-  - {fileID: 1537598486}
-  - {fileID: 1971645815}
-  - {fileID: 273903783}
-  - {fileID: 619627959}
-  - {fileID: 1525076360}
-  - {fileID: 529530960}
---- !u!114 &1321079726
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 0
-  ColorBoostEffect: {fileID: 1321079727}
-  ColorSchemeProvider: {fileID: 988210111}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1779077668}
-  - {fileID: 1971165986}
-  - {fileID: 107850317}
-  - {fileID: 1765672296}
-  - {fileID: 1537598487}
-  - {fileID: 1971645816}
-  - {fileID: 931350835}
-  - {fileID: 385915849}
-  - {fileID: 1313649302}
-  - {fileID: 529530961}
---- !u!114 &1321079727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ColorBoostEffect
-  Atsc: {fileID: 0}
-  ID: 5
-  ColorSchemeProvider: {fileID: 988210111}
-  Boost: 0
---- !u!4 &1321079728
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321079720}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 988210108}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: 9e38e941a1fe1c4438086e621cd11d2d, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &1326540889
 GameObject:
   m_ObjectHideFlags: 0
@@ -35938,6 +36294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14)
+  NativeTransformInstanceId: 1197384
 --- !u!114 &1326540893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36081,6 +36438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197554
 --- !u!114 &1331368142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36212,6 +36570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[19]TreeCutout
     (19)
+  NativeTransformInstanceId: 1197486
 --- !u!1 &1344444782
 GameObject:
   m_ObjectHideFlags: 0
@@ -36317,6 +36676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197538
 --- !u!114 &1344444788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36390,6 +36750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[36]NeonTubeL (1)
+  NativeTransformInstanceId: 1197822
 --- !u!114 &1346143916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36592,6 +36953,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197724
 --- !u!114 &1351442492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36851,6 +37213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197540
 --- !u!114 &1374914483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36909,6 +37272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[15]TombStone (9)
+  NativeTransformInstanceId: 1197502
 --- !u!23 &1387080794
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37086,6 +37450,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[38]GroundStone
     (4)
+  NativeTransformInstanceId: 1197090
 --- !u!1 &1404102190
 GameObject:
   m_ObjectHideFlags: 0
@@ -37191,6 +37556,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[64]GroundStone
     (65)
+  NativeTransformInstanceId: 1197094
 --- !u!1 &1415085938
 GameObject:
   m_ObjectHideFlags: 0
@@ -37296,6 +37662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[20]GroundStone
     (22)
+  NativeTransformInstanceId: 1197272
 --- !u!1 &1417560243
 GameObject:
   m_ObjectHideFlags: 0
@@ -37401,6 +37768,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197560
 --- !u!114 &1417560249
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37473,6 +37841,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[1]BaseR
+  NativeTransformInstanceId: 1197404
 --- !u!1 &1421670046
 GameObject:
   m_ObjectHideFlags: 0
@@ -37578,6 +37947,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[57]GroundStone
     (58)
+  NativeTransformInstanceId: 1197106
 --- !u!1 &1422037791
 GameObject:
   m_ObjectHideFlags: 0
@@ -37683,6 +38053,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197568
 --- !u!114 &1422037797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37814,6 +38185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[18]TreeCutout
     (12)
+  NativeTransformInstanceId: 1197856
 --- !u!1 &1423566468
 GameObject:
   m_ObjectHideFlags: 0
@@ -37918,6 +38290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[0]TreeCutout
+  NativeTransformInstanceId: 1197522
 --- !u!1 &1425405214
 GameObject:
   m_ObjectHideFlags: 0
@@ -38023,6 +38396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[81]GroundStone
     (80)
+  NativeTransformInstanceId: 1197358
 --- !u!1 &1430362876
 GameObject:
   m_ObjectHideFlags: 0
@@ -38128,6 +38502,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[85]GroundStone
     (84)
+  NativeTransformInstanceId: 1197172
 --- !u!1 &1434825931
 GameObject:
   m_ObjectHideFlags: 0
@@ -38160,6 +38535,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[25]Grave0 (2)
+  NativeTransformInstanceId: 1197060
 --- !u!23 &1434825933
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38280,6 +38656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197664
 --- !u!114 &1435008461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38466,6 +38843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[9]Fence (21)
+  NativeTransformInstanceId: 1197142
 --- !u!23 &1441420360
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38643,6 +39021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[21]GroundStone
     (23)
+  NativeTransformInstanceId: 1197184
 --- !u!1 &1460566048
 GameObject:
   m_ObjectHideFlags: 0
@@ -38748,6 +39127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[14]TreeCutout
     (5)
+  NativeTransformInstanceId: 1197882
 --- !u!1 &1463981129
 GameObject:
   m_ObjectHideFlags: 0
@@ -38777,7 +39157,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1463981129}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.047921743, y: -0.16730255, z: -0.034503963, w: 0.9841356}
+  m_LocalRotation: {x: 0.00080801075, y: 0.083347544, z: 0.013377775, w: -0.9964304}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -38798,6 +39178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[3]SkeletonHand
     (8).[0]SkeletonHand
+  NativeTransformInstanceId: 1197862
 --- !u!114 &1463981133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38942,6 +39323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197638
 --- !u!114 &1471509827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39145,6 +39527,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21)
+  NativeTransformInstanceId: 1197370
 --- !u!114 &1479681832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39229,6 +39612,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[1]BaseR
+  NativeTransformInstanceId: 1197430
 --- !u!1 &1487166062
 GameObject:
   m_ObjectHideFlags: 0
@@ -39294,6 +39678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper
+  NativeTransformInstanceId: 1197758
 --- !u!1 &1487898337
 GameObject:
   m_ObjectHideFlags: 0
@@ -39304,6 +39689,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1487898338}
   - component: {fileID: 1487898339}
+  - component: {fileID: 1487898340}
   m_Layer: 0
   m_Name: SkeletonHand (12)
   m_TagString: Untagged
@@ -39341,6 +39727,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[5]SkeletonHand
     (12)
+  NativeTransformInstanceId: 1197494
+--- !u!114 &1487898340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1487898337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &1491196599
 GameObject:
   m_ObjectHideFlags: 0
@@ -39373,6 +39774,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[9]Fence (1)
+  NativeTransformInstanceId: 1197128
 --- !u!23 &1491196601
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39494,6 +39896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16)
+  NativeTransformInstanceId: 1197400
 --- !u!114 &1491993886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39542,6 +39945,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1497075140}
   - component: {fileID: 1497075141}
+  - component: {fileID: 1497075142}
   m_Layer: 0
   m_Name: SkeletonHand (9)
   m_TagString: Untagged
@@ -39579,6 +39983,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[4]SkeletonHand
     (9)
+  NativeTransformInstanceId: 1197888
+--- !u!114 &1497075142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497075139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &1511045430
 GameObject:
   m_ObjectHideFlags: 0
@@ -39684,6 +40103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[40]NeonTubeL.[1]BoxLight
+  NativeTransformInstanceId: 1197836
 --- !u!114 &1511045436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39757,6 +40177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel.[5]Laser
+  NativeTransformInstanceId: 1197740
 --- !u!1 &1519801091
 GameObject:
   m_ObjectHideFlags: 0
@@ -39862,6 +40283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[44]GroundStone
     (45)
+  NativeTransformInstanceId: 1197236
 --- !u!1 &1524461487
 GameObject:
   m_ObjectHideFlags: 0
@@ -39967,6 +40389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[27]GroundStone
     (29)
+  NativeTransformInstanceId: 1197366
 --- !u!1 &1525076355
 GameObject:
   m_ObjectHideFlags: 0
@@ -40014,6 +40437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[48]NeonTubeC
+  NativeTransformInstanceId: 1197126
 --- !u!114 &1525076360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40214,6 +40638,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[1]BaseR
+  NativeTransformInstanceId: 1197428
 --- !u!1 &1535957498
 GameObject:
   m_ObjectHideFlags: 0
@@ -40319,6 +40744,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[35]GroundStone
     (38)
+  NativeTransformInstanceId: 1197292
 --- !u!1 &1537598466
 GameObject:
   m_ObjectHideFlags: 0
@@ -40371,6 +40797,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting.[3]TopLeft
+  NativeTransformInstanceId: 1197296
 --- !u!114 &1537598481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40491,51 +40918,6 @@ MonoBehaviour:
   Type: 0
   ID: 4
   Intensity: 0
---- !u!1 &1544917934
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1544917936}
-  - component: {fileID: 1544917935}
-  m_Layer: 0
-  m_Name: FloatFxGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1544917935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544917934}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
-  effectEntries: []
---- !u!4 &1544917936
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1544917934}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 988210108}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1547127344
 GameObject:
   m_ObjectHideFlags: 0
@@ -40641,6 +41023,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[76]GroundStone
     (53)
+  NativeTransformInstanceId: 1197248
 --- !u!1 &1566420365
 GameObject:
   m_ObjectHideFlags: 0
@@ -40746,6 +41129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[32]GroundStone
     (34)
+  NativeTransformInstanceId: 1197352
 --- !u!1 &1567630650
 GameObject:
   m_ObjectHideFlags: 0
@@ -40794,6 +41178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197640
 --- !u!114 &1567630655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41053,6 +41438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[8]TreeCutout
     (10)
+  NativeTransformInstanceId: 1197890
 --- !u!1 &1578020094
 GameObject:
   m_ObjectHideFlags: 0
@@ -41158,6 +41544,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[56]GroundStone
     (57)
+  NativeTransformInstanceId: 1197230
 --- !u!1 &1578888190
 GameObject:
   m_ObjectHideFlags: 0
@@ -41262,6 +41649,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[2]Fence (6)
+  NativeTransformInstanceId: 1197342
 --- !u!1 &1583361892
 GameObject:
   m_ObjectHideFlags: 0
@@ -41294,6 +41682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[22]TombStone (27)
+  NativeTransformInstanceId: 1197518
 --- !u!23 &1583361894
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -41471,6 +41860,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[4]GrassCutout
     (4)
+  NativeTransformInstanceId: 1197868
 --- !u!1 &1614885395
 GameObject:
   m_ObjectHideFlags: 0
@@ -41519,6 +41909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197714
 --- !u!114 &1614885401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41778,6 +42169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[31]GroundStone
     (33)
+  NativeTransformInstanceId: 1197134
 --- !u!1 &1621576999
 GameObject:
   m_ObjectHideFlags: 0
@@ -41882,6 +42274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[3]Fence (7)
+  NativeTransformInstanceId: 1197080
 --- !u!1 &1623806299
 GameObject:
   m_ObjectHideFlags: 0
@@ -41931,6 +42324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[69]Trees.[0]Spooky2_2DTrees
+  NativeTransformInstanceId: 1197854
 --- !u!114 &1623806303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42132,6 +42526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[43]GroundStone
     (44)
+  NativeTransformInstanceId: 1197306
 --- !u!1 &1641412583
 GameObject:
   m_ObjectHideFlags: 0
@@ -42237,6 +42632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[17]TreeCutout
     (18)
+  NativeTransformInstanceId: 1197780
 --- !u!1 &1645993376
 GameObject:
   m_ObjectHideFlags: 0
@@ -42341,6 +42737,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[2]Fence (14)
+  NativeTransformInstanceId: 1197070
 --- !u!1 &1669657435
 GameObject:
   m_ObjectHideFlags: 0
@@ -42390,6 +42787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11)
+  NativeTransformInstanceId: 1197378
 --- !u!114 &1669657439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42533,6 +42931,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[73]GroundStone
     (74)
+  NativeTransformInstanceId: 1197280
 --- !u!1 &1686708922
 GameObject:
   m_ObjectHideFlags: 0
@@ -42638,6 +43037,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[58]GroundStone
     (59)
+  NativeTransformInstanceId: 1197158
 --- !u!1 &1692249139
 GameObject:
   m_ObjectHideFlags: 0
@@ -42743,6 +43143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[3]GrassCutout
     (1)
+  NativeTransformInstanceId: 1197810
 --- !u!1 &1694613489
 GameObject:
   m_ObjectHideFlags: 0
@@ -42848,6 +43249,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[25]GroundStone
     (27)
+  NativeTransformInstanceId: 1197356
 --- !u!1 &1698561454
 GameObject:
   m_ObjectHideFlags: 0
@@ -42894,6 +43296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[1]BaseR
+  NativeTransformInstanceId: 1197410
 --- !u!1 &1703443563
 GameObject:
   m_ObjectHideFlags: 0
@@ -42999,6 +43402,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[73]GrassCutoutsWrapper.[2]GrassCutout
     (7)
+  NativeTransformInstanceId: 1197816
 --- !u!1 &1726884204
 GameObject:
   m_ObjectHideFlags: 0
@@ -43045,6 +43449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[1]BaseR
+  NativeTransformInstanceId: 1197420
 --- !u!1 &1732827166
 GameObject:
   m_ObjectHideFlags: 0
@@ -43093,6 +43498,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197722
 --- !u!114 &1732827172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43352,6 +43758,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[26]GroundStone
     (28)
+  NativeTransformInstanceId: 1197196
 --- !u!1 &1737431888
 GameObject:
   m_ObjectHideFlags: 0
@@ -43398,51 +43805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[31]NarrowGameHUD.[0]EnergyPanel
---- !u!1 &1741024421
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1741024423}
-  - component: {fileID: 1741024422}
-  m_Layer: 0
-  m_Name: LightTranslationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1741024422
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1741024421}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
-  effectEntries: []
---- !u!4 &1741024423
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1741024421}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 988210108}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 1199130
 --- !u!1 &1745295723
 GameObject:
   m_ObjectHideFlags: 0
@@ -43548,6 +43911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.[4]HorizontCutout
     (2)
+  NativeTransformInstanceId: 1197530
 --- !u!1 &1746808757
 GameObject:
   m_ObjectHideFlags: 0
@@ -43653,6 +44017,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[83]GroundStone
     (82)
+  NativeTransformInstanceId: 1197084
 --- !u!1 &1754211911
 GameObject:
   m_ObjectHideFlags: 0
@@ -43699,6 +44064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[0]BaseL
+  NativeTransformInstanceId: 1197448
 --- !u!1 &1765672291
 GameObject:
   m_ObjectHideFlags: 0
@@ -43747,6 +44113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[46]GlowLineL (8)
+  NativeTransformInstanceId: 1197314
 --- !u!114 &1765672296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44006,6 +44373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197542
 --- !u!114 &1766534903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44137,6 +44505,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[79]GroundStone
     (78)
+  NativeTransformInstanceId: 1197198
 --- !u!1 &1779077647
 GameObject:
   m_ObjectHideFlags: 0
@@ -44189,6 +44558,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting.[1]Gate
+  NativeTransformInstanceId: 1197870
 --- !u!114 &1779077662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44414,6 +44784,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[6]GroundStone
     (8)
+  NativeTransformInstanceId: 1197360
 --- !u!1 &1784645142
 GameObject:
   m_ObjectHideFlags: 0
@@ -44519,6 +44890,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[2]GroundStone
     (3)
+  NativeTransformInstanceId: 1197062
 --- !u!1 &1784747332
 GameObject:
   m_ObjectHideFlags: 0
@@ -44624,6 +44996,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[12]GroundStone
     (14)
+  NativeTransformInstanceId: 1197138
 --- !u!1 &1787970861
 GameObject:
   m_ObjectHideFlags: 0
@@ -44673,6 +45046,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12)
+  NativeTransformInstanceId: 1197402
 --- !u!114 &1787970865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44816,6 +45190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[5]TreeCutout
     (6)
+  NativeTransformInstanceId: 1197874
 --- !u!1 &1794756950
 GameObject:
   m_ObjectHideFlags: 0
@@ -44921,6 +45296,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[69]GroundStone
     (70)
+  NativeTransformInstanceId: 1197276
 --- !u!1 &1804383721
 GameObject:
   m_ObjectHideFlags: 0
@@ -44969,6 +45345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[5]PlayersPlace
+  NativeTransformInstanceId: 1197802
 --- !u!65 &1804383724
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -45095,6 +45472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.[3]HorizontCutout
     (5)
+  NativeTransformInstanceId: 1197770
 --- !u!1 &1810184324
 GameObject:
   m_ObjectHideFlags: 0
@@ -45200,51 +45578,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[68]GroundStone
     (69)
---- !u!1 &1818088147
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1818088149}
-  - component: {fileID: 1818088148}
-  m_Layer: 0
-  m_Name: LightRotationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1818088148
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1818088147}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
-  effectEntries: []
---- !u!4 &1818088149
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1818088147}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 988210108}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 1197300
 --- !u!1 &1822452716
 GameObject:
   m_ObjectHideFlags: 0
@@ -45350,6 +45684,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[33]GroundStone
     (35)
+  NativeTransformInstanceId: 1197210
 --- !u!1 &1831594012
 GameObject:
   m_ObjectHideFlags: 0
@@ -45396,6 +45731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[0]BaseL
+  NativeTransformInstanceId: 1197456
 --- !u!1 &1833634934
 GameObject:
   m_ObjectHideFlags: 0
@@ -45501,6 +45837,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[3]TreeCutout
     (2)
+  NativeTransformInstanceId: 1197784
 --- !u!1 &1836939763
 GameObject:
   m_ObjectHideFlags: 0
@@ -45606,6 +45943,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[42]GroundStone
     (43)
+  NativeTransformInstanceId: 1197250
 --- !u!1 &1846761718
 GameObject:
   m_ObjectHideFlags: 0
@@ -45711,6 +46049,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[12]TreeCutout
     (15)
+  NativeTransformInstanceId: 1197776
 --- !u!1 &1852428423
 GameObject:
   m_ObjectHideFlags: 0
@@ -45816,6 +46155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[7]GroundStone
     (9)
+  NativeTransformInstanceId: 1197246
 --- !u!1 &1856064400
 GameObject:
   m_ObjectHideFlags: 0
@@ -45848,6 +46188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[19]TombStone (18)
+  NativeTransformInstanceId: 1197500
 --- !u!23 &1856064402
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -45966,6 +46307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[55]RotatingLasersPair (10).[0]BaseL
+  NativeTransformInstanceId: 1197460
 --- !u!1 &1862237250
 GameObject:
   m_ObjectHideFlags: 0
@@ -46017,6 +46359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[67]HauntedHouse.[1]HouseRim
+  NativeTransformInstanceId: 1197792
 --- !u!114 &1862237254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46253,6 +46596,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[10]TreeCutout
     (11)
+  NativeTransformInstanceId: 1197756
 --- !u!1 &1880610863
 GameObject:
   m_ObjectHideFlags: 0
@@ -46299,6 +46643,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[1]BaseR
+  NativeTransformInstanceId: 1197422
 --- !u!1 &1882073655
 GameObject:
   m_ObjectHideFlags: 0
@@ -46345,6 +46690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[51]RotatingLasersPair (12).[1]BaseR
+  NativeTransformInstanceId: 1197434
 --- !u!1 &1889425703
 GameObject:
   m_ObjectHideFlags: 0
@@ -46450,6 +46796,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[29]GroundStone
     (31)
+  NativeTransformInstanceId: 1197264
 --- !u!1 &1890940748
 GameObject:
   m_ObjectHideFlags: 0
@@ -46502,6 +46849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands
+  NativeTransformInstanceId: 1197748
 --- !u!1 &1896870338
 GameObject:
   m_ObjectHideFlags: 0
@@ -46548,6 +46896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[64]RotatingLasersPair (21).[0]BaseL
+  NativeTransformInstanceId: 1197450
 --- !u!1 &1909572725
 GameObject:
   m_ObjectHideFlags: 0
@@ -46596,6 +46945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197662
 --- !u!114 &1909572730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46796,6 +47146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[53]RotatingLasersPair (8).[1]BaseR
+  NativeTransformInstanceId: 1197416
 --- !u!1 &1912531858
 GameObject:
   m_ObjectHideFlags: 0
@@ -46901,6 +47252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[43]Moon.[0]NeonTube.[0]BakedBloom
+  NativeTransformInstanceId: 1197110
 --- !u!114 &1912531864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46959,6 +47311,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[71]TreeCutoutsWrapper.[9]TreeCutout
     (16)
+  NativeTransformInstanceId: 1197490
 --- !u!23 &1912863366
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -47135,6 +47488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[24]FencesRight.[3]Fence (15)
+  NativeTransformInstanceId: 1197344
 --- !u!1 &1922213694
 GameObject:
   m_ObjectHideFlags: 0
@@ -47240,6 +47594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[0]GroundStone
     (1)
+  NativeTransformInstanceId: 1197278
 --- !u!1 &1925065020
 GameObject:
   m_ObjectHideFlags: 0
@@ -47345,6 +47700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[9]GroundStone
     (11)
+  NativeTransformInstanceId: 1197270
 --- !u!1 &1928729906
 GameObject:
   m_ObjectHideFlags: 0
@@ -47393,6 +47749,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197702
 --- !u!114 &1928729912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47593,6 +47950,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[0]BaseL
+  NativeTransformInstanceId: 1197468
 --- !u!1 &1940855620
 GameObject:
   m_ObjectHideFlags: 0
@@ -47625,6 +47983,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[10]Grave
+  NativeTransformInstanceId: 1197806
 --- !u!23 &1940855622
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -47801,6 +48160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[7]Fence (11)
+  NativeTransformInstanceId: 1197194
 --- !u!1 &1946065102
 GameObject:
   m_ObjectHideFlags: 0
@@ -47811,6 +48171,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1946065103}
   - component: {fileID: 1946065104}
+  - component: {fileID: 1946065105}
   m_Layer: 0
   m_Name: SkeletonHand (8)
   m_TagString: Untagged
@@ -47848,6 +48209,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[3]SkeletonHand
     (8)
+  NativeTransformInstanceId: 1197846
+--- !u!114 &1946065105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946065102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &1947002021
 GameObject:
   m_ObjectHideFlags: 0
@@ -47896,6 +48272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[50]RotatingLasersPair (13).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 1197726
 --- !u!114 &1947002027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48155,6 +48532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[58]RotatingLasersPair (15).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197558
 --- !u!114 &1955378801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48286,6 +48664,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197580
 --- !u!114 &1961307259
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48363,6 +48742,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper
+  NativeTransformInstanceId: 1197742
 --- !u!1 &1968938964
 GameObject:
   m_ObjectHideFlags: 0
@@ -48467,6 +48847,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[11]Fence (3)
+  NativeTransformInstanceId: 1197174
 --- !u!1 &1969761065
 GameObject:
   m_ObjectHideFlags: 0
@@ -48572,6 +48953,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[52]RotatingLasersPair (7).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197536
 --- !u!114 &1969761071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48634,6 +49016,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[2]LightmapLightWithIds
+  NativeTransformInstanceId: 1197794
 --- !u!114 &1971165980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48806,6 +49189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197654
 --- !u!114 &1971367540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49012,6 +49396,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting.[2]Top
+  NativeTransformInstanceId: 1197244
 --- !u!114 &1971645810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49183,6 +49568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[35]CoreLighting
+  NativeTransformInstanceId: 1197204
 --- !u!1 &1984094661
 GameObject:
   m_ObjectHideFlags: 0
@@ -49230,6 +49616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[41]NeonTubeR (1)
+  NativeTransformInstanceId: 1197826
 --- !u!114 &1984094666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49415,6 +49802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[5]PlayersPlace.[3]Collider
+  NativeTransformInstanceId: 1197774
 --- !u!4 &1984919545
 Transform:
   m_ObjectHideFlags: 0
@@ -49499,6 +49887,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[57]RotatingLasersPair (14).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197646
 --- !u!114 &2008671304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49757,6 +50146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[72]HorizontCutoutsWrapper.[0]HorizontCutout
+  NativeTransformInstanceId: 1197524
 --- !u!1 &2019699492
 GameObject:
   m_ObjectHideFlags: 0
@@ -49789,6 +50179,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[27]Grave
+  NativeTransformInstanceId: 1197254
 --- !u!23 &2019699494
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -49966,6 +50357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[62]RotatingLasersPair (19).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197590
 --- !u!114 &2027264568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50040,6 +50432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 1197634
 --- !u!114 &2033974932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50227,6 +50620,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[68]Pumpkins.[2]Bloom
+  NativeTransformInstanceId: 1197526
 --- !u!4 &2037969761
 Transform:
   m_ObjectHideFlags: 0
@@ -50269,7 +50663,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2037969759}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -50368,6 +50762,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[54]RotatingLasersPair (9)
+  NativeTransformInstanceId: 1197396
 --- !u!114 &2045316358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50511,6 +50906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[46]GlowLineL (8).[1]BoxLight
+  NativeTransformInstanceId: 1197170
 --- !u!114 &2054385496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50642,6 +51038,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[75]GroundStone
     (52)
+  NativeTransformInstanceId: 1197284
 --- !u!1 &2061696304
 GameObject:
   m_ObjectHideFlags: 0
@@ -50688,6 +51085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[1]BaseR
+  NativeTransformInstanceId: 1197414
 --- !u!1 &2066646275
 GameObject:
   m_ObjectHideFlags: 0
@@ -50793,6 +51191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[19]GroundStone
     (21)
+  NativeTransformInstanceId: 1197364
 --- !u!1 &2067244780
 GameObject:
   m_ObjectHideFlags: 0
@@ -50898,6 +51297,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[45]GroundStone
     (46)
+  NativeTransformInstanceId: 1197148
 --- !u!1 &2082610373
 GameObject:
   m_ObjectHideFlags: 0
@@ -51002,6 +51402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[23]FencesLeft.[8]Fence
+  NativeTransformInstanceId: 1197754
 --- !u!1 &2089314922
 GameObject:
   m_ObjectHideFlags: 0
@@ -51037,6 +51438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[67]HauntedHouse.[2]HouseWindows
+  NativeTransformInstanceId: 1197880
 --- !u!4 &2089314924
 Transform:
   m_ObjectHideFlags: 0
@@ -51208,6 +51610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[56]RotatingLasersPair (11).[0]BaseL
+  NativeTransformInstanceId: 1197454
 --- !u!1 &2096206930
 GameObject:
   m_ObjectHideFlags: 0
@@ -51218,6 +51621,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2096206931}
   - component: {fileID: 2096206932}
+  - component: {fileID: 2096206933}
   m_Layer: 0
   m_Name: SkeletonHand (10)
   m_TagString: Untagged
@@ -51255,6 +51659,372 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[70]SkeletonHands.[6]SkeletonHand
     (10)
+  NativeTransformInstanceId: 1197488
+--- !u!114 &2096206933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096206930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: e3bb6eada411dc34aa4e8f38d4d82ee2, type: 2}
+  PlaybackSpeed: 1
+--- !u!1 &2097587729
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2097587737}
+  - component: {fileID: 2097587730}
+  - component: {fileID: 2097587736}
+  - component: {fileID: 2097587735}
+  - component: {fileID: 2097587734}
+  - component: {fileID: 2097587733}
+  - component: {fileID: 2097587732}
+  - component: {fileID: 2097587731}
+  m_Layer: 0
+  m_Name: BasicEventEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2097587730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicEventEffectManager
+  effectEntries:
+  - Type: 5
+    Manager: {fileID: 2097587736}
+  - Type: 0
+    Manager: {fileID: 2097587735}
+  - Type: 1
+    Manager: {fileID: 2097587734}
+  - Type: 2
+    Manager: {fileID: 2097587733}
+  - Type: 3
+    Manager: {fileID: 2097587732}
+  - Type: 4
+    Manager: {fileID: 2097587731}
+  - Type: 12
+    Manager: {fileID: 31046208}
+  - Type: 13
+    Manager: {fileID: 31046208}
+  - Type: 12
+    Manager: {fileID: 1787970866}
+  - Type: 13
+    Manager: {fileID: 1787970866}
+  - Type: 12
+    Manager: {fileID: 791550834}
+  - Type: 13
+    Manager: {fileID: 791550834}
+  - Type: 12
+    Manager: {fileID: 766629074}
+  - Type: 13
+    Manager: {fileID: 766629074}
+  - Type: 12
+    Manager: {fileID: 2045316359}
+  - Type: 13
+    Manager: {fileID: 2045316359}
+  - Type: 12
+    Manager: {fileID: 554760464}
+  - Type: 13
+    Manager: {fileID: 554760464}
+  - Type: 12
+    Manager: {fileID: 1669657440}
+  - Type: 13
+    Manager: {fileID: 1669657440}
+  - Type: 12
+    Manager: {fileID: 1326540894}
+  - Type: 13
+    Manager: {fileID: 1326540894}
+  - Type: 12
+    Manager: {fileID: 790879532}
+  - Type: 13
+    Manager: {fileID: 790879532}
+  - Type: 12
+    Manager: {fileID: 1491993887}
+  - Type: 13
+    Manager: {fileID: 1491993887}
+  - Type: 12
+    Manager: {fileID: 2112637180}
+  - Type: 13
+    Manager: {fileID: 2112637180}
+  - Type: 12
+    Manager: {fileID: 1231019233}
+  - Type: 13
+    Manager: {fileID: 1231019233}
+  - Type: 12
+    Manager: {fileID: 663624408}
+  - Type: 13
+    Manager: {fileID: 663624408}
+  - Type: 12
+    Manager: {fileID: 329826445}
+  - Type: 13
+    Manager: {fileID: 329826445}
+  - Type: 12
+    Manager: {fileID: 1479681833}
+  - Type: 13
+    Manager: {fileID: 1479681833}
+  - Type: 12
+    Manager: {fileID: 1237449296}
+  - Type: 13
+    Manager: {fileID: 1237449296}
+  - Type: 12
+    Manager: {fileID: 256719174}
+  - Type: 13
+    Manager: {fileID: 256719174}
+--- !u!114 &2097587731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 4
+  ColorBoostEffect: {fileID: 2097587736}
+  ColorSchemeProvider: {fileID: 988210111}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1032455468}
+  - {fileID: 1138341344}
+  - {fileID: 1779077664}
+  - {fileID: 758827812}
+  - {fileID: 1312128011}
+  - {fileID: 1022428169}
+  - {fileID: 991780459}
+  - {fileID: 410738789}
+  - {fileID: 1206743385}
+  - {fileID: 1971165982}
+  - {fileID: 44997543}
+  - {fileID: 27168064}
+  - {fileID: 1463981137}
+  - {fileID: 1623806307}
+  - {fileID: 572707000}
+  - {fileID: 720028505}
+  - {fileID: 107850313}
+  - {fileID: 347695163}
+  - {fileID: 1537598483}
+  - {fileID: 1971645812}
+  - {fileID: 529530957}
+--- !u!114 &2097587732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 3
+  ColorBoostEffect: {fileID: 2097587736}
+  ColorSchemeProvider: {fileID: 988210111}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1779077665}
+  - {fileID: 1984094666}
+  - {fileID: 1971165983}
+  - {fileID: 73792212}
+  - {fileID: 1909572730}
+  - {fileID: 1435008461}
+  - {fileID: 712606541}
+  - {fileID: 1971367540}
+  - {fileID: 577749769}
+  - {fileID: 780550949}
+  - {fileID: 254136546}
+  - {fileID: 718815450}
+  - {fileID: 825251669}
+  - {fileID: 2033974932}
+  - {fileID: 611581707}
+  - {fileID: 1471509827}
+  - {fileID: 1567630655}
+  - {fileID: 537586886}
+  - {fileID: 189596175}
+  - {fileID: 2008671304}
+  - {fileID: 107850314}
+  - {fileID: 1537598484}
+  - {fileID: 1971645813}
+  - {fileID: 529530958}
+--- !u!114 &2097587733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 2
+  ColorBoostEffect: {fileID: 2097587736}
+  ColorSchemeProvider: {fileID: 988210111}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1779077666}
+  - {fileID: 1346143916}
+  - {fileID: 1971165984}
+  - {fileID: 403592143}
+  - {fileID: 288228074}
+  - {fileID: 497602070}
+  - {fileID: 446085748}
+  - {fileID: 1732827172}
+  - {fileID: 1351442492}
+  - {fileID: 1947002027}
+  - {fileID: 184829851}
+  - {fileID: 639524385}
+  - {fileID: 1085798517}
+  - {fileID: 1928729912}
+  - {fileID: 382727591}
+  - {fileID: 649145373}
+  - {fileID: 274733018}
+  - {fileID: 412683925}
+  - {fileID: 390416955}
+  - {fileID: 1614885401}
+  - {fileID: 107850315}
+  - {fileID: 1537598485}
+  - {fileID: 1971645814}
+  - {fileID: 529530959}
+--- !u!114 &2097587734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 1
+  ColorBoostEffect: {fileID: 2097587736}
+  ColorSchemeProvider: {fileID: 988210111}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1779077667}
+  - {fileID: 1862237254}
+  - {fileID: 1971165985}
+  - {fileID: 107850316}
+  - {fileID: 1537598486}
+  - {fileID: 1971645815}
+  - {fileID: 273903783}
+  - {fileID: 619627959}
+  - {fileID: 1525076360}
+  - {fileID: 529530960}
+--- !u!114 &2097587735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 0
+  ColorBoostEffect: {fileID: 2097587736}
+  ColorSchemeProvider: {fileID: 988210111}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1779077668}
+  - {fileID: 1971165986}
+  - {fileID: 107850317}
+  - {fileID: 1765672296}
+  - {fileID: 1537598487}
+  - {fileID: 1971645816}
+  - {fileID: 931350835}
+  - {fileID: 385915849}
+  - {fileID: 1313649302}
+  - {fileID: 529530961}
+--- !u!114 &2097587736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ColorBoostEffect
+  Atsc: {fileID: 0}
+  ID: 5
+  ColorSchemeProvider: {fileID: 988210111}
+  Boost: 0
+--- !u!4 &2097587737
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097587729}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 988210108}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2108191285
 GameObject:
   m_ObjectHideFlags: 0
@@ -51360,6 +52130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[23]GroundStone
     (25)
+  NativeTransformInstanceId: 1197176
 --- !u!1 &2112637175
 GameObject:
   m_ObjectHideFlags: 0
@@ -51409,6 +52180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[60]RotatingLasersPair (17)
+  NativeTransformInstanceId: 1197394
 --- !u!114 &2112637179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51552,6 +52324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[61]RotatingLasersPair (18).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197556
 --- !u!114 &2112748054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51624,6 +52397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[59]RotatingLasersPair (16).[1]BaseR
+  NativeTransformInstanceId: 1197432
 --- !u!1 &2123548449
 GameObject:
   m_ObjectHideFlags: 0
@@ -51672,6 +52446,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[67]HauntedHouse
+  NativeTransformInstanceId: 1197746
 --- !u!1 &2126971094
 GameObject:
   m_ObjectHideFlags: 0
@@ -51718,6 +52493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[31]NarrowGameHUD
+  NativeTransformInstanceId: 1197482
 --- !u!1 &2131171361
 GameObject:
   m_ObjectHideFlags: 0
@@ -51823,6 +52599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[63]RotatingLasersPair (20).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 1197544
 --- !u!114 &2131171367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51895,6 +52672,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[66]RotatingLasersPair (23).[0]BaseL
+  NativeTransformInstanceId: 1197462
 --- !u!1 &2141664184
 GameObject:
   m_ObjectHideFlags: 0
@@ -52000,6 +52778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: Halloween2Environment.[0]Environment.[28]GroundStones.[37]GroundStone
     (39)
+  NativeTransformInstanceId: 1197218
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

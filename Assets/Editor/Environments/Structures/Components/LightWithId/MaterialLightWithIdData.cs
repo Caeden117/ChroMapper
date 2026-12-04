@@ -7,6 +7,7 @@ public class MaterialLightWithIdData : EnvironmentComponentData<MaterialLightCon
 
     public float AlphaIntensity;
     public bool AlphaIntoColor;
+    public bool SetAlphaOnly;
     public bool SetColorOnly;
     public bool MultiplyColorWithAlpha;
     public bool MultiplyColor;
@@ -20,6 +21,7 @@ public class MaterialLightWithIdData : EnvironmentComponentData<MaterialLightCon
         comp.Renderer = self.GetComponent<Renderer>();
         comp.AlphaIntensity = AlphaIntensity;
         comp.AlphaIntoColor = AlphaIntoColor;
+        comp.SetAlphaOnly = SetAlphaOnly;
         comp.SetColorOnly = SetColorOnly;
         comp.MultiplyColorWithAlpha = MultiplyColorWithAlpha;
         comp.MultiplyColor = MultiplyColor;

@@ -119,51 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &19978094
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 19978096}
-  - component: {fileID: 19978095}
-  m_Layer: 0
-  m_Name: LightTranslationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &19978095
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 19978094}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
-  effectEntries: []
---- !u!4 &19978096
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 19978094}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928603996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &23571963
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,6 +166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[25]Tunnel (8)
+  NativeTransformInstanceId: 289970
 --- !u!1 &25761009
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,6 +179,7 @@ GameObject:
   - component: {fileID: 25761010}
   - component: {fileID: 25761013}
   - component: {fileID: 25761012}
+  - component: {fileID: 25761014}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -243,6 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[24]Tunnel (7).[1]Top
+  NativeTransformInstanceId: 289950
 --- !u!4 &25761011
 Transform:
   m_ObjectHideFlags: 0
@@ -315,6 +273,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 25761009}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &25761014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25761009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.051762667, y: 0.051762667, z: 0.8242163, w: 0.16859539}
 --- !u!1 &33404551
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,6 +299,11 @@ GameObject:
   - component: {fileID: 33404552}
   - component: {fileID: 33404557}
   - component: {fileID: 33404556}
+  - component: {fileID: 33404562}
+  - component: {fileID: 33404561}
+  - component: {fileID: 33404560}
+  - component: {fileID: 33404559}
+  - component: {fileID: 33404558}
   m_Layer: 0
   m_Name: DirectionalLight
   m_TagString: Untagged
@@ -347,6 +324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.[5]DirectionalLight
+  NativeTransformInstanceId: 289916
 --- !u!4 &33404555
 Transform:
   m_ObjectHideFlags: 0
@@ -374,7 +352,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91223d75253440e89fd903275062b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::DirectionalLightsController
-  LightIntensityData: []
+  LightIntensityData:
+  - {fileID: 33404562}
+  - {fileID: 33404561}
+  - {fileID: 33404560}
+  - {fileID: 33404559}
+  - {fileID: 33404558}
   Intensity: 1
   MaxIntensity: 1
   MultiplyColorByAlpha: 1
@@ -397,6 +380,86 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Intensity: 2.5
   Radius: 60
+--- !u!114 &33404558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33404551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 4
+  ID: 7
+  Intensity: 0.8
+--- !u!114 &33404559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33404551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 3
+  ID: 23
+  Intensity: 0.8
+--- !u!114 &33404560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33404551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 2
+  ID: 23
+  Intensity: 0.8
+--- !u!114 &33404561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33404551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 1
+  ID: 11
+  Intensity: 1
+--- !u!114 &33404562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33404551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 0
+  ID: 6
+  Intensity: 0.7
 --- !u!1 &35432672
 GameObject:
   m_ObjectHideFlags: 0
@@ -443,6 +506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[0]BaseL
+  NativeTransformInstanceId: 289722
 --- !u!1 &37670373
 GameObject:
   m_ObjectHideFlags: 0
@@ -474,6 +538,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[8]BakedReflectionProbe
+  NativeTransformInstanceId: 289930
 --- !u!114 &37670375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490,7 +555,8 @@ MonoBehaviour:
   DownsampleByHalfCount: 1
   Size: {x: 100, y: 5, z: 1000}
   Offset: {x: 0, y: 1.9, z: 0}
-  ReflectionProbeData: {fileID: 0}
+  ReflectionProbeData: {fileID: 11400000, guid: bd3177f9b3104226b6db8f7313551334,
+    type: 2}
 --- !u!4 &37670376
 Transform:
   m_ObjectHideFlags: 0
@@ -501,51 +567,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.5, z: 4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928603996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &38653987
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 38653989}
-  - component: {fileID: 38653988}
-  m_Layer: 0
-  m_Name: LightColorGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &38653988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 38653987}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
-  effectEntries: []
---- !u!4 &38653989
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 38653987}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -656,6 +677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289842
 --- !u!114 &38901275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -728,6 +750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[1]BaseR
+  NativeTransformInstanceId: 289870
 --- !u!1 &62366287
 GameObject:
   m_ObjectHideFlags: 0
@@ -833,6 +856,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289648
 --- !u!114 &62366293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -963,6 +987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289496
 --- !u!114 &64050946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1034,6 +1059,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.[6]Collider
+  NativeTransformInstanceId: 289976
 --- !u!65 &90472313
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1101,6 +1127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[1]BaseR
+  NativeTransformInstanceId: 289850
 --- !u!1 &99616534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150,6 +1177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289616
 --- !u!114 &99616539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1353,6 +1381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289618
 --- !u!114 &104347378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1556,6 +1585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289634
 --- !u!114 &108822945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1722,6 +1752,7 @@ GameObject:
   - component: {fileID: 114545797}
   - component: {fileID: 114545800}
   - component: {fileID: 114545799}
+  - component: {fileID: 114545801}
   m_Layer: 14
   m_Name: TunnelRings
   m_TagString: Untagged
@@ -1742,6 +1773,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[10]TunnelRings
+  NativeTransformInstanceId: 289912
 --- !u!4 &114545798
 Transform:
   m_ObjectHideFlags: 0
@@ -1814,6 +1846,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 114545796}
   m_Mesh: {fileID: -3242808696521743756, guid: bb01f48d27a5d7992b3ad092a1aea47e, type: 3}
+--- !u!114 &114545801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114545796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.22595538, y: 0.22595538, z: 0.4798559, w: -0.0045191078}
 --- !u!1 &115614580
 GameObject:
   m_ObjectHideFlags: 0
@@ -1860,6 +1906,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel
+  NativeTransformInstanceId: 290660
 --- !u!1 &121808953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1872,13 +1919,14 @@ GameObject:
   - component: {fileID: 121808954}
   - component: {fileID: 121808957}
   - component: {fileID: 121808956}
+  - component: {fileID: 121808958}
   m_Layer: 4
   m_Name: TrackMirrorSetDepth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &121808954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1892,6 +1940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[12]TrackMirror.[0]TrackMirrorSetDepth
+  NativeTransformInstanceId: 289416
 --- !u!4 &121808955
 Transform:
   m_ObjectHideFlags: 0
@@ -1964,6 +2013,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 121808953}
   m_Mesh: {fileID: 9216303011658573748, guid: 6e942f5fd6fca7029a073f24db41e41e, type: 3}
+--- !u!114 &121808958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121808953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847db27c0e6c4db7832272d080429147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::DisableWhenMirrorIsEnabled
+  Mirror: {fileID: 199329451}
+  hiddenByMirror: 0
 --- !u!1 &127003005
 GameObject:
   m_ObjectHideFlags: 0
@@ -2010,6 +2073,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[0]BaseL
+  NativeTransformInstanceId: 289720
 --- !u!1 &145177239
 GameObject:
   m_ObjectHideFlags: 0
@@ -2056,6 +2120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[1]BaseR
+  NativeTransformInstanceId: 289866
 --- !u!1 &157902845
 GameObject:
   m_ObjectHideFlags: 0
@@ -2103,6 +2168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[22]Tunnel (5)
+  NativeTransformInstanceId: 289960
 --- !u!1 &161522150
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,6 +2181,7 @@ GameObject:
   - component: {fileID: 161522152}
   - component: {fileID: 161522154}
   - component: {fileID: 161522153}
+  - component: {fileID: 161522155}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -2150,6 +2217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[17]Tunnel.[0]Floor
+  NativeTransformInstanceId: 289604
 --- !u!23 &161522153
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2207,6 +2275,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 161522150}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &161522155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161522150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.4096374, y: 0.4096374, z: -0.13521147, w: 0.2195084}
 --- !u!1 &187658377
 GameObject:
   m_ObjectHideFlags: 0
@@ -2253,6 +2335,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[1]BaseR
+  NativeTransformInstanceId: 289848
 --- !u!1 &197090931
 GameObject:
   m_ObjectHideFlags: 0
@@ -2304,6 +2387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace
+  NativeTransformInstanceId: 289514
 --- !u!65 &197090935
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2374,6 +2458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[12]TrackMirror
+  NativeTransformInstanceId: 289452
 --- !u!23 &199329449
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2494,6 +2579,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[1]BaseR
+  NativeTransformInstanceId: 289490
 --- !u!1 &205374920
 GameObject:
   m_ObjectHideFlags: 0
@@ -2542,6 +2628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[43]LaserFloor (4)
+  NativeTransformInstanceId: 289438
 --- !u!114 &205374925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2801,6 +2888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289828
 --- !u!114 &208115223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2932,6 +3020,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289656
 --- !u!114 &210648761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3006,6 +3095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289628
 --- !u!114 &234322523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3207,6 +3297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[26]Tunnel (9)
+  NativeTransformInstanceId: 289964
 --- !u!1 &241230486
 GameObject:
   m_ObjectHideFlags: 0
@@ -3312,6 +3403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289820
 --- !u!114 &241230492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3384,6 +3476,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[0]BaseL
+  NativeTransformInstanceId: 289738
 --- !u!1 &258900648
 GameObject:
   m_ObjectHideFlags: 0
@@ -3396,6 +3489,7 @@ GameObject:
   - component: {fileID: 258900650}
   - component: {fileID: 258900652}
   - component: {fileID: 258900651}
+  - component: {fileID: 258900653}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -3431,6 +3525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[23]Tunnel (6).[0]Floor
+  NativeTransformInstanceId: 289532
 --- !u!23 &258900651
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3488,6 +3583,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 258900648}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &258900653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258900648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.10163935, y: 0.10163935, z: -0.03354871, w: 0.8763249}
 --- !u!1 &263643322
 GameObject:
   m_ObjectHideFlags: 0
@@ -3593,6 +3702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289684
 --- !u!114 &263643328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3665,6 +3775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[1]BaseR
+  NativeTransformInstanceId: 289872
 --- !u!1 &303377755
 GameObject:
   m_ObjectHideFlags: 0
@@ -3714,6 +3825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289614
 --- !u!114 &303377760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3917,6 +4029,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289632
 --- !u!114 &303429672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4120,6 +4233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16)
+  NativeTransformInstanceId: 289880
 --- !u!114 &324041641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4207,6 +4321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289622
 --- !u!114 &342072830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4466,6 +4581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289814
 --- !u!114 &352456787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4597,6 +4713,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289808
 --- !u!114 &365005937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4668,6 +4785,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[0]BaseL
+  NativeTransformInstanceId: 289710
 --- !u!1 &374307260
 GameObject:
   m_ObjectHideFlags: 0
@@ -4701,6 +4819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[69]LaserTop (7).[0]BoxLight
+  NativeTransformInstanceId: 289564
 --- !u!23 &374307263
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4846,6 +4965,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[19]Tunnel (2)
+  NativeTransformInstanceId: 289966
 --- !u!1 &395847809
 GameObject:
   m_ObjectHideFlags: 0
@@ -4892,6 +5012,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[0]BaseL
+  NativeTransformInstanceId: 289714
 --- !u!1 &401220193
 GameObject:
   m_ObjectHideFlags: 0
@@ -4904,6 +5025,7 @@ GameObject:
   - component: {fileID: 401220195}
   - component: {fileID: 401220197}
   - component: {fileID: 401220196}
+  - component: {fileID: 401220198}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -4939,6 +5061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[26]Tunnel (9).[0]Floor
+  NativeTransformInstanceId: 289538
 --- !u!23 &401220196
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4996,6 +5119,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 401220193}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &401220198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401220193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.040039744, y: 0.040039744, z: 0.863737, w: 0.17446768}
 --- !u!1 &406911670
 GameObject:
   m_ObjectHideFlags: 0
@@ -5045,6 +5182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289754
 --- !u!114 &406911676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5304,6 +5442,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289788
 --- !u!114 &411870135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5362,6 +5501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[68]LaserTop (6).[0]BoxLight
+  NativeTransformInstanceId: 289556
 --- !u!23 &412812175
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5460,6 +5600,51 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
+--- !u!1 &415920384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 415920386}
+  - component: {fileID: 415920385}
+  m_Layer: 0
+  m_Name: LightColorGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &415920385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415920384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
+  effectEntries: []
+--- !u!4 &415920386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415920384}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1928603996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &426126829
 GameObject:
   m_ObjectHideFlags: 0
@@ -5565,6 +5750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289668
 --- !u!114 &426126835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5637,51 +5823,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[18]Tunnel (1)
---- !u!1 &436310679
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 436310681}
-  - component: {fileID: 436310680}
-  m_Layer: 0
-  m_Name: LightRotationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &436310680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 436310679}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
-  effectEntries: []
---- !u!4 &436310681
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 436310679}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928603996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 289962
 --- !u!1 &436508264
 GameObject:
   m_ObjectHideFlags: 0
@@ -5787,6 +5929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289702
 --- !u!114 &436508270
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5861,6 +6004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[41]LaserFloor (2)
+  NativeTransformInstanceId: 289436
 --- !u!114 &440451800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6061,6 +6205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[1]BaseR
+  NativeTransformInstanceId: 289860
 --- !u!1 &467992506
 GameObject:
   m_ObjectHideFlags: 0
@@ -6166,6 +6311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[43]LaserFloor (4).[0]BoxLight
+  NativeTransformInstanceId: 289474
 --- !u!114 &467992512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6238,6 +6384,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[0]BaseL
+  NativeTransformInstanceId: 289728
 --- !u!1 &488389139
 GameObject:
   m_ObjectHideFlags: 0
@@ -6285,6 +6432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[27]Tunnel (10)
+  NativeTransformInstanceId: 289968
 --- !u!1 &490991209
 GameObject:
   m_ObjectHideFlags: 0
@@ -6321,6 +6469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[7]BSBakedLightingLightWithIds
+  NativeTransformInstanceId: 289920
 --- !u!114 &490991216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6457,6 +6606,11 @@ GameObject:
   - component: {fileID: 492864041}
   - component: {fileID: 492864043}
   - component: {fileID: 492864042}
+  - component: {fileID: 492864048}
+  - component: {fileID: 492864047}
+  - component: {fileID: 492864046}
+  - component: {fileID: 492864045}
+  - component: {fileID: 492864044}
   m_Layer: 0
   m_Name: DirectionalLight
   m_TagString: Untagged
@@ -6492,6 +6646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.[1]DirectionalLight
+  NativeTransformInstanceId: 289480
 --- !u!114 &492864042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6504,7 +6659,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91223d75253440e89fd903275062b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::DirectionalLightsController
-  LightIntensityData: []
+  LightIntensityData:
+  - {fileID: 492864048}
+  - {fileID: 492864047}
+  - {fileID: 492864046}
+  - {fileID: 492864045}
+  - {fileID: 492864044}
   Intensity: 1
   MaxIntensity: 1
   MultiplyColorByAlpha: 1
@@ -6527,6 +6687,86 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Intensity: 2.3
   Radius: 60
+--- !u!114 &492864044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492864037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 4
+  ID: 9
+  Intensity: 0.6
+--- !u!114 &492864045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492864037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 3
+  ID: 25
+  Intensity: 0
+--- !u!114 &492864046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492864037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 2
+  ID: 25
+  Intensity: 1
+--- !u!114 &492864047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492864037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 1
+  ID: 13
+  Intensity: 0
+--- !u!114 &492864048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492864037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 0
+  ID: 8
+  Intensity: 0.6
 --- !u!1 &493322248
 GameObject:
   m_ObjectHideFlags: 0
@@ -6632,6 +6872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289652
 --- !u!114 &493322254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6705,6 +6946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[63]LaserTop (1)
+  NativeTransformInstanceId: 289572
 --- !u!114 &494552760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6908,6 +7150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14)
+  NativeTransformInstanceId: 289898
 --- !u!114 &501725072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7051,6 +7294,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289518
 --- !u!114 &504288388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7109,6 +7353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.[1]Feet
+  NativeTransformInstanceId: 289500
 --- !u!114 &515986762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7184,7 +7429,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4ed05fcb0e254124fb311dee1f7d099e, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.31205985, g: 0.34451407, b: 0.3545, a: 0.25}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -7257,6 +7502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17)
+  NativeTransformInstanceId: 289892
 --- !u!114 &517841594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7400,6 +7646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289796
 --- !u!114 &536474783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7474,6 +7721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4)
+  NativeTransformInstanceId: 289906
 --- !u!114 &548211854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7558,6 +7806,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[0]BaseL
+  NativeTransformInstanceId: 289712
 --- !u!1 &571961455
 GameObject:
   m_ObjectHideFlags: 0
@@ -7663,6 +7912,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289834
 --- !u!114 &571961461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7738,6 +7988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289748
 --- !u!114 &593329657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7997,6 +8248,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[42]LaserFloor (3).[0]BoxLight
+  NativeTransformInstanceId: 289454
 --- !u!114 &621086112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8069,6 +8321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[1]BaseR
+  NativeTransformInstanceId: 289856
 --- !u!1 &627845050
 GameObject:
   m_ObjectHideFlags: 0
@@ -8115,6 +8368,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[1]BaseR
+  NativeTransformInstanceId: 289876
 --- !u!1 &646642641
 GameObject:
   m_ObjectHideFlags: 0
@@ -8219,6 +8473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.[2]Construction
+  NativeTransformInstanceId: 289492
 --- !u!1 &647581036
 GameObject:
   m_ObjectHideFlags: 0
@@ -8252,6 +8507,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[67]LaserTop (5).[0]BoxLight
+  NativeTransformInstanceId: 289558
 --- !u!23 &647581039
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8383,6 +8639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[32]BigSmokePS
+  NativeTransformInstanceId: 289508
 --- !u!199 &648935877
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -13320,6 +13577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[41]LaserFloor (2).[0]BoxLight
+  NativeTransformInstanceId: 289408
 --- !u!114 &651294731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13394,6 +13652,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[62]LaserTop
+  NativeTransformInstanceId: 289484
 --- !u!114 &667221791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13653,6 +13912,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289776
 --- !u!114 &680926316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13726,6 +13986,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[40]LarerR (2)
+  NativeTransformInstanceId: 289428
 --- !u!114 &711620371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13985,6 +14246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289792
 --- !u!114 &718084187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14115,6 +14377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289838
 --- !u!114 &720180637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14190,6 +14453,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8)
+  NativeTransformInstanceId: 289910
 --- !u!114 &731819266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14261,6 +14525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[62]LaserTop.[0]BoxLight
+  NativeTransformInstanceId: 289482
 --- !u!23 &733533432
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14405,6 +14670,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[1]BaseR
+  NativeTransformInstanceId: 289858
 --- !u!1 &735766844
 GameObject:
   m_ObjectHideFlags: 0
@@ -14510,6 +14776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289806
 --- !u!114 &735766850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14582,6 +14849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[30]Spectrograms.[0]TunnelSpectrogram
+  NativeTransformInstanceId: 289926
 --- !u!23 &735866933
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14688,6 +14956,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289764
 --- !u!114 &739732154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14888,6 +15157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[1]BaseR
+  NativeTransformInstanceId: 289852
 --- !u!1 &747009754
 GameObject:
   m_ObjectHideFlags: 0
@@ -14937,6 +15207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3)
+  NativeTransformInstanceId: 289896
 --- !u!114 &747009758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14988,6 +15259,7 @@ GameObject:
   - component: {fileID: 755372915}
   - component: {fileID: 755372917}
   - component: {fileID: 755372918}
+  - component: {fileID: 755372919}
   m_Layer: 4
   m_Name: Mirror
   m_TagString: Untagged
@@ -15080,6 +15352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.[0]Mirror
+  NativeTransformInstanceId: 289512
 --- !u!114 &755372918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15097,6 +15370,20 @@ MonoBehaviour:
   NoMirrorMaterial: {fileID: 2100000, guid: c5974980a63f5eb3e81a40f0a1885430, type: 2}
   Renderer: {fileID: 755372915}
   PlaneTransform: {fileID: 199329447}
+--- !u!114 &755372919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 755372913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.023359375, y: 0.023359375, z: 0.94381034, w: 0.1749774}
 --- !u!1 &760084995
 GameObject:
   m_ObjectHideFlags: 0
@@ -15202,6 +15489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289790
 --- !u!114 &760085001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15260,6 +15548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[65]LaserTop (3).[0]BoxLight
+  NativeTransformInstanceId: 289560
 --- !u!23 &771476919
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15463,6 +15752,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289644
 --- !u!114 &773789885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15593,6 +15883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289646
 --- !u!114 &775624313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15667,6 +15958,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5)
+  NativeTransformInstanceId: 289886
 --- !u!114 &784391680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15751,6 +16043,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[1]BaseR
+  NativeTransformInstanceId: 289874
 --- !u!1 &804989993
 GameObject:
   m_ObjectHideFlags: 0
@@ -15800,6 +16093,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289610
 --- !u!114 &804989998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16059,6 +16353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289674
 --- !u!114 &808516139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16190,6 +16485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289676
 --- !u!114 &813811352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16265,6 +16561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11)
+  NativeTransformInstanceId: 289882
 --- !u!114 &819165477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16352,6 +16649,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9)
+  NativeTransformInstanceId: 289878
 --- !u!114 &834005386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16402,6 +16700,7 @@ GameObject:
   - component: {fileID: 839588514}
   - component: {fileID: 839588517}
   - component: {fileID: 839588516}
+  - component: {fileID: 839588518}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -16422,6 +16721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[18]Tunnel (1).[1]Top
+  NativeTransformInstanceId: 289938
 --- !u!4 &839588515
 Transform:
   m_ObjectHideFlags: 0
@@ -16494,6 +16794,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 839588513}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &839588518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839588513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.25986972, y: 0.25986972, z: 0.69330734, w: -0.034385763}
 --- !u!1 &840307026
 GameObject:
   m_ObjectHideFlags: 0
@@ -16599,6 +16913,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289654
 --- !u!114 &840307032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16729,6 +17044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289692
 --- !u!114 &846894633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16755,53 +17071,6 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
---- !u!1 &851207288
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 851207290}
-  - component: {fileID: 851207289}
-  m_Layer: 0
-  m_Name: Sink Object
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &851207289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 851207288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a583847fb4c4821ac7375dc8b59c4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightSink
-  Kind: 0
-  Type: 4
-  ID: 2
---- !u!4 &851207290
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 851207288}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928603996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &853453568
 GameObject:
   m_ObjectHideFlags: 0
@@ -16814,6 +17083,7 @@ GameObject:
   - component: {fileID: 853453570}
   - component: {fileID: 853453572}
   - component: {fileID: 853453571}
+  - component: {fileID: 853453573}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -16849,6 +17119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[19]Tunnel (2).[0]Floor
+  NativeTransformInstanceId: 289536
 --- !u!23 &853453571
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16906,6 +17177,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 853453568}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &853453573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853453568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.10163935, y: 0.10163935, z: 0.04031389, w: 0.6196012}
 --- !u!1 &860912438
 GameObject:
   m_ObjectHideFlags: 0
@@ -17011,6 +17296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289688
 --- !u!114 &860912444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17085,6 +17371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[38]LaserL (2)
+  NativeTransformInstanceId: 289410
 --- !u!114 &863107988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17344,6 +17631,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289658
 --- !u!114 &873773872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17420,6 +17708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting
+  NativeTransformInstanceId: 289978
 --- !u!1 &888502750
 GameObject:
   m_ObjectHideFlags: 0
@@ -17469,6 +17758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289620
 --- !u!114 &888502755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17623,417 +17913,6 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
---- !u!1 &900746982
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 900746990}
-  - component: {fileID: 900746983}
-  - component: {fileID: 900746989}
-  - component: {fileID: 900746988}
-  - component: {fileID: 900746987}
-  - component: {fileID: 900746986}
-  - component: {fileID: 900746985}
-  - component: {fileID: 900746984}
-  m_Layer: 0
-  m_Name: BasicEventEffectController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &900746983
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicEventEffectManager
-  effectEntries:
-  - Type: 5
-    Manager: {fileID: 900746989}
-  - Type: 0
-    Manager: {fileID: 900746988}
-  - Type: 1
-    Manager: {fileID: 900746987}
-  - Type: 2
-    Manager: {fileID: 900746986}
-  - Type: 3
-    Manager: {fileID: 900746985}
-  - Type: 4
-    Manager: {fileID: 900746984}
-  - Type: 12
-    Manager: {fileID: 1672042130}
-  - Type: 13
-    Manager: {fileID: 1672042130}
-  - Type: 8
-    Manager: {fileID: 1672042130}
-  - Type: 12
-    Manager: {fileID: 2004464902}
-  - Type: 13
-    Manager: {fileID: 2004464902}
-  - Type: 8
-    Manager: {fileID: 2004464902}
-  - Type: 12
-    Manager: {fileID: 919050911}
-  - Type: 13
-    Manager: {fileID: 919050911}
-  - Type: 8
-    Manager: {fileID: 919050911}
-  - Type: 12
-    Manager: {fileID: 747009759}
-  - Type: 13
-    Manager: {fileID: 747009759}
-  - Type: 8
-    Manager: {fileID: 747009759}
-  - Type: 12
-    Manager: {fileID: 548211855}
-  - Type: 13
-    Manager: {fileID: 548211855}
-  - Type: 8
-    Manager: {fileID: 548211855}
-  - Type: 12
-    Manager: {fileID: 784391681}
-  - Type: 13
-    Manager: {fileID: 784391681}
-  - Type: 8
-    Manager: {fileID: 784391681}
-  - Type: 12
-    Manager: {fileID: 1909061152}
-  - Type: 13
-    Manager: {fileID: 1909061152}
-  - Type: 8
-    Manager: {fileID: 1909061152}
-  - Type: 12
-    Manager: {fileID: 1604725177}
-  - Type: 13
-    Manager: {fileID: 1604725177}
-  - Type: 8
-    Manager: {fileID: 1604725177}
-  - Type: 12
-    Manager: {fileID: 731819267}
-  - Type: 13
-    Manager: {fileID: 731819267}
-  - Type: 8
-    Manager: {fileID: 731819267}
-  - Type: 12
-    Manager: {fileID: 834005387}
-  - Type: 13
-    Manager: {fileID: 834005387}
-  - Type: 8
-    Manager: {fileID: 834005387}
-  - Type: 12
-    Manager: {fileID: 1408090028}
-  - Type: 13
-    Manager: {fileID: 1408090028}
-  - Type: 8
-    Manager: {fileID: 1408090028}
-  - Type: 12
-    Manager: {fileID: 819165478}
-  - Type: 13
-    Manager: {fileID: 819165478}
-  - Type: 8
-    Manager: {fileID: 819165478}
-  - Type: 12
-    Manager: {fileID: 2037301278}
-  - Type: 13
-    Manager: {fileID: 2037301278}
-  - Type: 8
-    Manager: {fileID: 2037301278}
-  - Type: 12
-    Manager: {fileID: 1571612061}
-  - Type: 13
-    Manager: {fileID: 1571612061}
-  - Type: 8
-    Manager: {fileID: 1571612061}
-  - Type: 12
-    Manager: {fileID: 501725073}
-  - Type: 13
-    Manager: {fileID: 501725073}
-  - Type: 8
-    Manager: {fileID: 501725073}
-  - Type: 12
-    Manager: {fileID: 1036101062}
-  - Type: 13
-    Manager: {fileID: 1036101062}
-  - Type: 8
-    Manager: {fileID: 1036101062}
-  - Type: 12
-    Manager: {fileID: 324041642}
-  - Type: 13
-    Manager: {fileID: 324041642}
-  - Type: 8
-    Manager: {fileID: 324041642}
-  - Type: 12
-    Manager: {fileID: 517841595}
-  - Type: 13
-    Manager: {fileID: 517841595}
-  - Type: 8
-    Manager: {fileID: 517841595}
---- !u!114 &900746984
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 4
-  ColorBoostEffect: {fileID: 900746989}
-  ColorSchemeProvider: {fileID: 1928603999}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 4}
-  lightEntries:
-  - {fileID: 515986762}
-  - {fileID: 1187993703}
-  - {fileID: 851207289}
-  - {fileID: 490991218}
-  - {fileID: 2114809772}
---- !u!114 &900746985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 3
-  ColorBoostEffect: {fileID: 900746989}
-  ColorSchemeProvider: {fileID: 1928603999}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 1}
-  - {x: 2, y: 2}
-  - {x: 3, y: 3}
-  - {x: 4, y: 4}
-  - {x: 5, y: 5}
-  - {x: 6, y: 6}
-  - {x: 7, y: 7}
-  - {x: 8, y: 8}
-  - {x: 9, y: 9}
-  - {x: 10, y: 10}
-  - {x: 11, y: 11}
-  - {x: 12, y: 12}
-  - {x: 13, y: 13}
-  - {x: 14, y: 14}
-  - {x: 15, y: 15}
-  - {x: 16, y: 16}
-  - {x: 17, y: 17}
-  - {x: 18, y: 18}
-  - {x: 19, y: 20}
-  - {x: 20, y: 19}
-  lightEntries:
-  - {fileID: 490991219}
-  - {fileID: 1182267513}
-  - {fileID: 234322523}
-  - {fileID: 1738259204}
-  - {fileID: 1023743281}
-  - {fileID: 303429672}
-  - {fileID: 108822945}
-  - {fileID: 940295574}
-  - {fileID: 1438320554}
-  - {fileID: 1768228726}
-  - {fileID: 1105090821}
-  - {fileID: 104347378}
-  - {fileID: 303377760}
-  - {fileID: 99616539}
-  - {fileID: 1742314571}
-  - {fileID: 804989998}
-  - {fileID: 888502755}
-  - {fileID: 342072830}
-  - {fileID: 2083716329}
-  - {fileID: 1743234987}
-  - {fileID: 711620371}
---- !u!114 &900746986
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 2
-  ColorBoostEffect: {fileID: 900746989}
-  ColorSchemeProvider: {fileID: 1928603999}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 1}
-  - {x: 2, y: 2}
-  - {x: 3, y: 3}
-  - {x: 4, y: 4}
-  - {x: 5, y: 5}
-  - {x: 6, y: 6}
-  - {x: 7, y: 7}
-  - {x: 8, y: 8}
-  - {x: 9, y: 9}
-  - {x: 10, y: 10}
-  - {x: 11, y: 11}
-  - {x: 12, y: 12}
-  - {x: 13, y: 13}
-  - {x: 14, y: 14}
-  - {x: 15, y: 15}
-  - {x: 16, y: 16}
-  - {x: 17, y: 17}
-  - {x: 18, y: 18}
-  - {x: 19, y: 20}
-  - {x: 20, y: 19}
-  lightEntries:
-  - {fileID: 490991220}
-  - {fileID: 1141803668}
-  - {fileID: 994558377}
-  - {fileID: 962729405}
-  - {fileID: 1064380908}
-  - {fileID: 1439129054}
-  - {fileID: 1437221684}
-  - {fileID: 739732154}
-  - {fileID: 1670858594}
-  - {fileID: 2138054042}
-  - {fileID: 1530911168}
-  - {fileID: 942945685}
-  - {fileID: 406911676}
-  - {fileID: 2005355122}
-  - {fileID: 1673137657}
-  - {fileID: 593329657}
-  - {fileID: 2044333831}
-  - {fileID: 1884964424}
-  - {fileID: 1595780422}
-  - {fileID: 1043672942}
-  - {fileID: 863107988}
---- !u!114 &900746987
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 1
-  ColorBoostEffect: {fileID: 900746989}
-  ColorSchemeProvider: {fileID: 1928603999}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 6}
-  - {x: 2, y: 6}
-  - {x: 3, y: 8}
-  - {x: 4, y: 8}
-  - {x: 5, y: 2}
-  - {x: 6, y: 2}
-  - {x: 7, y: 1}
-  - {x: 8, y: 1}
-  - {x: 9, y: 3}
-  - {x: 10, y: 3}
-  - {x: 11, y: 7}
-  - {x: 12, y: 7}
-  - {x: 13, y: 5}
-  - {x: 14, y: 5}
-  - {x: 15, y: 4}
-  - {x: 16, y: 4}
-  lightEntries:
-  - {fileID: 490991221}
-  - {fileID: 994502363}
-  - {fileID: 494552760}
-  - {fileID: 1105533647}
-  - {fileID: 1710718091}
-  - {fileID: 1266048813}
-  - {fileID: 1971585313}
-  - {fileID: 2027163252}
-  - {fileID: 667221791}
---- !u!114 &900746988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 0
-  ColorBoostEffect: {fileID: 900746989}
-  ColorSchemeProvider: {fileID: 1928603999}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 1}
-  - {x: 2, y: 3}
-  lightEntries:
-  - {fileID: 490991222}
-  - {fileID: 969870776}
-  - {fileID: 205374925}
-  - {fileID: 440451800}
---- !u!114 &900746989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ColorBoostEffect
-  Atsc: {fileID: 0}
-  ID: 5
-  ColorSchemeProvider: {fileID: 1928603999}
-  Boost: 0
---- !u!4 &900746990
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900746982}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928603996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &912749638
 GameObject:
   m_ObjectHideFlags: 0
@@ -18139,6 +18018,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289798
 --- !u!114 &912749644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18213,6 +18093,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2)
+  NativeTransformInstanceId: 289884
 --- !u!114 &919050910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18356,6 +18237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289678
 --- !u!114 &923963673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18487,6 +18369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289706
 --- !u!114 &936725221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18618,6 +18501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[40]LarerR (2).[0]BoxLight
+  NativeTransformInstanceId: 289466
 --- !u!114 &938112799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18693,6 +18577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289636
 --- !u!114 &940295574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18896,6 +18781,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289756
 --- !u!114 &942945685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19155,6 +19041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289664
 --- !u!114 &946087469
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19213,6 +19100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[66]LaserTop (4).[0]BoxLight
+  NativeTransformInstanceId: 289568
 --- !u!23 &949216670
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19416,6 +19304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289642
 --- !u!114 &949643286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19487,6 +19376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[0]BaseL
+  NativeTransformInstanceId: 289724
 --- !u!1 &962172148
 GameObject:
   m_ObjectHideFlags: 0
@@ -19521,6 +19411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[31]DustPS
+  NativeTransformInstanceId: 289588
 --- !u!114 &962172150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24414,6 +24305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289772
 --- !u!114 &962729405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24580,6 +24472,7 @@ GameObject:
   - component: {fileID: 968715808}
   - component: {fileID: 968715811}
   - component: {fileID: 968715810}
+  - component: {fileID: 968715812}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -24600,6 +24493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[20]Tunnel (3).[1]Top
+  NativeTransformInstanceId: 289942
 --- !u!4 &968715809
 Transform:
   m_ObjectHideFlags: 0
@@ -24672,6 +24566,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 968715807}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &968715812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968715807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.12993486, y: 0.12993486, z: 0.821263, w: 0.09879361}
 --- !u!1 &969870771
 GameObject:
   m_ObjectHideFlags: 0
@@ -24720,6 +24628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[42]LaserFloor (3)
+  NativeTransformInstanceId: 289464
 --- !u!114 &969870776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24979,6 +24888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289660
 --- !u!114 &990357389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25109,6 +25019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289800
 --- !u!114 &993480867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25182,6 +25093,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[64]LaserTop (2)
+  NativeTransformInstanceId: 289576
 --- !u!114 &994502363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25385,6 +25297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289774
 --- !u!114 &994558377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25551,6 +25464,11 @@ GameObject:
   - component: {fileID: 996816653}
   - component: {fileID: 996816655}
   - component: {fileID: 996816654}
+  - component: {fileID: 996816660}
+  - component: {fileID: 996816659}
+  - component: {fileID: 996816658}
+  - component: {fileID: 996816657}
+  - component: {fileID: 996816656}
   m_Layer: 0
   m_Name: DirectionalLight
   m_TagString: Untagged
@@ -25586,6 +25504,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.[3]DirectionalLight
+  NativeTransformInstanceId: 289982
 --- !u!114 &996816654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25598,7 +25517,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91223d75253440e89fd903275062b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::DirectionalLightsController
-  LightIntensityData: []
+  LightIntensityData:
+  - {fileID: 996816660}
+  - {fileID: 996816659}
+  - {fileID: 996816658}
+  - {fileID: 996816657}
+  - {fileID: 996816656}
   Intensity: 1
   MaxIntensity: 1
   MultiplyColorByAlpha: 1
@@ -25621,6 +25545,86 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Intensity: 1.5
   Radius: 80
+--- !u!114 &996816656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996816649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 4
+  ID: 5
+  Intensity: 0.6
+--- !u!114 &996816657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996816649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 3
+  ID: 21
+  Intensity: 0
+--- !u!114 &996816658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996816649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 2
+  ID: 21
+  Intensity: 0.8
+--- !u!114 &996816659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996816649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 1
+  ID: 9
+  Intensity: 0.35
+--- !u!114 &996816660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996816649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 0
+  ID: 4
+  Intensity: 0.8
 --- !u!1 &998662827
 GameObject:
   m_ObjectHideFlags: 0
@@ -25726,6 +25730,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289494
 --- !u!114 &998662833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25752,6 +25757,452 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
+--- !u!1 &1010660532
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1010660540}
+  - component: {fileID: 1010660533}
+  - component: {fileID: 1010660539}
+  - component: {fileID: 1010660538}
+  - component: {fileID: 1010660537}
+  - component: {fileID: 1010660536}
+  - component: {fileID: 1010660535}
+  - component: {fileID: 1010660534}
+  m_Layer: 0
+  m_Name: BasicEventEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1010660533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicEventEffectManager
+  effectEntries:
+  - Type: 5
+    Manager: {fileID: 1010660539}
+  - Type: 0
+    Manager: {fileID: 1010660538}
+  - Type: 1
+    Manager: {fileID: 1010660537}
+  - Type: 2
+    Manager: {fileID: 1010660536}
+  - Type: 3
+    Manager: {fileID: 1010660535}
+  - Type: 4
+    Manager: {fileID: 1010660534}
+  - Type: 12
+    Manager: {fileID: 1672042130}
+  - Type: 13
+    Manager: {fileID: 1672042130}
+  - Type: 8
+    Manager: {fileID: 1672042130}
+  - Type: 12
+    Manager: {fileID: 2004464902}
+  - Type: 13
+    Manager: {fileID: 2004464902}
+  - Type: 8
+    Manager: {fileID: 2004464902}
+  - Type: 12
+    Manager: {fileID: 919050911}
+  - Type: 13
+    Manager: {fileID: 919050911}
+  - Type: 8
+    Manager: {fileID: 919050911}
+  - Type: 12
+    Manager: {fileID: 747009759}
+  - Type: 13
+    Manager: {fileID: 747009759}
+  - Type: 8
+    Manager: {fileID: 747009759}
+  - Type: 12
+    Manager: {fileID: 548211855}
+  - Type: 13
+    Manager: {fileID: 548211855}
+  - Type: 8
+    Manager: {fileID: 548211855}
+  - Type: 12
+    Manager: {fileID: 784391681}
+  - Type: 13
+    Manager: {fileID: 784391681}
+  - Type: 8
+    Manager: {fileID: 784391681}
+  - Type: 12
+    Manager: {fileID: 1909061152}
+  - Type: 13
+    Manager: {fileID: 1909061152}
+  - Type: 8
+    Manager: {fileID: 1909061152}
+  - Type: 12
+    Manager: {fileID: 1604725177}
+  - Type: 13
+    Manager: {fileID: 1604725177}
+  - Type: 8
+    Manager: {fileID: 1604725177}
+  - Type: 12
+    Manager: {fileID: 731819267}
+  - Type: 13
+    Manager: {fileID: 731819267}
+  - Type: 8
+    Manager: {fileID: 731819267}
+  - Type: 12
+    Manager: {fileID: 834005387}
+  - Type: 13
+    Manager: {fileID: 834005387}
+  - Type: 8
+    Manager: {fileID: 834005387}
+  - Type: 12
+    Manager: {fileID: 1408090028}
+  - Type: 13
+    Manager: {fileID: 1408090028}
+  - Type: 8
+    Manager: {fileID: 1408090028}
+  - Type: 12
+    Manager: {fileID: 819165478}
+  - Type: 13
+    Manager: {fileID: 819165478}
+  - Type: 8
+    Manager: {fileID: 819165478}
+  - Type: 12
+    Manager: {fileID: 2037301278}
+  - Type: 13
+    Manager: {fileID: 2037301278}
+  - Type: 8
+    Manager: {fileID: 2037301278}
+  - Type: 12
+    Manager: {fileID: 1571612061}
+  - Type: 13
+    Manager: {fileID: 1571612061}
+  - Type: 8
+    Manager: {fileID: 1571612061}
+  - Type: 12
+    Manager: {fileID: 501725073}
+  - Type: 13
+    Manager: {fileID: 501725073}
+  - Type: 8
+    Manager: {fileID: 501725073}
+  - Type: 12
+    Manager: {fileID: 1036101062}
+  - Type: 13
+    Manager: {fileID: 1036101062}
+  - Type: 8
+    Manager: {fileID: 1036101062}
+  - Type: 12
+    Manager: {fileID: 324041642}
+  - Type: 13
+    Manager: {fileID: 324041642}
+  - Type: 8
+    Manager: {fileID: 324041642}
+  - Type: 12
+    Manager: {fileID: 517841595}
+  - Type: 13
+    Manager: {fileID: 517841595}
+  - Type: 8
+    Manager: {fileID: 517841595}
+--- !u!114 &1010660534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 4
+  ColorBoostEffect: {fileID: 1010660539}
+  ColorSchemeProvider: {fileID: 1928603999}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 4}
+  lightEntries:
+  - {fileID: 515986762}
+  - {fileID: 1187993703}
+  - {fileID: 1985985312}
+  - {fileID: 490991218}
+  - {fileID: 2114809772}
+  - {fileID: 996816656}
+  - {fileID: 1370643867}
+  - {fileID: 33404558}
+  - {fileID: 1900370699}
+  - {fileID: 492864044}
+--- !u!114 &1010660535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 3
+  ColorBoostEffect: {fileID: 1010660539}
+  ColorSchemeProvider: {fileID: 1928603999}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 1}
+  - {x: 2, y: 2}
+  - {x: 3, y: 3}
+  - {x: 4, y: 4}
+  - {x: 5, y: 5}
+  - {x: 6, y: 6}
+  - {x: 7, y: 7}
+  - {x: 8, y: 8}
+  - {x: 9, y: 9}
+  - {x: 10, y: 10}
+  - {x: 11, y: 11}
+  - {x: 12, y: 12}
+  - {x: 13, y: 13}
+  - {x: 14, y: 14}
+  - {x: 15, y: 15}
+  - {x: 16, y: 16}
+  - {x: 17, y: 17}
+  - {x: 18, y: 18}
+  - {x: 19, y: 20}
+  - {x: 20, y: 19}
+  lightEntries:
+  - {fileID: 490991219}
+  - {fileID: 1182267513}
+  - {fileID: 234322523}
+  - {fileID: 1738259204}
+  - {fileID: 1023743281}
+  - {fileID: 303429672}
+  - {fileID: 108822945}
+  - {fileID: 940295574}
+  - {fileID: 1438320554}
+  - {fileID: 1768228726}
+  - {fileID: 1105090821}
+  - {fileID: 104347378}
+  - {fileID: 303377760}
+  - {fileID: 99616539}
+  - {fileID: 1742314571}
+  - {fileID: 804989998}
+  - {fileID: 888502755}
+  - {fileID: 342072830}
+  - {fileID: 2083716329}
+  - {fileID: 1743234987}
+  - {fileID: 711620371}
+  - {fileID: 996816657}
+  - {fileID: 1370643868}
+  - {fileID: 33404559}
+  - {fileID: 1900370700}
+  - {fileID: 492864045}
+--- !u!114 &1010660536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 2
+  ColorBoostEffect: {fileID: 1010660539}
+  ColorSchemeProvider: {fileID: 1928603999}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 1}
+  - {x: 2, y: 2}
+  - {x: 3, y: 3}
+  - {x: 4, y: 4}
+  - {x: 5, y: 5}
+  - {x: 6, y: 6}
+  - {x: 7, y: 7}
+  - {x: 8, y: 8}
+  - {x: 9, y: 9}
+  - {x: 10, y: 10}
+  - {x: 11, y: 11}
+  - {x: 12, y: 12}
+  - {x: 13, y: 13}
+  - {x: 14, y: 14}
+  - {x: 15, y: 15}
+  - {x: 16, y: 16}
+  - {x: 17, y: 17}
+  - {x: 18, y: 18}
+  - {x: 19, y: 20}
+  - {x: 20, y: 19}
+  lightEntries:
+  - {fileID: 490991220}
+  - {fileID: 1141803668}
+  - {fileID: 994558377}
+  - {fileID: 962729405}
+  - {fileID: 1064380908}
+  - {fileID: 1439129054}
+  - {fileID: 1437221684}
+  - {fileID: 739732154}
+  - {fileID: 1670858594}
+  - {fileID: 2138054042}
+  - {fileID: 1530911168}
+  - {fileID: 942945685}
+  - {fileID: 406911676}
+  - {fileID: 2005355122}
+  - {fileID: 1673137657}
+  - {fileID: 593329657}
+  - {fileID: 2044333831}
+  - {fileID: 1884964424}
+  - {fileID: 1595780422}
+  - {fileID: 1043672942}
+  - {fileID: 863107988}
+  - {fileID: 996816658}
+  - {fileID: 1370643869}
+  - {fileID: 33404560}
+  - {fileID: 1900370701}
+  - {fileID: 492864046}
+--- !u!114 &1010660537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 1
+  ColorBoostEffect: {fileID: 1010660539}
+  ColorSchemeProvider: {fileID: 1928603999}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 6}
+  - {x: 2, y: 6}
+  - {x: 3, y: 8}
+  - {x: 4, y: 8}
+  - {x: 5, y: 2}
+  - {x: 6, y: 2}
+  - {x: 7, y: 1}
+  - {x: 8, y: 1}
+  - {x: 9, y: 3}
+  - {x: 10, y: 3}
+  - {x: 11, y: 7}
+  - {x: 12, y: 7}
+  - {x: 13, y: 5}
+  - {x: 14, y: 5}
+  - {x: 15, y: 4}
+  - {x: 16, y: 4}
+  lightEntries:
+  - {fileID: 490991221}
+  - {fileID: 994502363}
+  - {fileID: 494552760}
+  - {fileID: 1105533647}
+  - {fileID: 1710718091}
+  - {fileID: 1266048813}
+  - {fileID: 1971585313}
+  - {fileID: 2027163252}
+  - {fileID: 667221791}
+  - {fileID: 996816659}
+  - {fileID: 1370643870}
+  - {fileID: 33404561}
+  - {fileID: 1900370702}
+  - {fileID: 492864047}
+--- !u!114 &1010660538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 0
+  ColorBoostEffect: {fileID: 1010660539}
+  ColorSchemeProvider: {fileID: 1928603999}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 1}
+  - {x: 2, y: 3}
+  lightEntries:
+  - {fileID: 490991222}
+  - {fileID: 969870776}
+  - {fileID: 205374925}
+  - {fileID: 440451800}
+  - {fileID: 996816660}
+  - {fileID: 1370643871}
+  - {fileID: 33404562}
+  - {fileID: 1900370703}
+  - {fileID: 492864048}
+--- !u!114 &1010660539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ColorBoostEffect
+  Atsc: {fileID: 0}
+  ID: 5
+  ColorSchemeProvider: {fileID: 1928603999}
+  Boost: 0
+--- !u!4 &1010660540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1010660532}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1928603996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1023006779
 GameObject:
   m_ObjectHideFlags: 0
@@ -25857,6 +26308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289682
 --- !u!114 &1023006785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25988,6 +26440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289662
 --- !u!114 &1023306779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26062,6 +26515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289624
 --- !u!114 &1023743281
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26265,6 +26719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15)
+  NativeTransformInstanceId: 289902
 --- !u!114 &1036101061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26351,6 +26806,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[37]LaserL
+  NativeTransformInstanceId: 289444
 --- !u!114 &1043672942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26554,6 +27010,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289770
 --- !u!114 &1064380908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26754,6 +27211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[1]BaseR
+  NativeTransformInstanceId: 289868
 --- !u!1 &1105090816
 GameObject:
   m_ObjectHideFlags: 0
@@ -26803,6 +27261,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289606
 --- !u!114 &1105090821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27005,6 +27464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[66]LaserTop (4)
+  NativeTransformInstanceId: 289566
 --- !u!114 &1105533647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27264,6 +27724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289698
 --- !u!114 &1108947226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27321,6 +27782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[15]LinkinParkTextLogoR
+  NativeTransformInstanceId: 289462
 --- !u!212 &1114131037
 SpriteRenderer:
   serializedVersion: 2
@@ -27371,7 +27833,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f4248c4f09990884683bf14830c153b3, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.7529412}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -27391,51 +27853,6 @@ Transform:
   m_LocalRotation: {x: 0.014315065, y: -0.70696187, z: -0.014315065, w: -0.70696187}
   m_LocalPosition: {x: 3.631, y: 1.064, z: 6.482}
   m_LocalScale: {x: 1.7, y: 1.7, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1928603996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1118723575
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1118723577}
-  - component: {fileID: 1118723576}
-  m_Layer: 0
-  m_Name: FloatFxGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1118723576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1118723575}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
-  effectEntries: []
---- !u!4 &1118723577
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1118723575}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1928603996}
@@ -27545,6 +27962,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289822
 --- !u!114 &1131746600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27571,6 +27989,71 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
+--- !u!1 &1132575764
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1132575766}
+  - component: {fileID: 1132575765}
+  - component: {fileID: 1132575767}
+  m_Layer: 0
+  m_Name: FakeMirrorSettings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1132575765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132575764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ChromaIDMarker
+  ChromaID: LinkinParkEnvironment.[0]Environment.[3]FakeMirrorSettings
+  NativeTransformInstanceId: 289446
+--- !u!4 &1132575766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132575764}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1928603996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1132575767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132575764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bbeb995dd14fcf8748f6e0e511b59f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FakeMirrorSettings
+  Transparency: 0.2
+  UseVertexDistortion: 0
+  VertexDistortionNoiseScale: 1.5
+  VertexDistortionStrength: 0.08
+  VertexDistortionDirectionality: {x: 1, y: 0, z: 0.5}
+  VertexDistortionZposMultiplier: 0.1
 --- !u!1 &1133305689
 GameObject:
   m_ObjectHideFlags: 0
@@ -27583,6 +28066,7 @@ GameObject:
   - component: {fileID: 1133305691}
   - component: {fileID: 1133305693}
   - component: {fileID: 1133305692}
+  - component: {fileID: 1133305694}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -27618,6 +28102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[20]Tunnel (3).[0]Floor
+  NativeTransformInstanceId: 289530
 --- !u!23 &1133305692
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27675,6 +28160,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133305689}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &1133305694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133305689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.10163935, y: 0.10163935, z: 0.91274035, w: -0.002479836}
 --- !u!1 &1141803662
 GameObject:
   m_ObjectHideFlags: 0
@@ -27724,6 +28223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289506
 --- !u!114 &1141803668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27983,6 +28483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289810
 --- !u!114 &1151274007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28021,6 +28522,7 @@ GameObject:
   - component: {fileID: 1173662416}
   - component: {fileID: 1173662419}
   - component: {fileID: 1173662418}
+  - component: {fileID: 1173662420}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -28041,6 +28543,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[27]Tunnel (10).[1]Top
+  NativeTransformInstanceId: 289940
 --- !u!4 &1173662417
 Transform:
   m_ObjectHideFlags: 0
@@ -28113,6 +28616,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1173662415}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &1173662420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173662415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.051762667, y: 0.051762667, z: 0.8242163, w: 0.19404453}
 --- !u!1 &1175005188
 GameObject:
   m_ObjectHideFlags: 0
@@ -28125,6 +28642,7 @@ GameObject:
   - component: {fileID: 1175005189}
   - component: {fileID: 1175005192}
   - component: {fileID: 1175005191}
+  - component: {fileID: 1175005193}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -28145,6 +28663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[23]Tunnel (6).[1]Top
+  NativeTransformInstanceId: 289946
 --- !u!4 &1175005190
 Transform:
   m_ObjectHideFlags: 0
@@ -28217,6 +28736,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1175005188}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &1175005193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1175005188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.12993486, y: 0.12993486, z: 0.69821614, w: 0.09879361}
 --- !u!1 &1182267508
 GameObject:
   m_ObjectHideFlags: 0
@@ -28266,6 +28799,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289630
 --- !u!114 &1182267513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28432,6 +28966,7 @@ GameObject:
   - component: {fileID: 1185389965}
   - component: {fileID: 1185389968}
   - component: {fileID: 1185389967}
+  - component: {fileID: 1185389969}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -28452,6 +28987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[21]Tunnel (4).[1]Top
+  NativeTransformInstanceId: 289948
 --- !u!4 &1185389966
 Transform:
   m_ObjectHideFlags: 0
@@ -28524,6 +29060,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1185389964}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &1185389969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185389964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.051762667, y: 0.051762667, z: 0.7509741, w: 0.19404453}
 --- !u!1 &1187993698
 GameObject:
   m_ObjectHideFlags: 0
@@ -28571,6 +29121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[35]LogoLight
+  NativeTransformInstanceId: 289954
 --- !u!114 &1187993703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28737,6 +29288,7 @@ GameObject:
   - component: {fileID: 1193272501}
   - component: {fileID: 1193272504}
   - component: {fileID: 1193272503}
+  - component: {fileID: 1193272505}
   m_Layer: 0
   m_Name: TrackConstruction
   m_TagString: Untagged
@@ -28757,6 +29309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[13]TrackConstruction
+  NativeTransformInstanceId: 289430
 --- !u!4 &1193272502
 Transform:
   m_ObjectHideFlags: 0
@@ -28829,6 +29382,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1193272500}
   m_Mesh: {fileID: -7942040027573035603, guid: 3a20d5d4e136b0ef9ffaf1d3168a8478, type: 3}
+--- !u!114 &1193272505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1193272500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.14905284, y: 0.14905284, z: 0.6171875, w: 0.213921}
 --- !u!1 &1193413862
 GameObject:
   m_ObjectHideFlags: 0
@@ -28934,6 +29501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289802
 --- !u!114 &1193413868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29064,6 +29632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[37]LaserL.[0]BoxLight
+  NativeTransformInstanceId: 289458
 --- !u!114 &1199102896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29102,6 +29671,7 @@ GameObject:
   - component: {fileID: 1199202223}
   - component: {fileID: 1199202225}
   - component: {fileID: 1199202224}
+  - component: {fileID: 1199202226}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -29137,6 +29707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[21]Tunnel (4).[0]Floor
+  NativeTransformInstanceId: 289528
 --- !u!23 &1199202224
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29194,6 +29765,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1199202221}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &1199202226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199202221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.040039744, y: 0.040039744, z: 0.9142303, w: 0.17446768}
 --- !u!1 &1205364299
 GameObject:
   m_ObjectHideFlags: 0
@@ -29206,6 +29791,7 @@ GameObject:
   - component: {fileID: 1205364301}
   - component: {fileID: 1205364303}
   - component: {fileID: 1205364302}
+  - component: {fileID: 1205364304}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -29241,6 +29827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[25]Tunnel (8).[0]Floor
+  NativeTransformInstanceId: 289526
 --- !u!23 &1205364302
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29298,6 +29885,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1205364299}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &1205364304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1205364299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.040039744, y: 0.040039744, z: 0.8805681, w: 0.17446768}
 --- !u!1 &1211215889
 GameObject:
   m_ObjectHideFlags: 0
@@ -29403,6 +30004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289840
 --- !u!114 &1211215895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29462,6 +30064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[63]LaserTop (1).[0]BoxLight
+  NativeTransformInstanceId: 289574
 --- !u!23 &1218648679
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29606,6 +30209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[1]BaseR
+  NativeTransformInstanceId: 289854
 --- !u!1 &1266048807
 GameObject:
   m_ObjectHideFlags: 0
@@ -29654,6 +30258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[68]LaserTop (6)
+  NativeTransformInstanceId: 289554
 --- !u!114 &1266048813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29913,6 +30518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289778
 --- !u!114 &1272720723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29984,6 +30590,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[0]BaseL
+  NativeTransformInstanceId: 289510
 --- !u!1 &1299986399
 GameObject:
   m_ObjectHideFlags: 0
@@ -30017,6 +30624,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel.[5]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289598
 --- !u!114 &1299986401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30024,7 +30632,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1299986399}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a71ca58c4d04ba89f300d604bb8a3c5, type: 3}
   m_Name: 
@@ -30049,7 +30657,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1299986399}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -30145,6 +30753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[14]LinkinParkSoldier
+  NativeTransformInstanceId: 289406
 --- !u!212 &1312874457
 SpriteRenderer:
   serializedVersion: 2
@@ -30195,7 +30804,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: c82187d21f02a424d91f6d37bae60446, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.7529412}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -30324,6 +30933,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289832
 --- !u!114 &1317108651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30396,6 +31006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD
+  NativeTransformInstanceId: 289522
 --- !u!1 &1330810980
 GameObject:
   m_ObjectHideFlags: 0
@@ -30442,6 +31053,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[0]BaseL
+  NativeTransformInstanceId: 289730
+--- !u!1 &1342522063
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1342522065}
+  - component: {fileID: 1342522064}
+  m_Layer: 0
+  m_Name: LightTranslationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1342522064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342522063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
+  effectEntries: []
+--- !u!4 &1342522065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342522063}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1928603996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1370643860
 GameObject:
   m_ObjectHideFlags: 0
@@ -30454,6 +31111,11 @@ GameObject:
   - component: {fileID: 1370643864}
   - component: {fileID: 1370643866}
   - component: {fileID: 1370643865}
+  - component: {fileID: 1370643871}
+  - component: {fileID: 1370643870}
+  - component: {fileID: 1370643869}
+  - component: {fileID: 1370643868}
+  - component: {fileID: 1370643867}
   m_Layer: 0
   m_Name: DirectionalLight
   m_TagString: Untagged
@@ -30489,6 +31151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.[4]DirectionalLight
+  NativeTransformInstanceId: 289928
 --- !u!114 &1370643865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30501,7 +31164,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91223d75253440e89fd903275062b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::DirectionalLightsController
-  LightIntensityData: []
+  LightIntensityData:
+  - {fileID: 1370643871}
+  - {fileID: 1370643870}
+  - {fileID: 1370643869}
+  - {fileID: 1370643868}
+  - {fileID: 1370643867}
   Intensity: 1
   MaxIntensity: 1
   MultiplyColorByAlpha: 1
@@ -30524,6 +31192,86 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Intensity: 2
   Radius: 60
+--- !u!114 &1370643867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370643860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 4
+  ID: 6
+  Intensity: 0.6
+--- !u!114 &1370643868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370643860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 3
+  ID: 22
+  Intensity: 0.8
+--- !u!114 &1370643869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370643860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 2
+  ID: 22
+  Intensity: 0
+--- !u!114 &1370643870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370643860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 1
+  ID: 10
+  Intensity: 0.35
+--- !u!114 &1370643871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370643860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 0
+  ID: 5
+  Intensity: 0.8
 --- !u!1 &1375802421
 GameObject:
   m_ObjectHideFlags: 0
@@ -30570,6 +31318,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[1]BaseR
+  NativeTransformInstanceId: 289864
 --- !u!1 &1377602829
 GameObject:
   m_ObjectHideFlags: 0
@@ -30603,6 +31352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[64]LaserTop (2).[0]BoxLight
+  NativeTransformInstanceId: 289570
 --- !u!23 &1377602832
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -30750,6 +31500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10)
+  NativeTransformInstanceId: 289894
 --- !u!114 &1408090027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30893,6 +31644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289794
 --- !u!114 &1426505943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31023,6 +31775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289700
 --- !u!114 &1427522216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31061,6 +31814,7 @@ GameObject:
   - component: {fileID: 1435078002}
   - component: {fileID: 1435078004}
   - component: {fileID: 1435078003}
+  - component: {fileID: 1435078005}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -31096,6 +31850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[27]Tunnel (10).[0]Floor
+  NativeTransformInstanceId: 289542
 --- !u!23 &1435078003
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31153,6 +31908,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435078000}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &1435078005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435078000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.040039744, y: 0.040039744, z: 0.9712908, w: 0.04003872}
 --- !u!1 &1437221678
 GameObject:
   m_ObjectHideFlags: 0
@@ -31202,6 +31971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289766
 --- !u!114 &1437221684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31405,6 +32175,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289638
 --- !u!114 &1438320554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31608,6 +32379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289768
 --- !u!114 &1439129054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31809,6 +32581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[20]Tunnel (3)
+  NativeTransformInstanceId: 289956
 --- !u!1 &1484692562
 GameObject:
   m_ObjectHideFlags: 0
@@ -31914,6 +32687,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289690
 --- !u!114 &1484692568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32045,6 +32819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289672
 --- !u!114 &1510960700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32175,6 +32950,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289804
 --- !u!114 &1511307989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32305,6 +33081,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289812
 --- !u!114 &1513749801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32378,6 +33155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[17]Tunnel
+  NativeTransformInstanceId: 289922
 --- !u!1 &1530911162
 GameObject:
   m_ObjectHideFlags: 0
@@ -32427,6 +33205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289758
 --- !u!114 &1530911168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32686,6 +33465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[39]LarerR.[0]BoxLight
+  NativeTransformInstanceId: 289420
 --- !u!114 &1540880636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32724,6 +33504,7 @@ GameObject:
   - component: {fileID: 1564593431}
   - component: {fileID: 1564593433}
   - component: {fileID: 1564593432}
+  - component: {fileID: 1564593434}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -32759,6 +33540,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[18]Tunnel (1).[0]Floor
+  NativeTransformInstanceId: 289540
 --- !u!23 &1564593432
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32816,6 +33598,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1564593429}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &1564593434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564593429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.20430537, y: 0.20430537, z: -0.06743629, w: 0.6170963}
 --- !u!1 &1568020528
 GameObject:
   m_ObjectHideFlags: 0
@@ -32921,6 +33717,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289824
 --- !u!114 &1568020534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32996,6 +33793,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13)
+  NativeTransformInstanceId: 289900
 --- !u!114 &1571612060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33139,6 +33937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289816
 --- !u!114 &1579502342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33270,6 +34069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289830
 --- !u!114 &1585081619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33342,6 +34142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.[0]LightManager
+  NativeTransformInstanceId: 289980
 --- !u!114 &1585263332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33403,6 +34204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289742
 --- !u!114 &1595780422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33662,6 +34464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289694
 --- !u!114 &1596155029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33734,6 +34537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[0]BaseL
+  NativeTransformInstanceId: 289736
 --- !u!1 &1599660610
 GameObject:
   m_ObjectHideFlags: 0
@@ -33780,6 +34584,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[0]BaseL
+  NativeTransformInstanceId: 289716
 --- !u!1 &1602349589
 GameObject:
   m_ObjectHideFlags: 0
@@ -33827,6 +34632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel.[5]Laser
+  NativeTransformInstanceId: 289600
 --- !u!1 &1604725172
 GameObject:
   m_ObjectHideFlags: 0
@@ -33876,6 +34682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7)
+  NativeTransformInstanceId: 289888
 --- !u!114 &1604725176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33926,6 +34733,7 @@ GameObject:
   - component: {fileID: 1623321746}
   - component: {fileID: 1623321749}
   - component: {fileID: 1623321748}
+  - component: {fileID: 1623321750}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -33946,6 +34754,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[19]Tunnel (2).[1]Top
+  NativeTransformInstanceId: 289934
 --- !u!4 &1623321747
 Transform:
   m_ObjectHideFlags: 0
@@ -34018,6 +34827,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1623321745}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &1623321750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623321745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.12993486, y: 0.12993486, z: -0.0049088406, w: 0.80215377}
 --- !u!1 &1623512216
 GameObject:
   m_ObjectHideFlags: 0
@@ -34123,6 +34946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289836
 --- !u!114 &1623512222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34195,6 +35019,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[0]BaseL
+  NativeTransformInstanceId: 289734
+--- !u!1 &1626899816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1626899818}
+  - component: {fileID: 1626899817}
+  m_Layer: 0
+  m_Name: FloatFxGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1626899817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626899816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
+  effectEntries: []
+--- !u!4 &1626899818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626899816}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1928603996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1668418005
 GameObject:
   m_ObjectHideFlags: 0
@@ -34300,6 +35170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289786
 --- !u!114 &1668418011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34337,6 +35208,7 @@ GameObject:
   - component: {fileID: 1670672680}
   - component: {fileID: 1670672683}
   - component: {fileID: 1670672682}
+  - component: {fileID: 1670672684}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -34357,6 +35229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[17]Tunnel.[1]Top
+  NativeTransformInstanceId: 289932
 --- !u!4 &1670672681
 Transform:
   m_ObjectHideFlags: 0
@@ -34429,6 +35302,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1670672679}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &1670672684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670672679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.5207958, y: 0.5207958, z: -0.019675272, w: -0.06891131}
 --- !u!1 &1670858588
 GameObject:
   m_ObjectHideFlags: 0
@@ -34478,6 +35365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289762
 --- !u!114 &1670858594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34681,6 +35569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair
+  NativeTransformInstanceId: 289488
 --- !u!114 &1672042129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34768,6 +35657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289750
 --- !u!114 &1673137657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34922,6 +35812,51 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
+--- !u!1 &1702287550
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1702287552}
+  - component: {fileID: 1702287551}
+  m_Layer: 0
+  m_Name: LightRotationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1702287551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702287550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
+  effectEntries: []
+--- !u!4 &1702287552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702287550}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1928603996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1706043930
 GameObject:
   m_ObjectHideFlags: 0
@@ -34953,6 +35888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[16]LinkinParkTextLogoL
+  NativeTransformInstanceId: 289414
 --- !u!212 &1706043932
 SpriteRenderer:
   serializedVersion: 2
@@ -35003,7 +35939,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f4248c4f09990884683bf14830c153b3, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.7529412}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -35075,6 +36011,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[69]LaserTop (7)
+  NativeTransformInstanceId: 289562
 --- !u!114 &1710718091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35334,6 +36271,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289784
 --- !u!114 &1718504866
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35464,6 +36402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289780
 --- !u!114 &1719958610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35594,6 +36533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289704
 --- !u!114 &1720886209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35669,6 +36609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289626
 --- !u!114 &1738259204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35928,6 +36869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289826
 --- !u!114 &1738310914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36003,6 +36945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289612
 --- !u!114 &1742314571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36205,6 +37148,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[39]LarerR
+  NativeTransformInstanceId: 289432
 --- !u!114 &1743234987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36408,6 +37352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289608
 --- !u!114 &1768228726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36594,6 +37539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[30]Spectrograms.[1]TunnelSpectrogram
+  NativeTransformInstanceId: 289924
 --- !u!4 &1790925381
 Transform:
   m_ObjectHideFlags: 0
@@ -36771,6 +37717,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289680
 --- !u!114 &1824063380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36844,6 +37791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[23]Tunnel (6)
+  NativeTransformInstanceId: 289958
 --- !u!1 &1843807774
 GameObject:
   m_ObjectHideFlags: 0
@@ -36890,6 +37838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[1]BaseR
+  NativeTransformInstanceId: 289862
 --- !u!1 &1884964418
 GameObject:
   m_ObjectHideFlags: 0
@@ -36939,6 +37888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289744
 --- !u!114 &1884964424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37105,6 +38055,11 @@ GameObject:
   - component: {fileID: 1900370696}
   - component: {fileID: 1900370698}
   - component: {fileID: 1900370697}
+  - component: {fileID: 1900370703}
+  - component: {fileID: 1900370702}
+  - component: {fileID: 1900370701}
+  - component: {fileID: 1900370700}
+  - component: {fileID: 1900370699}
   m_Layer: 0
   m_Name: DirectionalLight
   m_TagString: Untagged
@@ -37140,6 +38095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.[2]DirectionalLight
+  NativeTransformInstanceId: 289486
 --- !u!114 &1900370697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37152,7 +38108,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91223d75253440e89fd903275062b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::DirectionalLightsController
-  LightIntensityData: []
+  LightIntensityData:
+  - {fileID: 1900370703}
+  - {fileID: 1900370702}
+  - {fileID: 1900370701}
+  - {fileID: 1900370700}
+  - {fileID: 1900370699}
   Intensity: 1
   MaxIntensity: 1
   MultiplyColorByAlpha: 1
@@ -37175,6 +38136,86 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Intensity: 2.3
   Radius: 60
+--- !u!114 &1900370699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900370692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 4
+  ID: 8
+  Intensity: 0.6
+--- !u!114 &1900370700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900370692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 3
+  ID: 24
+  Intensity: 1
+--- !u!114 &1900370701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900370692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 2
+  ID: 24
+  Intensity: 0
+--- !u!114 &1900370702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900370692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 1
+  ID: 12
+  Intensity: 0
+--- !u!114 &1900370703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900370692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 0
+  ID: 7
+  Intensity: 0.6
 --- !u!1 &1909061147
 GameObject:
   m_ObjectHideFlags: 0
@@ -37224,6 +38265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6)
+  NativeTransformInstanceId: 289904
 --- !u!114 &1909061151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37274,6 +38316,7 @@ GameObject:
   - component: {fileID: 1923195027}
   - component: {fileID: 1923195030}
   - component: {fileID: 1923195029}
+  - component: {fileID: 1923195031}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -37294,6 +38337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[25]Tunnel (8).[1]Top
+  NativeTransformInstanceId: 289952
 --- !u!4 &1923195028
 Transform:
   m_ObjectHideFlags: 0
@@ -37366,6 +38410,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1923195026}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &1923195031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923195026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.051762667, y: 0.051762667, z: 0.9472632, w: 0.13458642}
 --- !u!1 &1925856148
 GameObject:
   m_ObjectHideFlags: 0
@@ -37471,6 +38529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289686
 --- !u!114 &1925856154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37509,6 +38568,7 @@ GameObject:
   - component: {fileID: 1927925964}
   - component: {fileID: 1927925966}
   - component: {fileID: 1927925965}
+  - component: {fileID: 1927925967}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -37544,6 +38604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[22]Tunnel (5).[0]Floor
+  NativeTransformInstanceId: 289534
 --- !u!23 &1927925965
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37601,6 +38662,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1927925962}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &1927925967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927925962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.040039744, y: 0.040039744, z: 0.8973992, w: 0.17446768}
 --- !u!1 &1928603993
 GameObject:
   m_ObjectHideFlags: 0
@@ -37635,6 +38710,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment
+  NativeTransformInstanceId: 289476
 --- !u!4 &1928603996
 Transform:
   m_ObjectHideFlags: 0
@@ -37708,12 +38784,12 @@ Transform:
   - {fileID: 648935879}
   - {fileID: 490991217}
   - {fileID: 37670376}
-  - {fileID: 900746990}
-  - {fileID: 38653989}
-  - {fileID: 851207290}
-  - {fileID: 436310681}
-  - {fileID: 19978096}
-  - {fileID: 1118723577}
+  - {fileID: 1132575766}
+  - {fileID: 1010660540}
+  - {fileID: 415920386}
+  - {fileID: 1702287552}
+  - {fileID: 1342522065}
+  - {fileID: 1626899818}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1928603997
@@ -37729,13 +38805,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::EnvironmentDescriptor
   ID: LinkinParkEnvironment
-  BasicEventEffectManager: {fileID: 900746983}
-  LightColorGroupEffectManager: {fileID: 38653988}
-  LightRotationGroupEffectManager: {fileID: 436310680}
-  LightTranslationGroupEffectManager: {fileID: 19978095}
-  FloatFxGroupEffectManager: {fileID: 1118723576}
+  BasicEventEffectManager: {fileID: 1010660533}
+  LightColorGroupEffectManager: {fileID: 415920385}
+  LightRotationGroupEffectManager: {fileID: 1702287551}
+  LightTranslationGroupEffectManager: {fileID: 1342522064}
+  FloatFxGroupEffectManager: {fileID: 1626899817}
   ColorSchemeProvider: {fileID: 1928603999}
   SpectrogramDataProvider: {fileID: 1928603998}
+  FakeMirrorSettings: {fileID: 1132575767}
   SizeData:
     FloorType: 1
     CeilingType: 1
@@ -37746,6 +38823,7 @@ MonoBehaviour:
     StartY: -300
     Attenuation: 0.002
     AutoExposureLimit: 700
+    NoteSpawnIntensity: 1
     LegacyAutoExposure: 0
     defaultsCaptured: 1
     defaultOffset: 0
@@ -37753,6 +38831,7 @@ MonoBehaviour:
     defaultStartY: -300
     defaultAttenuation: 0.002
     defaultAutoExposureLimit: 700
+    defaultNoteSpawnIntensity: 1
     defaultLegacyAutoExposure: 0
   ChromaIDMarkers:
   - {fileID: 1928603995}
@@ -38015,6 +39094,293 @@ MonoBehaviour:
   - {fileID: 648935876}
   - {fileID: 490991210}
   - {fileID: 37670374}
+  - {fileID: 1132575765}
+  NativeSiblingCounts:
+  - ParentId: LinkinParkEnvironment.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.
+    ChildCount: 70
+  - ParentId: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.
+    ChildCount: 7
+  - ParentId: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.[4]SaberBurnMarksParticles.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[12]TrackMirror.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[17]Tunnel.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[18]Tunnel (1).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[19]Tunnel (2).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[20]Tunnel (3).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[21]Tunnel (4).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[22]Tunnel (5).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[23]Tunnel (6).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[24]Tunnel (7).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[25]Tunnel (8).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[26]Tunnel (9).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[27]Tunnel (10).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.
+    ChildCount: 3
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel.
+    ChildCount: 7
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel.[4]EnergyBarWrapper.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel.[5]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[1]LeftPanel.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[1]LeftPanel.[0]ComboPanel.
+    ChildCount: 4
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[1]LeftPanel.[0]ComboPanel.[1]ComboCanvas.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[1]LeftPanel.[1]ScoreCanvas.
+    ChildCount: 3
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.
+    ChildCount: 6
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.[3]TextOverlayPanelOutline1.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.[4]TextOverlayPanelOutline0.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[0]MultiplierCanvas.[5]TextPanel.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.
+    ChildCount: 3
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[1]Slider.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[1]Slider.[1]Handle
+      Slide Area.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[2]ProgressText.
+    ChildCount: 3
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[2]ProgressText.[0]Progress.
+    ChildCount: 3
+  - ParentId: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[2]RightPanel.[1]SongProgressCanvas.[2]ProgressText.[2]Duration.
+    ChildCount: 3
+  - ParentId: LinkinParkEnvironment.[0]Environment.[30]Spectrograms.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[34]CoreLighting.
+    ChildCount: 6
+  - ParentId: LinkinParkEnvironment.[0]Environment.[37]LaserL.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[38]LaserL (2).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[39]LarerR.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[40]LarerR (2).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[41]LaserFloor (2).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[42]LaserFloor (3).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[43]LaserFloor (4).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[46]TunnelRotatingLasersPair (2).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[50]TunnelRotatingLasersPair (6).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[54]TunnelRotatingLasersPair (10).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[57]TunnelRotatingLasersPair (13).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[59]TunnelRotatingLasersPair (15).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[0]BaseL.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[1]BaseR.
+    ChildCount: 1
+  - ParentId: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[62]LaserTop.
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[63]LaserTop (1).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[64]LaserTop (2).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[65]LaserTop (3).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[66]LaserTop (4).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[67]LaserTop (5).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[68]LaserTop (6).
+    ChildCount: 2
+  - ParentId: LinkinParkEnvironment.[0]Environment.[69]LaserTop (7).
+    ChildCount: 2
 --- !u!114 &1928603998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38053,7 +39419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7aaf5b278fe84dd08f554da632bb67b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::BakedLightDataLoader
-  LightmapData: {fileID: 0}
+  LightmapData: {fileID: 11400000, guid: 6417531825ec43148e9b2819b63098ce, type: 2}
 --- !u!1 &1936714088
 GameObject:
   m_ObjectHideFlags: 0
@@ -38122,7 +39488,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1936714088}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -38185,6 +39551,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[29]NarrowGameHUD.[0]EnergyPanel.[5]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289596
 --- !u!1 &1940616343
 GameObject:
   m_ObjectHideFlags: 0
@@ -38290,6 +39657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289666
 --- !u!114 &1940616349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38361,6 +39729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[55]TunnelRotatingLasersPair (11).[1]BaseR
+  NativeTransformInstanceId: 289846
 --- !u!1 &1966004720
 GameObject:
   m_ObjectHideFlags: 0
@@ -38466,6 +39835,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[1]BaseR.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289818
 --- !u!114 &1966004726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38597,6 +39967,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289640
 --- !u!114 &1967422890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38670,6 +40041,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[65]LaserTop (3)
+  NativeTransformInstanceId: 289552
 --- !u!114 &1971585313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38870,6 +40242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[60]TunnelRotatingLasersPair (16).[1]BaseR
+  NativeTransformInstanceId: 289844
 --- !u!1 &1983209401
 GameObject:
   m_ObjectHideFlags: 0
@@ -38916,6 +40289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[0]BaseL
+  NativeTransformInstanceId: 289732
 --- !u!1 &1985985306
 GameObject:
   m_ObjectHideFlags: 0
@@ -39022,6 +40396,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[11]PlayersPlace.[3]RectangleFakeGlow
+  NativeTransformInstanceId: 289602
 --- !u!114 &1985985312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39035,10 +40410,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::RectangleFakeGlowLightController
   Kind: 0
-  Type: 0
-  ID: 0
-  MpbController: {fileID: 0}
-  MinAlpha: 0
+  Type: 4
+  ID: 2
+  MpbController: {fileID: 1985985313}
+  MinAlpha: 1
   AlphaMultiplier: 1
   Size: {x: 2.99, y: 1.99}
   EdgeSize: 0.3
@@ -39105,6 +40480,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[45]TunnelRotatingLasersPair (1)
+  NativeTransformInstanceId: 289890
 --- !u!114 &2004464901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39189,6 +40565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[51]TunnelRotatingLasersPair (7).[0]BaseL
+  NativeTransformInstanceId: 289718
 --- !u!1 &2005355116
 GameObject:
   m_ObjectHideFlags: 0
@@ -39238,6 +40615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289752
 --- !u!114 &2005355122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39404,6 +40782,7 @@ GameObject:
   - component: {fileID: 2007518346}
   - component: {fileID: 2007518349}
   - component: {fileID: 2007518348}
+  - component: {fileID: 2007518350}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -39424,6 +40803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[26]Tunnel (9).[1]Top
+  NativeTransformInstanceId: 289936
 --- !u!4 &2007518347
 Transform:
   m_ObjectHideFlags: 0
@@ -39496,6 +40876,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2007518345}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &2007518350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007518345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.051762667, y: 0.051762667, z: 0.7509741, w: 0.16859539}
 --- !u!1 &2011472319
 GameObject:
   m_ObjectHideFlags: 0
@@ -39529,6 +40923,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[61]TunnelRotatingLasersPair (17).[1]BaseR.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289782
 --- !u!23 &2011472322
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39674,6 +41069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[67]LaserTop (5)
+  NativeTransformInstanceId: 289550
 --- !u!114 &2027163252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39877,6 +41273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[56]TunnelRotatingLasersPair (12)
+  NativeTransformInstanceId: 289908
 --- !u!114 &2037301277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39964,6 +41361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[58]TunnelRotatingLasersPair (14).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289746
 --- !u!114 &2044333831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40164,6 +41562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[47]TunnelRotatingLasersPair (3).[0]BaseL
+  NativeTransformInstanceId: 289726
 --- !u!1 &2054853519
 GameObject:
   m_ObjectHideFlags: 0
@@ -40269,6 +41668,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289516
 --- !u!114 &2054853525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40341,6 +41741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[24]Tunnel (7)
+  NativeTransformInstanceId: 289972
 --- !u!1 &2060979974
 GameObject:
   m_ObjectHideFlags: 0
@@ -40446,6 +41847,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[0]BaseL.[0]Laser.[0]BoxLight
+  NativeTransformInstanceId: 289696
 --- !u!114 &2060979980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40519,6 +41921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[21]Tunnel (4)
+  NativeTransformInstanceId: 289974
 --- !u!1 &2083716324
 GameObject:
   m_ObjectHideFlags: 0
@@ -40568,6 +41971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[44]TunnelRotatingLasersPair.[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 289520
 --- !u!114 &2083716329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40827,6 +42231,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[38]LaserL (2).[0]BoxLight
+  NativeTransformInstanceId: 289478
 --- !u!114 &2090638348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40899,6 +42304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[52]TunnelRotatingLasersPair (8).[0]BaseL
+  NativeTransformInstanceId: 289740
 --- !u!1 &2100268643
 GameObject:
   m_ObjectHideFlags: 0
@@ -40911,6 +42317,7 @@ GameObject:
   - component: {fileID: 2100268644}
   - component: {fileID: 2100268647}
   - component: {fileID: 2100268646}
+  - component: {fileID: 2100268648}
   m_Layer: 0
   m_Name: Top
   m_TagString: Untagged
@@ -40931,6 +42338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[22]Tunnel (5).[1]Top
+  NativeTransformInstanceId: 289944
 --- !u!4 &2100268645
 Transform:
   m_ObjectHideFlags: 0
@@ -41003,6 +42411,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2100268643}
   m_Mesh: {fileID: 8201437419870775723, guid: 80bd06ff81bbdbdb39e74066eb9d1e58, type: 3}
+--- !u!114 &2100268648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100268643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.051762667, y: 0.051762667, z: 0.9472632, w: 0.1091373}
 --- !u!1 &2114809767
 GameObject:
   m_ObjectHideFlags: 0
@@ -41050,6 +42472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[36]Logo
+  NativeTransformInstanceId: 289418
 --- !u!114 &2114809772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41125,7 +42548,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: d140028a6c7436b42b85a5ad5a027e31, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6241197, g: 0.68902814, b: 0.709, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -41146,6 +42569,7 @@ GameObject:
   - component: {fileID: 2119401828}
   - component: {fileID: 2119401830}
   - component: {fileID: 2119401829}
+  - component: {fileID: 2119401831}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -41181,6 +42605,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[24]Tunnel (7).[0]Floor
+  NativeTransformInstanceId: 289524
 --- !u!23 &2119401829
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -41238,6 +42663,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2119401826}
   m_Mesh: {fileID: -629719859055844128, guid: b2b69b6b3f33585d0a22ddfaee401d92, type: 3}
+--- !u!114 &2119401831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119401826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96426aaded4c476186fb77f11328b745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BakedLightmapAtlas
+  Index: 0
+  ScaleOffset: {x: 0.040039744, y: 0.040039744, z: 0.9712908, w: -0.0009769051}
 --- !u!1 &2119845194
 GameObject:
   m_ObjectHideFlags: 0
@@ -41343,6 +42782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289670
 --- !u!114 &2119845200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41414,6 +42854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[53]TunnelRotatingLasersPair (9).[0]BaseL
+  NativeTransformInstanceId: 289708
 --- !u!1 &2136290166
 GameObject:
   m_ObjectHideFlags: 0
@@ -41519,6 +42960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[48]TunnelRotatingLasersPair (4).[0]BaseL.[0]Laser.[1]BakedBloom
+  NativeTransformInstanceId: 289650
 --- !u!114 &2136290172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41593,6 +43035,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[49]TunnelRotatingLasersPair (5).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 289760
 --- !u!114 &2138054042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41795,6 +43238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: LinkinParkEnvironment.[0]Environment.[30]Spectrograms
+  NativeTransformInstanceId: 289468
 --- !u!114 &2139270021
 MonoBehaviour:
   m_ObjectHideFlags: 0

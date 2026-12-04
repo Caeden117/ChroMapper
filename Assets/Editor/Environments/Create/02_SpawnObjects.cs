@@ -40,6 +40,11 @@ public partial class EnvironmentSceneCreator
                         && component.GetType() == data.ComponentType && !retainedComponents.Contains(component));
 
                 data.SpawnComponent(go, retained);
+                if (data is TransformData)
+                {
+                    // Chroma creates controllers in native object order, which matters for shared parent/child tracks.
+                    go.GetComponent<ChromaIDMarker>().NativeTransformInstanceId = data.InstanceId;
+                }
                 if (data.Instance != null) retainedComponents.Add(data.Instance);
             }
 
@@ -91,6 +96,14 @@ public partial class EnvironmentSceneCreator
                 comp.sharedMaterials = mats.ToArray();
                 environmentObject.Components.MeshRenderer[0].Instance = comp;
                 retainedComponents.Add(comp);
+                if (mats.Count == 1
+                    && string.Equals(mats[0].GetTag("ChroMapperRenderAfterDisplacement", false), "True",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    var displacement = go.GetOrAddComponent<ScreenDisplacementRenderer>();
+                    displacement.ConfigureAfterDisplacement();
+                    retainedComponents.Add(displacement);
+                }
             }
 
             go.name = environmentObject.GameObjectName;
