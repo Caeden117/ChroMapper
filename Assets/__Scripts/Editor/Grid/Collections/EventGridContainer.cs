@@ -45,7 +45,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
     // Reuse ID deduplication while one All Lights edit invalidates the latest scoped source in each affected lane.
     private readonly HashSet<int> interruptedRibbonLightIds = new();
 
-    // LightIdTransitionRibbonEndsAtAllLightsTransitionInterrupt needs logarithmic lookup of the next unscoped interrupt.
+    // All Lights events interrupt the same-ID links without replacing them.
     private readonly Dictionary<int, List<BaseEvent>> allLightsInterruptsByType = new();
 
     private EventDesyncRiskIndex desyncRiskIndex;
@@ -92,6 +92,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
 
     public Dictionary<int, BasicLightEffect> TypeToManager = new();
     private PropMode propagationEditing = PropMode.Off;
+    private bool pausedPoolRefreshPending;
 
     public override ObjectType ContainerType => ObjectType.Event;
 
@@ -294,7 +295,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
                     events.Remove(e);
                     // Keep the compact All Lights index synchronized with authoritative event removal.
                     RemoveFromAllLightsInterruptIndex(e);
-                    // LightIdTransitionRibbonStopsAtAllLightsNonTransitionInterrupt requires restoring affected scoped lanes.
+                    // Removing an All Lights event can lengthen ribbons in several light-ID lanes.
                     RefreshScopedRibbonSourcesInterruptedByAllLights(e, events);
                 }
             }
@@ -338,7 +339,6 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
                 && !inCollection)
             {
                 RemoveLinkedLightEvents(e);
-                // LightIdTransitionRibbonEndsAtAllLightsTransitionInterrupt requires querying the new chronological interrupt.
                 AddToAllLightEvents(e);
                 LinkLightEvents(e);
                 RefreshScopedRibbonSourcesInterruptedByAllLights(e, AllLightEvents[e.Type]);
@@ -402,7 +402,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
     {
         if (AllLightEvents.TryGetValue(e.Type, out var events))
         {
-            // LightIdTransitionRibbonEndsAtAllLightsTransitionInterrupt cannot use an ID-specific Prev as global order.
+            // Prev points to the same light-ID lane, so use the event time to insert into the type-wide list.
             events.Insert(FindFirstEventAfter(events, e.JsonTime), e);
         }
         else
@@ -422,7 +422,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
             for (var eventIndex = 0; eventIndex < events.Count; eventIndex++)
             {
                 var evt = events[eventIndex];
-                if (evt.CustomLightID == null || evt.CustomLightID.Length == 0)
+                if (evt.CustomLightID == null)
                     AddToAllLightsInterruptIndex(evt);
             }
         }
@@ -431,7 +431,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
     private void AddToAllLightsInterruptIndex(BaseEvent evt)
     {
         // Scoped events cannot interrupt every lane and therefore do not belong in the compact index.
-        if (evt.CustomLightID != null && evt.CustomLightID.Length > 0)
+        if (evt.CustomLightID != null)
             return;
 
         if (!allLightsInterruptsByType.TryGetValue(evt.Type, out var interrupts))
@@ -446,7 +446,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
     private void RemoveFromAllLightsInterruptIndex(BaseEvent evt)
     {
         // Removal is edit-boundary work; the small per-type interrupt list avoids touching every scoped event.
-        if ((evt.CustomLightID != null && evt.CustomLightID.Length > 0)
+        if (evt.CustomLightID != null
             || !allLightsInterruptsByType.TryGetValue(evt.Type, out var interrupts))
         {
             return;
@@ -460,11 +460,10 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
     private void RefreshScopedRibbonSourcesInterruptedByAllLights(BaseEvent interrupt, List<BaseEvent> events)
     {
         // OEM transitions are already refreshed through LinkLightEvents' single chronological Prev/Next lane. The
-        // LightIdTransitionRibbon interruption regressions need this additional scan only when Chroma splits that lane
-        // by light ID, because one All Lights event can then invalidate several otherwise-unlinked scoped predecessors.
+        // An All Lights event can change the end of a ribbon in every split light-ID lane.
         if (!Settings.Instance.EmulateChromaAdvanced
             || !Settings.Instance.LightIDTransitionSupport
-            || (interrupt.CustomLightID != null && interrupt.CustomLightID.Length > 0))
+            || interrupt.CustomLightID != null)
         {
             return;
         }
@@ -478,8 +477,11 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
                 continue;
 
             var sourceLightIds = source.CustomLightID;
-            if (sourceLightIds == null || sourceLightIds.Length == 0)
+            if (sourceLightIds == null)
                 break;
+
+            if (sourceLightIds.Length == 0)
+                continue;
 
             // Only the latest source for an ID can gain or lose this All Lights endpoint.
             if (!interruptedRibbonLightIds.Add(sourceLightIds[0]))
@@ -533,7 +535,6 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
             return endSongBpmTime >= source.SongBpmTime;
         }
 
-        // LightIdTransitionRibbonStopsAtAllLightsNonTransitionInterrupt requires the index to stop at All Lights.
         var nextEvent = GetEffectiveNextLightEvent(source);
         if (source.IsFade
             || source.IsFlash
@@ -554,8 +555,12 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
 
         if (Settings.Instance.EmulateChromaAdvanced && Settings.Instance.LightIDTransitionSupport)
         {
-            var thisLightID = e.CustomLightID?.FirstOrDefault();
-            return events.FindLast(x => x.JsonTime < e.JsonTime && thisLightID == x.CustomLightID?.FirstOrDefault());
+            var lightIds = e.CustomLightID;
+            if (lightIds is { Length: 0 })
+                return null;
+
+            var lightId = lightIds?[0];
+            return events.FindLast(candidate => candidate.JsonTime < e.JsonTime && MatchesLightId(candidate, lightId));
         }
 
         return events.FindLast(x => x.JsonTime < e.JsonTime);
@@ -567,16 +572,26 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
 
         if (Settings.Instance.EmulateChromaAdvanced && Settings.Instance.LightIDTransitionSupport)
         {
-            var thisLightID = e.CustomLightID?.FirstOrDefault();
-            return events.Find(x => x.JsonTime > e.JsonTime && thisLightID == x.CustomLightID?.FirstOrDefault());
+            var lightIds = e.CustomLightID;
+            if (lightIds is { Length: 0 })
+                return null;
+
+            var lightId = lightIds?[0];
+            return events.Find(candidate => candidate.JsonTime > e.JsonTime && MatchesLightId(candidate, lightId));
         }
 
         return events.Find(x => x.JsonTime > e.JsonTime);
     }
 
+    private static bool MatchesLightId(BaseEvent candidate, int? lightId)
+    {
+        // An empty selection lights nothing. Only an omitted selection broadcasts to the whole event type.
+        var lightIds = candidate.CustomLightID;
+        return lightIds is not { Length: 0 } && lightIds?[0] == lightId;
+    }
+
     public BaseEvent GetEffectiveNextLightEvent(BaseEvent source)
     {
-        // Both LightIdTransitionRibbon interruption regressions share this effective endpoint without changing preview links.
         if (source == null
             || !Settings.Instance.EmulateChromaAdvanced
             || !Settings.Instance.LightIDTransitionSupport
@@ -586,7 +601,6 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
             return source?.Next;
         }
 
-        // Existing Prev/Next linking already provides the next same-ID node in O(1).
         var sameIdNext = source.Next;
         if (!allLightsInterruptsByType.TryGetValue(source.Type, out var interrupts))
             return sameIdNext;
@@ -601,12 +615,8 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
             : sameIdNext;
     }
 
-    private static int FindFirstEventAfter(List<BaseEvent> events, float jsonTime)
-    {
-        // LightIdTransitionRibbonStopsAtAllLightsNonTransitionInterrupt requires the shared upper-bound helper so
-        // stacked events remain ordered without maintaining a second manual binary-search implementation here.
-        return events.AsSpan().UpperBoundBy(jsonTime, evt => evt.JsonTime);
-    }
+    private static int FindFirstEventAfter(List<BaseEvent> events, float jsonTime) =>
+        events.AsSpan().UpperBoundBy(jsonTime, static evt => evt.JsonTime);
 
     // TODO: bleh, who cares about prop ID anyway
     // public override IEnumerable<BaseObject> GrabSortedObjects()
@@ -711,8 +721,21 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
         {
             // Cancel every delayed ribbon recycle before rebuilding the stopped timeline pool.
             StopCoroutine(nameof(WaitForRibbonThenRecycle));
-            RefreshPool();
+            // Playback callbacks also reach inactive grids. Defer their edit nodes until the grid is shown.
+            pausedPoolRefreshPending = !isActiveAndEnabled;
+            if (!pausedPoolRefreshPending)
+                RefreshPool();
         }
+    }
+
+    private void OnEnable()
+    {
+        if (!pausedPoolRefreshPending)
+            return;
+
+        // The cursor can remain in the same chunk, so LateUpdate alone cannot restore a deferred pause refresh.
+        pausedPoolRefreshPending = false;
+        RefreshPool();
     }
 
     private void OnRecursiveCheckFinished(bool natural, int lastPassedIndex)
@@ -771,7 +794,6 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
         var eventContainer = con as EventContainer;
         // Rebind pooled and cloned event containers to the active environment metadata whenever they receive event data.
         eventContainer.TrackDefinitions = BeatmapContext.TrackDefinitions;
-        // LightIdTransitionRibbonEndsAtAllLightsTransitionInterrupt resolves endpoints for pooled finalized visuals.
         eventAppearance.SetAppearance(
             eventContainer,
             true,
@@ -788,11 +810,19 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
         for (var i = 0; i < events.Count; ++i)
         {
             var evt = events[i];
-            var thisLightID = evt.CustomLightID?.FirstOrDefault();
+            var lightIds = evt.CustomLightID;
+            if (lightIds is { Length: 0 })
+            {
+                evt.Prev = null;
+                evt.Next = null;
+                continue;
+            }
+
+            var lightId = lightIds?[0];
             if (lightEventsWithKnownPrevNext.Add(evt))
             {
                 evt.Prev = null;
-                if (mostRecentEventByLightId.TryGetValue(thisLightID ?? int.MinValue, out var previousEvent))
+                if (mostRecentEventByLightId.TryGetValue(lightId ?? int.MinValue, out var previousEvent))
                 {
                     evt.Prev = previousEvent;
                     previousEvent.Next = evt;
@@ -801,7 +831,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
                 evt.Next = null;
                 for (var j = i + 1; j < events.Count; j++)
                 {
-                    if (thisLightID == events[j].CustomLightID?.FirstOrDefault())
+                    if (MatchesLightId(events[j], lightId))
                     {
                         events[j].Prev = evt;
                         evt.Next = events[j];
@@ -811,7 +841,7 @@ public class EventGridContainer : BeatmapObjectContainerCollection<BaseEvent>,
             }
 
             // Default is int.MinValue because there's going some mapper that will use negative lightID
-            mostRecentEventByLightId[thisLightID ?? int.MinValue] = evt;
+            mostRecentEventByLightId[lightId ?? int.MinValue] = evt;
         }
     }
 

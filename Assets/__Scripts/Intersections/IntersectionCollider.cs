@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -40,6 +40,9 @@ public class IntersectionCollider : MonoBehaviour
     ///     The cached layers that the collider is on.
     /// </summary>
     [NonSerialized] public int CollisionLayer;
+
+    // A ribbon can render on an editor layer while sharing the picking layer of its event.
+    [NonSerialized] public int CollisionLayerOverride = -1;
 
     /// <summary>
     ///     The group the collider is in
@@ -88,7 +91,9 @@ public class IntersectionCollider : MonoBehaviour
     {
         if (Mesh == null) return;
 
-        CollisionLayer = gameObject.layer;
+        CollisionLayer = CollisionLayerOverride >= 0
+            ? CollisionLayerOverride
+            : gameObject.layer;
         Mesh.GetVertices(vertexReadback);
         if (MeshVertices == null || MeshVertices.Length != vertexReadback.Count)
             Array.Resize(ref MeshVertices, vertexReadback.Count);
