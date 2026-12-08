@@ -15,11 +15,21 @@ public class MaterialLightController : LightController
     public string Property;
 
     private int propId;
-
-    private void Awake() => propId = Shader.PropertyToID(Property);
+    private Color materialColor;
 
     public override bool IsPhysical => true;
-    protected override bool Initialize() => Renderer != null;
+
+    protected override bool Initialize()
+    {
+        if (Renderer == null)
+            return false;
+
+        propId = Shader.PropertyToID(Property);
+        if (SetAlphaOnly)
+            materialColor = Renderer.sharedMaterial.GetColor(propId);
+
+        return true;
+    }
 
     public override void SetColor(Color color)
     {
@@ -29,7 +39,10 @@ public class MaterialLightController : LightController
         var adjustedColor = color;
         color.a *= AlphaIntensity;
         if (SetAlphaOnly)
+        {
+            adjustedColor = materialColor;
             adjustedColor.a = color.a;
+        }
         else
             adjustedColor = AlphaIntoColor ? new Color(color.a, color.a, color.a) : color;
 

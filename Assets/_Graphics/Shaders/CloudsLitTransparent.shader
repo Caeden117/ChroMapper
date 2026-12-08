@@ -29,6 +29,7 @@ Shader "ChroMapper/Clouds Lit Transparent"
         [ShowIfAny(_VERTEXMODE_ROTATELAYERS)] _RotateLayerSpeeds ("Rotate Layer Speeds", Vector) = (16, 6, 2, 32)
         _VertexWaveFrequency ("Vertex Wave Frequency", float) = 4
         _VertexWaveAmplitude ("Vertex Wave Amplitude", float) = 0.03
+        [HideInInspector] _CloudTimeOffset ("Cloud Time Offset (Seconds)", float) = 0
 
         [Space(20)]
         [HideInInspector] _EnableFog ("Enable Fog (Compatibility Only)", float) = 1
@@ -118,6 +119,8 @@ Shader "ChroMapper/Clouds Lit Transparent"
             float4 _DistortTexSpeed;
             float _DistortAmount;
             float4 _TimeHelperOffset;
+            // Shift only the cloud animation so the mapper can emulate session time without drifting on a scrub.
+            float _CloudTimeOffset;
             float _BackLightingBoost;
             float _FadeBottomMin;
             float _FadeBottomMax;
@@ -131,6 +134,13 @@ Shader "ChroMapper/Clouds Lit Transparent"
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Color)
             UNITY_INSTANCING_BUFFER_END(CloudProps)
 
+            // Time channels use Unity's (t / 20, t, 2t, 3t) convention; scale the
+            // seconds offset into the rotate (.x) and wave (.y) channels only.
+            float2 GetCloudTime()
+            {
+                return (_Time + _TimeHelperOffset).xz + _CloudTimeOffset * float2(0.05, 2.0);
+            }
+
             v2f vert(appdata v)
             {
                 v2f o;
@@ -141,16 +151,17 @@ Shader "ChroMapper/Clouds Lit Transparent"
 
                 float3 wp = mul(unity_ObjectToWorld, v.vertex).xyz;
                 float3 pos = wp;
+                float2 cloudTime = GetCloudTime();
                 #if defined(_VERTEXMODE_ROTATELAYERS)
                 // AudioTimeSyncController keeps the layer phase aligned with mapper playback.
                 float layerA = dot(v.rotationWeights, _RotateLayerSpeeds.xyz);
-                float angle = layerA * (_Time.x + _TimeHelperOffset.x) * 0.01745329424738884;
+                float angle = layerA * cloudTime.x * 0.01745329424738884;
                 pos = RotateObjectPositionY(wp, angle);
                 #endif
 
                 // Wave in world Y using unrotated world X for a stable phase.
                 #if defined(VERTEX_WAVE)
-                pos.y += sin(wp.x * _VertexWaveFrequency + _Time.z + _TimeHelperOffset.z) * _VertexWaveAmplitude;
+                pos.y += sin(wp.x * _VertexWaveFrequency + cloudTime.y) * _VertexWaveAmplitude;
                 #endif
 
                 o.world = pos;
@@ -200,7 +211,7 @@ Shader "ChroMapper/Clouds Lit Transparent"
                     defined(BACK_LIGHTING) && defined(DIFFUSE) && \
                     defined(DIFFUSE_TEXTURE) && defined(DISTORT_TEXTURE) && \
                     defined(FADE_BOTTOM) && defined(FADE_RUNWAY)
-                float cloudTime = _Time.x + _TimeHelperOffset.x;
+                float cloudTime = GetCloudTime().x;
                 float2 uvD = i.uv * _DistortTex_ST.xy + _DistortTex_ST.zw;
                 uvD += cloudTime * _DistortTexSpeed.xy * _DistortTex_ST.xy;
                 float4 d = tex2D(_DistortTex, uvD);
