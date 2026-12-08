@@ -57,6 +57,11 @@ MonoBehaviour:
   CoreRenderer: {fileID: 1479837386256119622}
   simpleObstacle: {fileID: 2100000, guid: 1145b3171efb541469ebd809c779e924, type: 2}
   distortObstacle: {fileID: 2100000, guid: c33b80c70e257e07aad443f4ed6b716f, type: 2}
+  flatPreviewObstacle: {fileID: 2100000, guid: 20f9c88d5cab48e2a166ad075e299ee7, type: 2}
+  editorOutline: {fileID: 2100000, guid: 24f1102fbd234b72880a2b49b8623fd7, type: 2}
+  previewOutline: {fileID: 2100000, guid: b36e07ad7ae044c29b6ba24d2e8d43ff, type: 2}
+  outlineFilter: {fileID: 7131784253937202462}
+  previewOutlineMesh: {fileID: 4300000, guid: f02e9d3a0871473a91cc2405491dd722, type: 2}
   CoreTransform: {fileID: 5721831432656677478}
   OutlineTransform: {fileID: 2116131923093648968}
   outlineRenderer: {fileID: 5097922881444473704}
@@ -374,7 +379,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8573509682411908217
 RectTransform:
   m_ObjectHideFlags: 0
