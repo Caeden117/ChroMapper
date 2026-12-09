@@ -21,6 +21,7 @@ public class Settings
     public static Settings TestRunnerSettings = new()
     {
         InstantLoadingTransitions = true, // Run the tests faster
+        ChromaticAberration = false,
         Reminder_SettingsFailed = false,
         Reminder_Loading360Levels = false,
         BeatSaberInstallation = TestRunnerInstallationDirectory,
@@ -78,9 +79,12 @@ public class Settings
     public bool QuickNoteEditing = false;
     public bool VanillaOnlyShift = true;
     public bool Animations = true;
+    public bool SyncCopiedObjectsWithSystemClipboard = true;
     // Controls the visibility and rendering cost of additional GLS group previews in the outer track.
     public float GLSOuterTrackGhostNodeOpacity = 0.8f;
     public float GLSInnerEventPreviewShrink = 0.1f;
+    public bool EnableGLSGhostPreview = true;
+    public bool DefaultGLSAffectFirst = true;
     public float PastNotesGridScale = 0.5f;
     public float SongSpeedChangeAmount = 2;
     // SongSpeed is a non-persistent setting
@@ -128,6 +132,7 @@ public class Settings
     public bool ColorFakeWalls = true;
     public bool VisualizeChromaGradients = true;
     public bool VisualizeChromaAlpha = true;
+    public bool VisualizeGLSLightTransitions = true;
     
     public string NoteModels = "Standard";
     public string EventModels = "Block";

@@ -11,6 +11,7 @@ public class ArcPlacement : BasePlacement<BaseArc, ArcContainer, ArcGridContaine
 {
     private static HashSet<BaseObject> SelectedObjects => SelectionController.SelectedObjects;
 
+    // Read arc defaults in Awake; Settings.Instance cannot be initialized from a MonoBehaviour constructor.
     [NonSerialized] public float HeadMultiplier;
     [NonSerialized] public float TailMultiplier;
 
@@ -56,7 +57,7 @@ public class ArcPlacement : BasePlacement<BaseArc, ArcContainer, ArcGridContaine
 
             SelectionController.DeselectAll();
             SelectionController.SelectedObjects = new HashSet<BaseObject>(generatedObjects);
-            SelectionController.OnSelectionChanged?.Invoke();
+            SelectionController.NotifySelectionChanged();
             SelectionController.RefreshSelectionMaterial(false);
             BeatmapActionContainer.AddAction(
                 new BeatmapObjectPlacementAction(
