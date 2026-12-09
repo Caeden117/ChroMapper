@@ -621,6 +621,30 @@ MonoBehaviour:
     m_Key: tempo.audio.recovered
     m_Metadata:
       m_Items: []
+  - m_Id: 900000000000000002
+    m_Key: tempo.detect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000003
+    m_Key: tempo.detect.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000004
+    m_Key: tempo.detect.running
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000005
+    m_Key: tempo.detect.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000006
+    m_Key: tempo.detect.edited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000007
+    m_Key: tempo.detect.read.error
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

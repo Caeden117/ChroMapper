@@ -692,6 +692,30 @@ MonoBehaviour:
     m_Localized: The audio changed. Tempo anchors kept their original times where possible. Check alignment before saving, especially if silence was added or removed at the start.
     m_Metadata:
       m_Items: []
+  - m_Id: 900000000000000002
+    m_Localized: Detect BPM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000003
+    m_Localized: Detect tempo from the audio and replace the current BPM changes?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000004
+    m_Localized: Detecting BPM...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000005
+    m_Localized: Could not find a reliable beat in the audio. The current BPM changes were kept.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000006
+    m_Localized: The tempo grid changed during detection. The detected BPM was not applied.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900000000000000007
+    m_Localized: Could not read the audio samples.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

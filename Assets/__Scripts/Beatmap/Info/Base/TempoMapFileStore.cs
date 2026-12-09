@@ -243,6 +243,7 @@ namespace Beatmap.Info
                     r.EndSampleIndex = regions[i + 1].StartSampleIndex;
                 regions[i] = r;
             }
+            SeparateCoincidentAnchors(regions);
             var original = new TempoMap(regions, data.AudioFrequency);
             if (Math.Abs((long)original.EndSample - data.AudioSamples) > 1)
                 throw new InvalidDataException("Saved tempo regions do not cover the original audio clip.");
@@ -327,11 +328,42 @@ namespace Beatmap.Info
 
         private static TempoMap FromEvents(BaseInfo info, List<BaseBpmEvent> events, int samples, int frequency)
         {
-            var visibleEvents = events.TakeWhile(evt => BaseBpmInfo.GetEventSample(evt,
-                info.BeatsPerMinute, frequency) < samples).ToList();
-            var regions = BaseBpmInfo.GetBpmInfoRegions(visibleEvents, info.BeatsPerMinute, samples, frequency);
-            var sourceEvents = visibleEvents.Count > 0 ? visibleEvents : new List<BaseBpmEvent> { new(0, info.BeatsPerMinute) };
+            // Events at the exact same beat have no intervening span. The
+            // last event at that beat is the tempo used by the mapper.
+            var sourceEvents = events.TakeWhile(evt => BaseBpmInfo.GetEventSample(evt,
+                    info.BeatsPerMinute, frequency) < samples)
+                .GroupBy(evt => evt.JsonTime).Select(group => group.Last()).ToList();
+            var regions = BaseBpmInfo.GetBpmInfoRegions(sourceEvents, info.BeatsPerMinute, samples, frequency);
+            SeparateCoincidentAnchors(regions);
+            if (sourceEvents.Count == 0) sourceEvents.Add(new BaseBpmEvent(0, info.BeatsPerMinute));
             return new TempoMap(regions, frequency, sourceEvents);
+        }
+
+        private static void SeparateCoincidentAnchors(List<BpmInfoBpmRegion> regions)
+        {
+            if (!regions.Any(region => region.StartSampleIndex == region.EndSampleIndex)) return;
+            var end = regions[^1].EndSampleIndex;
+            var sample = 0;
+            foreach (var region in regions)
+            {
+                if (region.StartSampleIndex != sample || region.EndSampleIndex < sample)
+                    throw new ArgumentException("Tempo sample anchors must be ordered and continuous.");
+                sample = region.EndSampleIndex;
+            }
+            if (end < regions.Count) throw new ArgumentException("Audio is too short for these tempo regions.");
+
+            // Keep the beat anchors and give each region at least one sample.
+            // Reserve room at the tail in case the coincident anchors are
+            // immediately before the end of the clip.
+            sample = 0;
+            for (var i = 0; i < regions.Count; i++)
+            {
+                var region = regions[i];
+                region.StartSampleIndex = sample;
+                region.EndSampleIndex = Math.Clamp(region.EndSampleIndex, sample + 1, end - (regions.Count - i - 1));
+                regions[i] = region;
+                sample = region.EndSampleIndex;
+            }
         }
 
         public static bool Save(BaseInfo info, TempoMap tempo, IEnumerable<DifficultySettings> difficulties)

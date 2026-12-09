@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Beatmap.Info;
 using TMPro;
 using UnityEngine;
@@ -51,6 +52,7 @@ public partial class TempoMapperView : MonoBehaviour, CMInput.ITimelineActions, 
     [SerializeField] private ButtonComponent undoButton;
     [SerializeField] private ButtonComponent redoButton;
     [SerializeField] private ButtonComponent saveButton;
+    [SerializeField] private ButtonComponent detectBpmButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button backButton;
     [SerializeField] private Image playIcon;
@@ -173,6 +175,7 @@ public partial class TempoMapperView : MonoBehaviour, CMInput.ITimelineActions, 
         playTooltip = play.GetComponent<Tooltip>();
         play.OnClick(TogglePlaying);
         saveButton.OnClick(Save);
+        detectBpmButton.OnClick(ConfirmBpmDetection);
         settingsButton.onClick.AddListener(OpenSettings);
         backButton.onClick.AddListener(RequestClose);
         shift.gameObject.SetActive(false);
@@ -363,12 +366,96 @@ public partial class TempoMapperView : MonoBehaviour, CMInput.ITimelineActions, 
         if (!operation(next)) { status.gameObject.SetActive(true); status.Value = Text("invalid"); return; }
         try { next.Validate(); }
         catch (ArgumentException) { status.gameObject.SetActive(true); status.Value = Text("invalid"); return; }
+        ReplaceMap(next);
+    }
+
+    private void ReplaceMap(TempoMap next)
+    {
         undo.Push(Map);
         redo.Clear();
         Map = next;
         SelectedRegion = Map.RegionAt(Sample);
+        previousBeat = -1;
         Refresh();
     }
+
+    private void ConfirmBpmDetection()
+    {
+        if (confirmationOpen || gesture != null || !detectBpmButton.Selectable.interactable) return;
+        PausePlayback();
+        confirmationOpen = true;
+        var confirm = PersistentUI.Instance.CreateNewDialogBox().WithTitle("SongEditMenu", "tempo.detect");
+        confirm.AddComponent<TextComponent>().WithInitialValue(Text("detect.confirm"));
+        confirm.AddFooterButton(DetectBpm, "SongEditMenu", "tempo.detect");
+        confirm.AddFooterButton(() => { }, "PersistentUI", "cancel");
+        confirm.Open();
+        StartCoroutine(WaitForConfirmation(confirm));
+    }
+
+    private async void DetectBpm()
+    {
+        var source = Map;
+        var clip = music.clip;
+        var cancellation = destroyCancellationToken;
+        detectBpmButton.Selectable.interactable = false;
+        try
+        {
+            detectBpmButton.SetLabelText(Text("detect.running"));
+            // Unity owns the clip. Read PCM in bounded chunks on the main thread,
+            // then run the analysis on a worker with only managed data.
+            var stride = Math.Max(1, clip.frequency / 8000);
+            var channels = clip.channels;
+            var samples = new float[clip.samples / stride];
+            var block = new float[Math.Min(16384, samples.Length) * stride * channels];
+            var blockSize = block.Length / (stride * channels);
+            for (var offset = 0; offset < samples.Length; offset += blockSize)
+            {
+                await Task.Yield();
+                cancellation.ThrowIfCancellationRequested();
+                if (!clip.GetData(block, offset * stride))
+                    throw new InvalidOperationException(Text("detect.read.error"));
+
+                var count = Math.Min(blockSize, samples.Length - offset);
+                for (var i = 0; i < count; i++)
+                {
+                    var sum = 0f;
+                    var start = i * stride * channels;
+                    for (var j = 0; j < stride * channels; j++) sum += block[start + j];
+                    samples[offset + i] = sum / (stride * channels);
+                }
+            }
+
+            var rate = clip.frequency / (double)stride;
+            var hint = BeatSaberSongContainer.Instance.Info.BeatsPerMinute;
+            var detected = await Task.Run(() => TempoDetector.Detect(samples, rate, source.Frequency,
+                source.EndSample, hint, cancellation, source), cancellation);
+            cancellation.ThrowIfCancellationRequested();
+
+            if (Map != source || gesture != null)
+                ShowDetectionMessage(Text("detect.edited"));
+            else if (detected == null)
+                ShowDetectionMessage(Text("detect.none"));
+            else if (!Map.Regions.SequenceEqual(detected.Regions))
+                ReplaceMap(detected);
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
+            if (!cancellation.IsCancellationRequested) ShowDetectionMessage(Text("error", exception.Message));
+        }
+        finally
+        {
+            if (!cancellation.IsCancellationRequested)
+            {
+                detectBpmButton.SetLabelText(Text("detect"));
+                detectBpmButton.Selectable.interactable = true;
+            }
+        }
+    }
+
+    private static void ShowDetectionMessage(string message) =>
+        PersistentUI.Instance.ShowDialogBox(message, null, PersistentUI.DialogBoxPresetType.Ok);
 
     public void BeginGesture() => gesture = Map.Copy();
 

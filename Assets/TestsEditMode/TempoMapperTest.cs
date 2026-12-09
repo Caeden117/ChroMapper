@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using Beatmap.Base;
 using Beatmap.Base.Customs;
@@ -13,6 +14,367 @@ using UnityEngine;
 
 namespace TestsEditMode
 {
+    public class TempoDetectorTest
+    {
+        [TestCase("steady")]
+        [TestCase("steady with a late hit")]
+        [TestCase("drift")]
+        [TestCase("change")]
+        [TestCase("slowdown")]
+        [TestCase("half time")]
+        [TestCase("half time", 120)]
+        [TestCase("offset")]
+        public void DetectBpmFollowsTheAudioGrid(string pattern, int hint = 110)
+        {
+            const int frequency = 8000;
+            var times = new double[pattern == "half time" ? 121 : 80];
+            times[0] = pattern == "offset" ? 0.24 : 0;
+            for (var beat = 1; beat < times.Length; beat++)
+            {
+                var period = pattern switch
+                {
+                    "drift" => 0.5 + 0.05 * Math.Sin(beat * Math.PI / 40),
+                    "change" when beat > 40 => 60d / 162,
+                    "slowdown" when beat > 40 => 60d / 90,
+                    "half time" when beat > 40 => 1,
+                    _ => 0.5
+                };
+                times[beat] = times[beat - 1] + period;
+            }
+            if (pattern == "steady with a late hit") times[30] += 0.035;
+
+            var audio = PulseTrain(times, frequency);
+
+            var detected = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, hint);
+            Assert.That(detected, Is.Not.Null);
+            for (var beat = 2; beat < times.Length; beat++)
+            {
+                var actualBeat = detected.BeatAt((int)Math.Round(times[beat] * frequency));
+                Assert.That(actualBeat, Is.EqualTo(beat).Within(0.12), $"Beat {beat} at {times[beat]:F3}s");
+            }
+
+            if (pattern.StartsWith("steady", StringComparison.Ordinal))
+            {
+                Assert.That(detected.Regions, Has.Count.EqualTo(1));
+                Assert.That(detected.Bpm(0), Is.EqualTo(120).Within(0.1));
+            }
+            if (pattern == "change")
+                Assert.That(detected.Bpm(detected.RegionAt(audio.Length - 1)), Is.EqualTo(162).Within(0.5));
+            if (pattern == "slowdown")
+                Assert.That(detected.Bpm(detected.RegionAt(audio.Length - 1)), Is.EqualTo(90).Within(0.5));
+            if (pattern == "half time")
+                Assert.That(detected.Bpm(detected.RegionAt(audio.Length - 1)), Is.EqualTo(60).Within(0.5));
+        }
+
+        [TestCase(105, 2)]
+        [TestCase(322, 1)]
+        [TestCase(322, 1, 329)]
+        public void DetectBpmKeepsAPhaseLockedBeatOrItsOctave(double bpm, int pulsesPerBeat, double hint = 0)
+        {
+            const int frequency = 8000;
+            var times = Enumerable.Range(0, 240).Select(pulse => pulse * 60 / (bpm * pulsesPerBeat)).ToArray();
+            var audio = PulseTrain(times, frequency);
+            var detected = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, hint > 0 ? hint : bpm);
+
+            Assert.That(detected, Is.Not.Null);
+            var measured = detected.Bpm(detected.Regions.Count - 1);
+            Assert.That(new[] { bpm / 2, bpm, bpm * 2 }.Any(rate => Math.Abs(measured - rate) < 0.5), Is.True);
+            for (var start = 2; (start + 4) * frequency <= detected.EndSample; start += 2)
+            {
+                var windowBpm = 15 * (detected.BeatAt((start + 4) * frequency) - detected.BeatAt(start * frequency));
+                Assert.That(windowBpm, Is.EqualTo(measured).Within(0.5), $"Window starting at {start}s");
+            }
+        }
+
+        [TestCase(164.02, 164)]
+        [TestCase(164.10, 164.10)]
+        public void DetectBpmPrefersAnEquallySupportedMetadataOctave(double pulseBpm, double expectedBpm)
+        {
+            const int frequency = 8000;
+            var times = Enumerable.Range(0, 520).Select(beat => beat * 60 / pulseBpm).ToArray();
+            var audio = PulseTrain(times, frequency);
+            var detected = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 82);
+
+            Assert.That(detected, Is.Not.Null);
+            Assert.That(detected.Bpm(detected.Regions.Count - 1), Is.EqualTo(expectedBpm).Within(0.005));
+        }
+
+        [Test]
+        public void DetectBpmTracksThePulseThroughAlternatingAccents()
+        {
+            const int frequency = 8000;
+            var times = new double[121];
+            for (var beat = 1; beat < times.Length; beat++)
+                times[beat] = times[beat - 1] + 0.49 + 0.015 * Math.Sin(beat / 12d);
+
+            var audio = PulseTrain(times, frequency, alternateAccents: true);
+            var detected = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 122);
+            Assert.That(detected, Is.Not.Null);
+            for (var beat = 0; beat + 8 < times.Length; beat += 4)
+            {
+                var start = (int)Math.Round(times[beat] * frequency);
+                var end = (int)Math.Round(times[beat + 8] * frequency);
+                var bpmPerBeat = 60d * frequency / (end - start);
+                var expectedBpm = 8 * bpmPerBeat;
+                var measuredBpm = (detected.BeatAt(end) - detected.BeatAt(start)) * bpmPerBeat;
+                Assert.That(measuredBpm, Is.EqualTo(expectedBpm).Within(5), $"Window starting at beat {beat}");
+            }
+        }
+
+        [TestCase(0, 120, 120)]
+        [TestCase(16, 180, 120)]
+        [TestCase(48, 180, 180)]
+        public void DetectBpmFollowsMeterChangesOverTheSameUnderlyingPulse(int compoundStart,
+            double openingBpm, double closingBpm)
+        {
+            const int frequency = 8000;
+            const int subdivisionsPerSecond = 6;
+            var audio = new float[48 * frequency];
+            for (var tick = 0; tick < 48 * subdivisionsPerSecond; tick++)
+            {
+                var compound = tick >= compoundStart * subdivisionsPerSecond;
+                var gain = compound
+                    ? (tick % 6) switch { 0 => 1, 3 => 0.62, 2 or 4 => 0.34, _ => 0 }
+                    : (tick % 8) switch { 0 => 1, 2 or 4 or 6 => 0.23, _ => 0 };
+                var sample = (int)Math.Round(tick * frequency / (double)subdivisionsPerSecond);
+                for (var i = 0; i < 160; i++)
+                    audio[sample + i] = (float)(gain * Math.Sin(i * 0.3) * Math.Exp(-i / 25d));
+            }
+
+            var map = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 135);
+            Assert.That(map, Is.Not.Null);
+            double AverageBpm(int start) => 15 * (map.BeatAt((start + 4) * frequency) - map.BeatAt(start * frequency));
+            Assert.That(AverageBpm(4), Is.EqualTo(openingBpm).Within(2));
+            Assert.That(AverageBpm(32), Is.EqualTo(closingBpm).Within(2));
+        }
+
+        [TestCase(0, 105.33)]
+        [TestCase(0.1, 79)]
+        public void DetectBpmRequiresIndependentEvidenceForAnAlternateCrossPulse(double alternateGain,
+            double expectedBpm)
+        {
+            const int frequency = 8000;
+            const double period = 60d / 79;
+            var audio = new float[62 * frequency];
+            for (var time = 0d; time < 11; time += period) AddPulse(time, 1);
+            for (var time = 47d; time < 61; time += period) AddPulse(time, 1);
+            for (var span = 0; span < 12; span++)
+            {
+                var start = 11 + span * 3 * period + 0.03 * Math.Sin(span * 0.5);
+                for (var beat = 0; beat < 4; beat++) AddPulse(start + beat * 0.75 * period, beat == 0 ? 1 : 0.62);
+                for (var beat = 1; beat < 3; beat++) AddPulse(start + beat * period, alternateGain);
+            }
+
+            var map = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 79);
+            Assert.That(map, Is.Not.Null);
+            var averageBpm = 15 * (map.BeatAt(26 * frequency) - map.BeatAt(22 * frequency));
+            Assert.That(averageBpm, Is.EqualTo(expectedBpm).Within(2));
+
+            void AddPulse(double time, double gain)
+            {
+                var sample = (int)Math.Round(time * frequency);
+                for (var i = 0; i < 160; i++)
+                    audio[sample + i] += (float)(gain * Math.Sin(0.31 * i) * Math.Exp(-i / 25d));
+            }
+        }
+
+        [Test]
+        public void RefineWeakPulseRequiresContextAndPreservesAnEstablishedMeter()
+        {
+            var onsets = new double[3400];
+            for (var frame = 0; frame < onsets.Length; frame += 49) onsets[frame] = 0.3;
+            var original = Enumerable.Repeat(45, 68).ToArray();
+            var periods = (int[])original.Clone();
+            periods[35] = 67;
+
+            TempoDetector.RefineWeakPulse(onsets, periods, original, default);
+
+            Assert.That(periods[30], Is.EqualTo(49));
+            Assert.That(periods[35], Is.EqualTo(67));
+            Assert.That(periods[0], Is.EqualTo(45));
+            Assert.That(periods[^1], Is.EqualTo(45));
+        }
+
+        [TestCase(0.035, false)]
+        [TestCase(0.035, true)]
+        [TestCase(0.3, false)]
+        public void DetectBpmAlignsSupportedReferenceAndRejectsAnOffbeatGrid(double shift, bool fastSubdivision)
+        {
+            const int frequency = 8000;
+            var times = new double[61];
+            for (var beat = 1; beat < times.Length; beat++)
+            {
+                var period = beat <= 30 ? 0.5 : 0.75 + 0.02 * Math.Sin(beat / 4d);
+                if (fastSubdivision && beat == 31) period = 0.18;
+                times[beat] = times[beat - 1] + period;
+            }
+
+            var audio = PulseTrain(times, frequency);
+            var endSample = audio.Length - 1;
+            var boundaries = fastSubdivision ? new[] { 0, 20, 30, 31, 40, 60 } : new[] { 0, 20, 30, 40, 60 };
+            var regions = new BpmInfoBpmRegion[boundaries.Length - 1];
+            for (var i = 0; i < regions.Length; i++)
+            {
+                var beat = boundaries[i];
+                var nextBeat = boundaries[i + 1];
+                // A stale grid has extra beats as well as an offset.
+                var startBeat = shift < 0.1 ? beat : beat * 1.2f;
+                var endBeat = shift < 0.1 ? nextBeat : nextBeat * 1.2f;
+                regions[i] = new BpmInfoBpmRegion
+                {
+                    StartSampleIndex = i == 0 ? 0 : regions[i - 1].EndSampleIndex,
+                    EndSampleIndex = i == regions.Length - 1 ? endSample
+                        : (int)Math.Round((times[nextBeat] + shift) * frequency),
+                    StartBeat = startBeat,
+                    EndBeat = endBeat
+                };
+            }
+
+            var reference = new TempoMap(regions, frequency);
+            var detected = TempoDetector.Detect(audio, frequency, frequency, endSample, 120, reference: reference);
+            Assert.That(detected, Is.Not.Null);
+            if (shift < 0.1)
+            {
+                Assert.That(detected.Regions[^1].EndBeat, Is.EqualTo(reference.Regions[^1].EndBeat));
+                foreach (var beat in new[] { 20, 40 })
+                {
+                    var anchor = detected.Regions.Single(region => region.StartBeat == beat);
+                    Assert.That(anchor.StartSampleIndex / (double)frequency, Is.EqualTo(times[beat]).Within(0.02));
+                }
+                if (fastSubdivision)
+                {
+                    var sample = (int)Math.Round((times[30] + times[31]) / 2 * frequency);
+                    Assert.That(detected.Bpm(detected.RegionAt(sample)), Is.GreaterThan(240));
+                }
+            }
+            else
+            {
+                var independent = TempoDetector.Detect(audio, frequency, frequency, endSample, 120);
+                Assert.That(independent, Is.Not.Null);
+                Assert.That(detected.Regions, Is.EqualTo(independent.Regions));
+            }
+        }
+
+        [Test]
+        public void SameSampleTempoEventsOpenAndSurviveDetection()
+        {
+            const int frequency = 8000;
+            const float markerBeat = 40;
+            const float nextBeat = 40.01f;
+            var info = new BaseInfo { Version = "2.0.0", BeatsPerMinute = 120 };
+            var difficulty = new BaseDifficulty { Version = "2.0.0" };
+            difficulty.BpmEvents.Add(new BaseBpmEvent(0, 120));
+            difficulty.BpmEvents.Add(new BaseBpmEvent(4, 60));
+            difficulty.BpmEvents.Add(new BaseBpmEvent(4, 120));
+            difficulty.BpmEvents.Add(new BaseBpmEvent(markerBeat, 100000));
+            difficulty.BpmEvents.Add(new BaseBpmEvent(nextBeat, 120));
+
+            var times = Enumerable.Range(0, 81).Select(beat => beat * 0.5 + (beat == 4 ? 0.035 : 0)).ToArray();
+            var audio = PulseTrain(times, frequency);
+            var reference = TempoMapFileStore.Load(info, difficulty, audio.Length - 1, frequency);
+            Assert.That(reference.ToEvents().Select(evt => evt.Bpm), Is.EqualTo(new[] { 120f, 120f, 100000f, 120f }));
+            var marker = reference.Regions.Single(region => region.StartBeat == markerBeat);
+            Assert.That(marker.EndBeat, Is.EqualTo(nextBeat));
+            Assert.That(marker.EndSampleIndex - marker.StartSampleIndex, Is.EqualTo(1));
+
+            var detected = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 120, reference: reference);
+            Assert.That(detected.Regions, Is.Not.EqualTo(reference.Regions));
+            Assert.That(detected.Regions.Single(region => region.StartBeat == markerBeat), Is.EqualTo(marker));
+            Assert.That(detected.ToEvents().Single(evt => evt.JsonTime == markerBeat).Bpm, Is.EqualTo(100000));
+            Assert.That(detected.Regions[^1].EndBeat, Is.EqualTo(reference.Regions[^1].EndBeat));
+        }
+
+        [TestCase(26)]
+        [TestCase(34)]
+        public void TempoBoundaryFollowsOnsetEvidenceOnEachSide(int estimatedBoundary)
+        {
+            const int actualBoundary = 30;
+            const int step = 50;
+            var onsets = new double[60 * step];
+            for (var frame = 0; frame < actualBoundary * step; frame += 50) onsets[frame] = 1;
+            for (var frame = actualBoundary * step; frame < onsets.Length; frame += 75) onsets[frame] = 1;
+            var periods = Enumerable.Range(0, 60).Select(window => window < estimatedBoundary ? 50 : 75).ToArray();
+            var unsupported = (int[])periods.Clone();
+
+            TempoDetector.RefineTempoBoundaries(new double[onsets.Length], unsupported, default);
+            Assert.That(unsupported, Is.EqualTo(periods));
+
+            TempoDetector.RefineTempoBoundaries(onsets, periods, default);
+            Assert.That(Array.IndexOf(periods, 75), Is.EqualTo(actualBoundary).Within(1));
+            Assert.That(periods.Count(period => period != 50 && period != 75), Is.Zero);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void MeterSwitchRefinementPreservesTheBeatCount(bool lateSwitches)
+        {
+            const double frameSeconds = 0.01;
+            const double firstSwitch = 12;
+            const double secondSwitch = 24;
+            const double commonCycle = 2.4;
+            var delay = lateSwitches ? commonCycle : 0;
+            var expected = BeatGrid(firstSwitch, secondSwitch);
+            var detected = BeatGrid(firstSwitch + delay, secondSwitch + delay);
+            var end = detected[^1];
+            var count = detected.Count;
+            var onsets = new double[4400];
+            foreach (var beat in expected) onsets[(int)Math.Round(beat / frameSeconds)] = 1;
+            var periods = Enumerable.Range(0, 88).Select(window =>
+                window * 0.5 >= firstSwitch + delay && window * 0.5 < secondSwitch + delay ? 80 : 120).ToArray();
+
+            TempoDetector.RefineMeterSwitches(detected, onsets, periods, frameSeconds, default);
+
+            Assert.That(detected, Has.Count.EqualTo(count));
+            Assert.That(detected[0], Is.Zero);
+            Assert.That(detected[^1], Is.EqualTo(end));
+            for (var beat = 0; beat < count; beat++)
+                Assert.That(detected[beat], Is.EqualTo(expected[beat]).Within(0.05), $"Beat {beat}");
+
+            static System.Collections.Generic.List<double> BeatGrid(double first, double second) =>
+                Enumerable.Range(0, (int)Math.Round(first / 1.2)).Select(beat => 1.2 * beat)
+                    .Concat(Enumerable.Range(0, (int)Math.Round((second - first) / 0.8)).Select(beat => first + 0.8 * beat))
+                    .Concat(Enumerable.Range(0, (int)Math.Round((42 - second) / 1.2) + 1).Select(beat => second + 1.2 * beat))
+                    .ToList();
+        }
+
+        private static float[] PulseTrain(double[] times, int frequency, bool alternateAccents = false)
+        {
+            var audio = new float[(int)((times[^1] + 1) * frequency)];
+            for (var beat = 0; beat < times.Length; beat++)
+            {
+                var sample = (int)Math.Round(times[beat] * frequency);
+                var gain = alternateAccents && beat % 2 != 0 ? 0.2 : 1;
+                for (var i = 0; i < 200; i++)
+                    audio[sample + i] = (float)(gain * Math.Sin(i * 0.3) * Math.Exp(-i / 30d));
+            }
+            return audio;
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DetectBpmRejectsAudioWithoutAPulse(bool noise)
+        {
+            const int frequency = 8000;
+            var audio = new float[frequency * 10];
+            if (noise)
+            {
+                var random = new System.Random(42);
+                for (var i = 0; i < audio.Length; i++) audio[i] = (float)(random.NextDouble() * 2 - 1);
+            }
+            Assert.That(TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 120), Is.Null);
+        }
+
+        [Test]
+        public void TempoMapperPrefabHasOneDetectBpmButton()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Prefabs/UI/Tempo Mapper.prefab");
+            var view = prefab.GetComponent<TempoMapperView>();
+            var button = new SerializedObject(view).FindProperty("detectBpmButton").objectReferenceValue;
+            Assert.That(button, Is.SameAs(prefab.GetComponentsInChildren<ButtonComponent>(true)
+                .Single(component => component.name == "Detect BPM")));
+        }
+    }
+
     public class TempoMapperTest
     {
         private int previousMapVersion;

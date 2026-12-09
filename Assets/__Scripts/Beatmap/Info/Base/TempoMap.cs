@@ -45,11 +45,10 @@ namespace Beatmap.Info
             return 0;
         }
 
-        public double Bpm(int index)
-        {
-            var r = Regions[index];
-            return (double)(r.EndBeat - r.StartBeat) * Frequency * 60 / (r.EndSampleIndex - r.StartSampleIndex);
-        }
+        public double Bpm(int index) => Bpm(Regions[index]);
+
+        private double Bpm(BpmInfoBpmRegion region) =>
+            (double)(region.EndBeat - region.StartBeat) * Frequency * 60 / (region.EndSampleIndex - region.StartSampleIndex);
 
         public double BeatAt(int sample)
         {
@@ -176,6 +175,17 @@ namespace Beatmap.Info
             sourceBpms != null && index < sourceBpms.Length && region.Equals(sourceRegions[index])
                 ? sourceBpms[index]
                 : (float)Bpm(index))).ToList();
+
+        internal TempoMap WithAlignedRegions(List<BpmInfoBpmRegion> regions)
+        {
+            if (sourceRegions == null) return new TempoMap(regions, Frequency);
+
+            var authored = sourceRegions.Zip(sourceBpms, (region, bpm) => (region, bpm))
+                .ToDictionary(pair => pair.region, pair => pair.bpm);
+            var events = regions.Select(region => new BaseBpmEvent(region.StartBeat,
+                authored.TryGetValue(region, out var bpm) ? bpm : (float)Bpm(region))).ToList();
+            return new TempoMap(regions, Frequency, events);
+        }
 
         private void Rebase()
         {
