@@ -509,10 +509,32 @@ public partial class TempoMapperView : MonoBehaviour, CMInput.ITimelineActions, 
         if (inspector || Time.realtimeSinceStartupAsDouble - lastReadoutTime >= 0.05)
         {
             lastReadoutTime = Time.realtimeSinceStartupAsDouble;
-            var seconds = Sample / (double)Map.Frequency;
-            position.Value = Text("statistics", (int)(seconds / 60), seconds % 60, Map.BeatAt(Sample), SelectedRegion + 1, Map.Regions.Count);
+            RefreshPositionReadout();
         }
         RefreshRegionFields(inspector);
+    }
+
+    private void RefreshPositionReadout()
+    {
+        var seconds = Sample / (double)Map.Frequency;
+        var lastMinute = Map.EndSample / (60d * Map.Frequency);
+        var regionCount = Map.Regions.Count;
+        var readout = Text("statistics", new ReadoutNumber((int)(seconds / 60), (int)lastMinute), seconds % 60,
+            new ReadoutNumber(Map.BeatAt(Sample), Map.Regions[^1].EndBeat),
+            new ReadoutNumber(SelectedRegion + 1, regionCount), regionCount);
+        position.Value = $"<mspace=0.4em>{readout}</mspace>";
+    }
+
+    // Respect the locale's format while reserving enough cells for the largest value in the map.
+    private readonly struct ReadoutNumber : IFormattable
+    {
+        private readonly double value;
+        private readonly double maximum;
+
+        public ReadoutNumber(double value, double maximum) => (this.value, this.maximum) = (value, maximum);
+
+        public string ToString(string format, IFormatProvider provider) =>
+            value.ToString(format, provider).PadLeft(maximum.ToString(format, provider).Length);
     }
 
     private void RefreshRegionFields(bool inspector)
