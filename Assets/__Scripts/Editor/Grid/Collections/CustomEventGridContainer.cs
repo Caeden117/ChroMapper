@@ -21,26 +21,54 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
     [SerializeField] private GameObject customEventPrefab;
     [SerializeField] private TextMeshProUGUI customEventLabelPrefab;
     [SerializeField] private Transform customEventLabelTransform;
+    [SerializeField] private GLSGroupTrack groupLabelTemplate;
     [SerializeField] private GridChild gridChild;
     [SerializeField] private TracksManager tracksManager;
     [SerializeField] private CameraController playerCamera;
-    private List<string> customEventTypes = new();
+    private readonly List<string> customEventTypes = new();
+    private ReadOnlyCollection<string> readOnlyCustomEventTypes;
+    private readonly CustomEventLaneIndex laneIndex = new();
+    private readonly List<TextMeshProUGUI> laneLabels = new();
+    private bool lanesDirty;
+    private CustomEventLaneSections laneSections;
     public override ObjectType ContainerType => ObjectType.CustomEvent;
 
-    public ReadOnlyCollection<string> CustomEventTypes => customEventTypes.AsReadOnly();
+    public ReadOnlyCollection<string> CustomEventTypes => readOnlyCustomEventTypes;
+
+    public IReadOnlyList<CustomEventLaneIndex.Lane> Lanes => laneIndex.Lanes;
+
+    public IReadOnlyList<CustomEventLaneIndex.Section> LaneSections => laneIndex.Sections;
+
+    public int GetLaneIndex(BaseCustomEvent ev) => laneIndex.GetLaneIndex(ev);
+
+    public CustomEventLaneIndex.Lane GetLaneAtColumn(int column) => laneIndex.GetLaneAtColumn(column);
+
+    public float GetLaneOriginX() => gridChild.transform.localPosition.x / BeatmapConstant.LaneSize;
 
     public Dictionary<string, List<BaseCustomEvent>> EventsByTrack;
     private readonly List<FogAnimator> legacyFogAnimators = new();
     private readonly Dictionary<string, List<BaseCustomEvent>> parentAssignments = new();
+    private readonly List<BaseCustomEvent> parentAssignmentTimeline = new();
+    private readonly HashSet<string> rewoundParentTracks = new();
+    private int appliedParentAssignmentCount;
     private readonly List<BaseCustomEvent> playerAssignments = new();
+    private bool playerPreviewHasRoot;
+    private bool playerPreviewHasHead;
+    private bool reportedMixedPlayerTargets;
     private bool loadingEvents;
     private readonly HashSet<TrackAnimator> pendingTrackAnimations = new();
     private readonly HashSet<FogAnimator> pendingFogAnimations = new();
     private readonly HashSet<TubeBloomAnimator> pendingTubeAnimations = new();
     private LegacyFogBinding legacyFogBinding;
+    private const int denseEditEventCount = 2000;
+    private bool denseEditWindow;
+    private float previousDenseEditBeat = float.NaN;
 
     private void Start()
     {
+        if (Settings.Instance.SplitCustomEventsByTrack)
+            InitializeLaneSections();
+
         RefreshTrack();
         if (!Settings.Instance.AdvancedShit)
         {
@@ -54,11 +82,14 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
         tracksManager.PathAnimations.Reset();
         EventsByTrack = new Dictionary<string, List<BaseCustomEvent>>();
         parentAssignments.Clear();
+        parentAssignmentTimeline.Clear();
+        rewoundParentTracks.Clear();
+        appliedParentAssignmentCount = 0;
         playerAssignments.Clear();
         legacyFogBinding = null;
         // The camera rig survives map swaps, but player-track assignments belong to one map. Clear its
         // previous bindings before loading the new map's assignments.
-        playerCamera.ClearPlayerTracks();
+        ClearPlayerPreview();
 
         var span = MapObjects.AsSpan();
 
@@ -66,6 +97,7 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
         foreach (var ev in span) AddCustomEvent(ev);
         loadingEvents = false;
         CompleteAnimationEventLoad();
+        SynchronizeParentAssignmentsAt(0f);
         // Build the V2 fog assignment timeline after parsing all events so it retains callback times and file order.
         RebuildV2FogBinding();
     }
@@ -116,11 +148,9 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
     {
         var customEvent = obj as BaseCustomEvent;
         if (!customEventTypes.Contains(customEvent.Type))
-        {
             customEventTypes.Add(customEvent.Type);
-            RefreshTrack();
-        }
 
+        lanesDirty |= laneIndex.Add(customEvent);
         AddCustomEvent(customEvent);
         if (Settings.Instance.MapVersion == 2) RebuildV2FogBinding();
     }
@@ -128,6 +158,8 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
     protected override void HandleObjectDelete(BaseObject obj, bool inCollection = false)
     {
         var ev = obj as BaseCustomEvent;
+        tracksManager.ObjectAnimationUpdates.InvalidateNoteLookHistory();
+        lanesDirty |= laneIndex.Remove(ev);
 
         var tracks = ev.CustomTrack switch
         {
@@ -184,11 +216,13 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
     {
         if (ev.Type == "AssignTrackParent")
         {
+            parentAssignmentTimeline.Remove(ev);
             foreach (var child in ParentChildren(ev))
             {
                 parentAssignments[child].Remove(ev);
                 RebuildParentAssignment(child);
             }
+            appliedParentAssignmentCount = GetParentAssignmentCount(BeatmapContext.Atsc.CurrentJsonTime);
         }
 
         if (ev.Type == "AssignPlayerToTrack")
@@ -200,6 +234,9 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
     private void AddCustomEvent(BaseCustomEvent ev)
     {
+        if (!loadingEvents)
+            tracksManager.ObjectAnimationUpdates.InvalidateNoteLookHistory();
+
         var tracks = ev.CustomTrack switch
         {
             JSONString s => new List<string> { s },
@@ -268,8 +305,12 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
                 if (ev.DataParentTrack == null) return;
                 if (loadingEvents)
                     CompleteAnimationEventLoad();
+                tracksManager.GetAnimationTrack(ev.DataParentTrack);
+                parentAssignmentTimeline.Insert(
+                    parentAssignmentTimeline.AsSpan().UpperBoundBy(ev, item => item, SortComparer), ev);
                 foreach (var child in ParentChildren(ev))
                 {
+                    tracksManager.GetAnimationTrack(child);
                     if (!parentAssignments.TryGetValue(child, out var assignments))
                     {
                         assignments = new List<BaseCustomEvent>();
@@ -277,11 +318,12 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
                     }
 
                     assignments.Insert(assignments.AsSpan().UpperBoundBy(ev, item => item, SortComparer), ev);
-                    if (loadingEvents)
-                        ApplyParentAssignment(ev, child);
-                    else
+                    if (!loadingEvents)
                         RebuildParentAssignment(child);
                 }
+
+                if (!loadingEvents)
+                    appliedParentAssignmentCount = GetParentAssignmentCount(BeatmapContext.Atsc.CurrentJsonTime);
 
                 break;
             case "AssignPlayerToTrack":
@@ -305,8 +347,20 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
     private void ApplyParentAssignment(BaseCustomEvent ev, string child)
     {
-        var parent = tracksManager.GetAnimationTrack(ev.DataParentTrack);
+        var parentName = (string)ev.DataParentTrack;
+        var parent = tracksManager.GetAnimationTrack(parentName);
         var at = tracksManager.GetAnimationTrack(child);
+        var parentTarget = parent.Track.ObjectParentTransform;
+        var childTransform = at.Track.transform;
+        // Unity rejects the transform change, but the animator would still follow the invalid parent link.
+        if (parentTarget.IsChildOf(childTransform))
+        {
+            Debug.LogWarning(
+                $"AssignTrackParent would create a cycle for track [{child}] under [{parentName}]. "
+                + Beatmap.BeatmapLogContext.Describe(ev));
+            return;
+        }
+
         // Reassignment must disconnect the previous source before the proxy is reset and rebound.
         // Otherwise both parents push values, even when the new parent has no animation.
         foreach (var previousParent in at.Parents)
@@ -314,16 +368,16 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
         at.Parents.Clear();
         at.ParentWorldPositionStays = ev.DataWorldPositionStays ?? false;
-        at.Track.transform.SetParent(parent.Track.ObjectParentTransform, at.ParentWorldPositionStays);
+        childTransform.SetParent(parentTarget, at.ParentWorldPositionStays);
         if (at.Animator == null)
         {
-            at.Animator = at.gameObject.AddComponent<ObjectAnimator>();
+            at.Animator = at.gameObject.GetOrAddComponent<ObjectAnimator>();
             at.Animator.Context = BeatmapContext;
+            at.Animator.TracksManager = tracksManager;
         }
 
         at.Animator.AttachToTrack(at.Track, child, tracksManager.IsV2Map);
-        foreach (var target in at.Children)
-            target.ParentDirectTargetToTrack(at.Track.ObjectParentTransform, at.ParentWorldPositionStays);
+        at.Animator.BindPropertySource(parent);
 
         if (!parent.Children.Contains(at.Animator))
         {
@@ -332,20 +386,93 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
             parent.AddChild(at.Animator);
         }
 
-        at.Animator.BindPropertySource(parent);
+        foreach (var target in at.Children)
+        {
+            target.ParentDirectTargetToTrack(at.Track.ObjectParentTransform, at.ParentWorldPositionStays);
+            target.RefreshTrackParentBinding();
+        }
     }
 
     private void RebuildParentAssignment(string child)
     {
         // Rebuild only the edited child from its surviving assignments, after discarding the old parent's pose.
         tracksManager.ResetTrackParent(child);
+        var time = GetParentAssignmentTime(BeatmapContext.Atsc.CurrentJsonTime);
         foreach (var assignment in parentAssignments[child])
-            ApplyParentAssignment(assignment, child);
+        {
+            if (assignment.JsonTime <= time)
+                ApplyParentAssignment(assignment, child);
+        }
+    }
+
+    private float GetParentAssignmentTime(float jsonTime)
+    {
+        if (jsonTime != 0f || !UIMode.PreviewMode || BeatmapContext.Atsc.IsPlaying)
+            return jsonTime;
+
+        // At paused zero, expose the opening hierarchy without advancing track animations or playback.
+        var map = BeatSaberSongContainer.Instance.Map;
+        var seconds = BeatmapContext.Atsc.GetSecondsFromBeat((float)map.JsonTimeToSongBpmTime(0f));
+        var beat = BeatmapContext.Atsc.GetBeatFromSeconds(seconds + 1f / TimeHelper.PreviewCallbackRate);
+        return (float)map.SongBpmTimeToJsonTime(beat);
+    }
+
+    private int GetParentAssignmentCount(float jsonTime) =>
+        parentAssignmentTimeline.AsSpan().UpperBoundBy(GetParentAssignmentTime(jsonTime), assignment => assignment.JsonTime);
+
+    private void SynchronizeParentAssignments() =>
+        SynchronizeParentAssignmentsAt(BeatmapContext.Atsc.CurrentJsonTime);
+
+    private void SynchronizeParentAssignmentsOnPlay(bool playing)
+    {
+        // Discard paused-zero lookahead before the first playback tick can keep only part of it.
+        if (playing)
+            SynchronizeParentAssignments();
+    }
+
+    private void SynchronizeParentAssignmentsAt(float jsonTime)
+    {
+        var count = GetParentAssignmentCount(jsonTime);
+        if (count == appliedParentAssignmentCount)
+            return;
+
+        // Historical pose sampling uses the bound hierarchy. Rebuild cached look poses when it changes.
+        tracksManager.ObjectAnimationUpdates.InvalidateNoteLookHistory();
+        if (count < appliedParentAssignmentCount)
+        {
+            rewoundParentTracks.Clear();
+            for (var index = count; index < appliedParentAssignmentCount; index++)
+            {
+                foreach (var child in ParentChildren(parentAssignmentTimeline[index]))
+                    rewoundParentTracks.Add(child);
+            }
+            foreach (var child in rewoundParentTracks)
+                RebuildParentAssignment(child);
+        }
+        else
+        {
+            // Reparent only when the callback is reached. Early parenting detaches lasers from animated pillars.
+            for (var index = appliedParentAssignmentCount; index < count; index++)
+            {
+                var assignment = parentAssignmentTimeline[index];
+                foreach (var child in ParentChildren(assignment))
+                    ApplyParentAssignment(assignment, child);
+            }
+        }
+        appliedParentAssignmentCount = count;
+    }
+
+    private void ClearPlayerPreview()
+    {
+        playerPreviewHasRoot = false;
+        playerPreviewHasHead = false;
+        reportedMixedPlayerTargets = false;
+        playerCamera.ClearPlayerTracks();
     }
 
     private void RebuildPlayerAssignments()
     {
-        playerCamera.ClearPlayerTracks();
+        ClearPlayerPreview();
         foreach (var assignment in playerAssignments)
             ApplyPlayerAssignment(assignment);
     }
@@ -368,8 +495,22 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
             return;
         }
 
+        var isHead = playerTarget == "Head";
+        playerPreviewHasHead |= isHead;
+        playerPreviewHasRoot |= !isHead;
+        if (playerPreviewHasRoot && playerPreviewHasHead && !reportedMixedPlayerTargets)
+        {
+            reportedMixedPlayerTargets = true;
+            Debug.LogWarning("AssignPlayerToTrack uses both Root and Head, which need separate rigs in-game. "
+                + "Preview follows the Head track from its first assignment. " + Beatmap.BeatmapLogContext.Describe(ev));
+        }
+
+        // The editor has one player camera. Root can drive it only until the map assigns Head.
+        if (!isHead && playerPreviewHasHead)
+            return;
+
         playerCamera.gameObject.SetActive(true);
-        playerCamera.AddPlayerTrack(ev.JsonTime, tracksManager.GetAnimationTrack(ev.CustomTrack));
+        playerCamera.AddPlayerTrack(ev.JsonTime, tracksManager.GetAnimationTrack(ev.CustomTrack), tracksManager);
     }
 
     private FogAnimator GetFogAnimator(string track)
@@ -431,8 +572,40 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
     private void OnUIPreviewModeSwitch() => RefreshPool(true);
 
+    internal override void LateUpdate()
+    {
+        if (lanesDirty)
+            RefreshTrack();
+
+        if (UIMode.AnimationMode)
+        {
+            return;
+        }
+        if (!denseEditWindow)
+        {
+            base.LateUpdate();
+            return;
+        }
+        var time = BeatmapContext.Atsc.CurrentSongBpmTime;
+        if (time != previousDenseEditBeat)
+        {
+            previousDenseEditBeat = time;
+            RefreshPool(false);
+        }
+    }
+
+    protected override void RefreshChunkWindow(float lowerBound, float upperBound, bool forceRefresh)
+    {
+        // AnimateTrack maps can stack thousands of edit nodes. Their complete timelines remain in LoadAll.
+        denseEditWindow = ClampDenseEditWindow(denseEditEventCount, ref lowerBound, ref upperBound);
+        base.RefreshChunkWindow(lowerBound, upperBound, forceRefresh);
+    }
+
     public override void RefreshPool(bool force)
     {
+        if (lanesDirty)
+            RefreshTrack();
+
         if (UIMode.AnimationMode)
         {
             while (ObjectsWithContainers.Count > 0)
@@ -448,42 +621,95 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
     private void RefreshTrack()
     {
-        if (customEventTypes.Count == 0)
-            gridChild.Hide = true;
+        lanesDirty = false;
+        laneIndex.SortLanes();
+        if (laneSections != null)
+        {
+            laneSections.UpdateLayout(
+                laneIndex.Sections,
+                Lanes.Count,
+                Settings.Instance.SplitCustomEventsByTrack);
+        }
         else
         {
-            gridChild.Hide = false;
-            gridChild.Lane = customEventTypes.Count;
+            gridChild.Hide = Lanes.Count == 0;
+            gridChild.Lane = Lanes.Count;
         }
 
-        for (var i = 0; i < customEventLabelTransform.childCount; i++)
-            Destroy(customEventLabelTransform.GetChild(i).gameObject);
-        foreach (var str in customEventTypes)
+        while (laneLabels.Count > Lanes.Count)
         {
-            var newShit = Instantiate(customEventLabelPrefab.gameObject, customEventLabelTransform)
-                .GetComponent<TextMeshProUGUI>();
-            newShit.rectTransform.localPosition = new Vector3(customEventTypes.IndexOf(str), 0.25f, 0);
-            newShit.text = str;
+            var index = laneLabels.Count - 1;
+            laneLabels[index].gameObject.SetActive(false);
+            Destroy(laneLabels[index].gameObject);
+            laneLabels.RemoveAt(index);
         }
 
-        foreach (var obj in LoadedContainers.Values) obj.UpdateGridPosition();
+        for (var index = 0; index < Lanes.Count; index++)
+        {
+            if (index == laneLabels.Count)
+                laneLabels.Add(Instantiate(customEventLabelPrefab, customEventLabelTransform));
+
+            var label = laneLabels[index];
+            label.rectTransform.localPosition = new Vector3(Lanes[index].Column, 0.25f, 0);
+            label.richText = !Settings.Instance.SplitCustomEventsByTrack && customEventLabelPrefab.richText;
+            label.text = Lanes[index].Label;
+        }
+
+        foreach (var obj in LoadedContainers.Values)
+            obj.UpdateGridPosition();
     }
 
     internal override void SubscribeToCallbacks()
     {
+        // Subscribe before tracks are created so parenting runs before their time-change updates.
+        BeatmapContext.Atsc.OnTimeChangedEarly += SynchronizeParentAssignments;
+        BeatmapContext.Atsc.OnPlayToggled += SynchronizeParentAssignmentsOnPlay;
+        readOnlyCustomEventTypes = customEventTypes.AsReadOnly();
         EditorScaleController.OnEditorScaleChanged += HandleEditorScaleChanged;
-        LoadInitialMap.OnLevelLoaded += SetInitialTracks;
         UIMode.OnPreviewModeSwitched += OnUIPreviewModeSwitch;
+        Settings.NotifyBySettingName(nameof(Settings.SplitCustomEventsByTrack), HandleLaneSettingChanged);
+        OnMapObjectAdded += HandleMapObjectAdded;
+        OnMapObjectRemoved += HandleMapObjectRemoved;
     }
 
     internal override void UnsubscribeToCallbacks()
     {
+        BeatmapContext.Atsc.OnTimeChangedEarly -= SynchronizeParentAssignments;
+        BeatmapContext.Atsc.OnPlayToggled -= SynchronizeParentAssignmentsOnPlay;
         EditorScaleController.OnEditorScaleChanged -= HandleEditorScaleChanged;
-        LoadInitialMap.OnLevelLoaded -= SetInitialTracks;
         UIMode.OnPreviewModeSwitched -= OnUIPreviewModeSwitch;
+        Settings.StopNotifyingBySettingName(nameof(Settings.SplitCustomEventsByTrack), HandleLaneSettingChanged);
+        OnMapObjectAdded -= HandleMapObjectAdded;
+        OnMapObjectRemoved -= HandleMapObjectRemoved;
+        laneSections?.Dispose();
     }
 
-    private void SetInitialTracks()
+    protected override void OnMapObjectsAssigned() => RebuildLanes();
+
+    private void HandleLaneSettingChanged(object value)
+    {
+        if ((bool)value)
+            InitializeLaneSections();
+
+        RebuildLanes();
+        RefreshTrack();
+    }
+
+    private void InitializeLaneSections()
+    {
+        if (laneSections == null)
+        {
+            laneSections = new CustomEventLaneSections(
+                (GridLane)gridChild,
+                groupLabelTemplate);
+        }
+    }
+
+    private void HandleMapObjectAdded(BaseObject obj) => lanesDirty |= laneIndex.AddTrackReferences(obj);
+
+    private void HandleMapObjectRemoved(BaseObject obj) => lanesDirty |= laneIndex.RemoveTrackReferences(obj);
+
+    private void RebuildLanes()
     {
         var span = MapObjects.AsSpan();
 
@@ -492,11 +718,39 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
             var customEvent = span[i];
 
             if (!customEventTypes.Contains(customEvent.Type))
-            {
                 customEventTypes.Add(customEvent.Type);
-                RefreshTrack();
-            }
         }
+
+        laneIndex.Rebuild(customEventTypes, MapObjects, Settings.Instance.SplitCustomEventsByTrack);
+        if (Settings.Instance.SplitCustomEventsByTrack)
+        {
+            var map = BeatSaberSongContainer.Instance.Map;
+            AddTrackReferences(map.Notes);
+            AddTrackReferences(map.Obstacles);
+            AddTrackReferences(map.Arcs);
+            AddTrackReferences(map.Chains);
+            AddTrackReferences(map.Waypoints);
+            AddTrackReferences(map.Events);
+            AddTrackReferences(map.RotationEvents);
+            AddTrackReferences(map.NJSEvents);
+            AddTrackReferences(map.BpmEvents);
+            AddTrackReferences(map.Bookmarks);
+            AddTrackReferences(map.EnvironmentEnhancements);
+            AddTrackReferences(map.LightColorEventBoxGroups);
+            AddTrackReferences(map.LightRotationEventBoxGroups);
+            AddTrackReferences(map.LightTranslationEventBoxGroups);
+            AddTrackReferences(map.VfxEventBoxGroups);
+            foreach (var material in map.Materials.Values)
+                laneIndex.AddTrackReferences(material);
+        }
+
+        lanesDirty = true;
+    }
+
+    private void AddTrackReferences<T>(IEnumerable<T> objects) where T : BaseObject
+    {
+        foreach (var obj in objects)
+            laneIndex.AddTrackReferences(obj);
     }
 
     private void HandleEditorScaleChanged(float obj) => RefreshPool(true);
@@ -517,7 +771,8 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
     {
         if (string.IsNullOrEmpty(res) || string.IsNullOrWhiteSpace(res)) return;
         customEventTypes.Add(res);
-        customEventTypes = customEventTypes.OrderBy(x => x).ToList();
+        customEventTypes.Sort();
+        RebuildLanes();
         RefreshTrack();
     }
 
