@@ -86,6 +86,25 @@ namespace TestsEditMode
             }
         }
 
+        [Test]
+        public void DetectBpmExtrapolatesAQuietTailAtTheEstablishedTempo()
+        {
+            const int frequency = 8000;
+            var times = new double[71];
+            for (var beat = 1; beat < times.Length; beat++)
+                times[beat] = times[beat - 1] + (beat < 25 ? 0.4 : 0.5);
+            times[^1] += 0.1;
+            var audio = PulseTrain(times, frequency);
+            Array.Resize(ref audio, (int)Math.Round((times[^1] + 6) * frequency));
+
+            var detected = TempoDetector.Detect(audio, frequency, frequency, audio.Length - 1, 120);
+
+            Assert.That(detected, Is.Not.Null);
+            var tail = detected.Regions[^1];
+            Assert.That(tail.StartSampleIndex / (double)frequency, Is.EqualTo(times[^1]).Within(0.02));
+            Assert.That(detected.Bpm(detected.Regions.Count - 1), Is.EqualTo(120).Within(0.5));
+        }
+
         [TestCase(164.02, 164)]
         [TestCase(164.10, 164.10)]
         public void DetectBpmPrefersAnEquallySupportedMetadataOctave(double pulseBpm, double expectedBpm)
@@ -284,24 +303,48 @@ namespace TestsEditMode
             Assert.That(detected.Regions[^1].EndBeat, Is.EqualTo(reference.Regions[^1].EndBeat));
         }
 
-        [TestCase(26)]
-        [TestCase(34)]
-        public void TempoBoundaryFollowsOnsetEvidenceOnEachSide(int estimatedBoundary)
+        [TestCase(26, 75)]
+        [TestCase(34, 75)]
+        [TestCase(34, 55)]
+        public void TempoBoundaryFollowsOnsetEvidenceOnEachSide(int estimatedBoundary, int nextPeriod)
         {
             const int actualBoundary = 30;
             const int step = 50;
             var onsets = new double[60 * step];
             for (var frame = 0; frame < actualBoundary * step; frame += 50) onsets[frame] = 1;
-            for (var frame = actualBoundary * step; frame < onsets.Length; frame += 75) onsets[frame] = 1;
-            var periods = Enumerable.Range(0, 60).Select(window => window < estimatedBoundary ? 50 : 75).ToArray();
+            for (var frame = actualBoundary * step; frame < onsets.Length; frame += nextPeriod) onsets[frame] = 1;
+            var periods = Enumerable.Range(0, 60).Select(window => window < estimatedBoundary ? 50 : nextPeriod).ToArray();
             var unsupported = (int[])periods.Clone();
 
             TempoDetector.RefineTempoBoundaries(new double[onsets.Length], unsupported, default);
             Assert.That(unsupported, Is.EqualTo(periods));
 
             TempoDetector.RefineTempoBoundaries(onsets, periods, default);
-            Assert.That(Array.IndexOf(periods, 75), Is.EqualTo(actualBoundary).Within(1));
-            Assert.That(periods.Count(period => period != 50 && period != 75), Is.Zero);
+            Assert.That(Array.IndexOf(periods, nextPeriod), Is.EqualTo(actualBoundary).Within(1));
+            Assert.That(periods.Count(period => period != 50 && period != nextPeriod), Is.Zero);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ShortTempoTransitionNeedsOnsetSupportForACommonAnchor(bool directSwitch)
+        {
+            const double frameSeconds = 0.01;
+            const double split = 7.2;
+            var periods = Enumerable.Range(0, 30).Select(window => window < 12 ? 30 : window < 17 ? 40 : 36).ToArray();
+            var beforeFill = Enumerable.Range(0, 21).Select(beat => beat * 0.30);
+            var afterFill = Enumerable.Range(5, 16).Select(beat => split + beat * 0.36);
+            var trackedFill = Enumerable.Range(1, 6).Select(beat => 6 + beat * 0.40);
+            var beats = beforeFill.Concat(trackedFill).Concat(afterFill).ToList();
+            var original = beats.ToArray();
+            var direct = Enumerable.Range(0, 25).Select(beat => beat * 0.30)
+                .Concat(Enumerable.Range(1, 20).Select(beat => split + beat * 0.36)).ToArray();
+            var onsets = new double[1500];
+            foreach (var beat in directSwitch ? direct : original)
+                onsets[(int)Math.Round(beat / frameSeconds)] = 1;
+
+            TempoDetector.RefineShortTempoTransitions(beats, onsets, periods, frameSeconds, default);
+
+            Assert.That(beats, Is.EqualTo(directSwitch ? direct : original).Within(frameSeconds));
         }
 
         [TestCase(false)]

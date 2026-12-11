@@ -68,7 +68,11 @@ internal static partial class TempoDetector
         RefineTempoBoundaries(onsets, periods, cancellation);
         var beats = TrackBeats(onsets, periods, periodsBeforePulseRefinement, frameSeconds, cancellation);
         RefineMeterSwitches(beats, onsets, periods, frameSeconds, cancellation);
-        return beats.Count < 5 ? steady : BuildMap(beats, frequency, endSample);
+        RefineShortTempoTransitions(beats, onsets, periods, frameSeconds, cancellation);
+        if (beats.Count < 5) return steady;
+
+        var lastWindow = Math.Min(periods.Length - 1, (int)(beats[^1] / (frameSeconds * TempoWindowStep)));
+        return BuildMap(beats, frequency, endSample, periods[lastWindow] * frameSeconds);
     }
 
     private static TempoMap DetectSteadyPulse(double[] onsets, double frameSeconds, double hint,
@@ -546,7 +550,10 @@ internal static partial class TempoDetector
                 var intervening = half >= MinPeriod && Math.Abs(Math.Log(half / hint)) <= hintBand
                     ? Math.Max(correlation[half], correlation[(period + 1) / 2])
                     : 0;
-                var halfTimePenalty = 0.8 * Math.Max(0, intervening - 0.70);
+                // Alternating accents weaken this correlation even when both
+                // beats are audible. Start penalizing the slower octave at
+                // moderate support for the intervening beat.
+                var halfTimePenalty = 1.3 * Math.Max(0, intervening - 0.45);
                 next[period] = best + correlation[period] + 0.35 * correlation[2 * period]
                     - tempoPenalty[period] - halfTimePenalty;
             }
@@ -601,7 +608,12 @@ internal static partial class TempoDetector
             var twice = MeasureAccentCorrelation(accents, center, 2 * period);
             var fourTimes = MeasureAccentCorrelation(accents, center, 4 * period);
             var hintGain = Math.Abs(Math.Log(period / hint)) - Math.Abs(Math.Log(dottedPeriod / hint));
-            if (hintGain >= 0.03 || MeasureAccentCorrelation(accents, center, dottedPeriods[window]).Value >= 0.18)
+            // A repeating accent every third beat can also occur in simple
+            // meter. Require direct evidence when the dotted beat would move
+            // considerably farther from the BPM hint.
+            var minimumDottedCorrelation = hintGain < -0.12 ? Math.Max(0.18, 0.9 * pulse.Value) : 0.18;
+            if (hintGain >= 0.03
+                || MeasureAccentCorrelation(accents, center, dottedPeriods[window]).Value >= minimumDottedCorrelation)
                 accentContrast[window] = triple.Value - (twice.Value + fourTimes.Value) / 2;
             dottedPeriods[window] = (int)Math.Round(triple.Lag / 2d, MidpointRounding.AwayFromZero);
         }
@@ -897,7 +909,7 @@ internal static partial class TempoDetector
     {
         const int searchWindows = 6;
         const int edgeFrames = 10 * FramesPerSecond;
-        const double minimumTempoChange = 0.13;
+        const double minimumTempoChange = 0.08;
         const double minimumEvidenceGain = 0.055;
         var estimated = (int[])periods.Clone();
         for (var boundary = 1; boundary < estimated.Length; boundary++)
@@ -938,6 +950,18 @@ internal static partial class TempoDetector
             }
 
             if (bestEvidence - originalEvidence < minimumEvidenceGain) continue;
+            if (Math.Log(ratio) < 0.13)
+            {
+                // Nearby tempi can both match the same attacks. For small changes,
+                // require each pulse to win clearly on its own side of the split.
+                var split = bestBoundary * TempoWindowStep;
+                var left = MatchPeriod(before, split - beforeFrames, split);
+                var right = MatchPeriod(after, split, split + afterFrames);
+                if (Math.Min(left, right) < 0.25
+                    || left < 1.3 * MatchPeriod(after, split - beforeFrames, split)
+                    || right < 1.3 * MatchPeriod(before, split, split + afterFrames)) continue;
+            }
+
             for (var window = Math.Min(boundary, bestBoundary); window < Math.Max(boundary, bestBoundary); window++)
                 periods[window] = window < bestBoundary ? before : after;
 
@@ -962,6 +986,103 @@ internal static partial class TempoDetector
                 if (i >= start + period) product += onset * onsets[i - period];
             }
             return product / Math.Max(0.001, energy);
+        }
+    }
+
+    internal static void RefineShortTempoTransitions(List<double> beats, double[] onsets, int[] periods,
+        double frameSeconds, CancellationToken cancellation)
+    {
+        const int contextWindows = 6;
+        const int contextBeats = 5;
+        var windowSeconds = TempoWindowStep * frameSeconds;
+        for (var start = contextWindows; start + contextWindows < periods.Length; start++)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            var middle = periods[start];
+            var before = periods[start - 1];
+            if (middle < 1.15 * before) continue;
+
+            var end = start + 1;
+            while (end < periods.Length && Math.Abs(periods[end] - middle) <= 0.05 * middle) end++;
+            if (end - start is < 4 or > 12 || end + contextWindows > periods.Length) continue;
+            var after = periods[end];
+            if (middle < 1.10 * after || Math.Abs(Math.Log((double)after / before)) < 0.08
+                || !Stable(start - contextWindows, before) || !Stable(end, after)) continue;
+
+            var first = AtOrAfter((start - 2) * windowSeconds) - 1;
+            var last = AtOrAfter((end + 2) * windowSeconds);
+            if (first < contextBeats || last - first < 2 || last + contextBeats >= beats.Count) continue;
+            var left = MedianPeriod(first - contextBeats);
+            var right = MedianPeriod(last);
+            if (Math.Abs(left / frameSeconds - before) > 0.07 * before
+                || Math.Abs(right / frameSeconds - after) > 0.07 * after) continue;
+
+            // A brief fill can emphasize a competing pulse. The adjacent grids
+            // can continue through it if both predict the same accented switch.
+            var origin = beats[first];
+            var finish = beats[last];
+            var originalSupport = 0d;
+            for (var i = first + 1; i < last; i++) originalSupport += OnsetAt(beats[i]);
+            var best = 0d;
+            List<double> replacement = null;
+            for (var count = 1; ; count++)
+            {
+                var fromLeft = origin + count * left;
+                if (fromLeft >= Math.Min(finish, (end + 1) * windowSeconds)) break;
+                if (fromLeft < (start - 1) * windowSeconds) continue;
+                var rightCount = (int)Math.Round((finish - fromLeft) / right);
+                if (rightCount < 1) continue;
+                var fromRight = finish - rightCount * right;
+                if (Math.Abs(fromLeft - fromRight) > 0.04) continue;
+
+                var split = (fromLeft + fromRight) / 2;
+                var accent = OnsetAt(split);
+                if (accent < 0.18) continue;
+                var candidate = new List<double>(count + rightCount - 1);
+                for (var i = 1; i <= count; i++) candidate.Add(origin + (split - origin) * i / count);
+                for (var i = 1; i < rightCount; i++) candidate.Add(split + (finish - split) * i / rightCount);
+                var support = candidate.Average(OnsetAt);
+                if (support < 0.72 * originalSupport / (last - first - 1)) continue;
+                var score = support + 0.25 * accent;
+                if (score <= best) continue;
+                best = score;
+                replacement = candidate;
+            }
+
+            if (replacement == null) continue;
+            beats.RemoveRange(first + 1, last - first - 1);
+            beats.InsertRange(first + 1, replacement);
+            start = end - 1;
+        }
+
+        bool Stable(int window, int period)
+        {
+            for (var i = window; i < window + contextWindows; i++)
+                if (Math.Abs(periods[i] - period) > 0.05 * period) return false;
+            return true;
+        }
+
+        int AtOrAfter(double time)
+        {
+            var index = beats.BinarySearch(time);
+            return index >= 0 ? index : ~index;
+        }
+
+        double MedianPeriod(int start)
+        {
+            var lags = new double[contextBeats];
+            for (var i = 0; i < lags.Length; i++) lags[i] = beats[start + i + 1] - beats[start + i];
+            Array.Sort(lags);
+            return lags[lags.Length / 2];
+        }
+
+        double OnsetAt(double time)
+        {
+            var frame = (int)Math.Round(time / frameSeconds);
+            var peak = 0d;
+            for (var i = Math.Max(0, frame - 2); i <= Math.Min(onsets.Length - 1, frame + 2); i++)
+                peak = Math.Max(peak, onsets[i]);
+            return peak;
         }
     }
 
@@ -1037,7 +1158,7 @@ internal static partial class TempoDetector
         return beats;
     }
 
-    private static TempoMap BuildMap(List<double> beats, int frequency, int endSample)
+    private static TempoMap BuildMap(List<double> beats, int frequency, int endSample, double? expectedTailPeriod = null)
     {
         FitSteadyPulse(beats);
         var anchors = SimplifyGrid(beats, new[] { 0, beats.Count - 1 });
@@ -1072,7 +1193,22 @@ internal static partial class TempoDetector
             if (index == beats.Count - 1)
             {
                 var period = (beats[index] - beats[prior]) / (index - prior);
-                Add(endSample, (float)(beat + (endSample / (double)frequency - beats[index]) / period));
+                var tail = endSample / (double)frequency - beats[index];
+                // Keep the last measured beat. If its short region disagrees
+                // with both the recent pulse and the tempo estimate, extrapolate
+                // the quiet ending at the established rate.
+                if (expectedTailPeriod.HasValue && index - prior <= 2 && index >= 9 && tail >= 4 * period)
+                {
+                    var recent = Enumerable.Range(index - 8, 8).Select(i => beats[i] - beats[i - 1]).OrderBy(lag => lag).ToArray();
+                    var typical = (recent[3] + recent[4]) / 2;
+                    if (Math.Abs(period - typical) > 0.12 * typical && recent[6] - recent[1] < 0.08 * typical
+                        && Math.Abs(expectedTailPeriod.Value - typical) < 0.08 * typical)
+                    {
+                        Add(sample, beat);
+                        period = typical;
+                    }
+                }
+                Add(endSample, (float)(beat + tail / period));
             }
             else if (sample > startSample && beat > startBeat) Add(sample, beat);
             prior = index;
