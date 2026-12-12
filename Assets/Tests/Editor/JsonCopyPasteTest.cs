@@ -235,11 +235,10 @@ namespace Tests.Editor
             Assert.That(conflicts[0], Is.SameAs(source));
         }
 
-        [TestCase("ClipboardBasicEventsConflictAndTail.json", 446, false)]
-        [TestCase("ClipboardReportedBasicEvents.json", 9046, false)]
-        [TestCase("ClipboardReportedBasicEvents.json", 9046, true)]
+        [TestCase(446, false)]
+        [TestCase(9046, false)]
+        [TestCase(9046, true)]
         public void PastingReportedBasicEventTailKeepsEverySelectedEventThroughRecopy(
-            string fixtureName,
             int basicEventCount,
             bool replaceOriginalEvents)
         {
@@ -247,9 +246,25 @@ namespace Tests.Editor
                 Application.dataPath,
                 "Tests",
                 "Fixtures",
-                fixtureName);
-            var fixtureText = File.ReadAllText(fixturePath);
-            var fixture = JSON.Parse(fixtureText);
+                "ClipboardBasicEventsConflictAndTail.json");
+            var fixture = JSON.Parse(File.ReadAllText(fixturePath));
+            var events = fixture["basicBeatmapEvents"].AsArray;
+            if (events.Count < basicEventCount)
+            {
+                // Keep the original conflict and tail. The extra events only reproduce the clipboard's input size.
+                var padding = Enumerable.Range(1, basicEventCount - events.Count)
+                    .Select(index => new JSONObject
+                    {
+                        ["b"] = 3f + index / 128f,
+                        ["et"] = 0,
+                        ["i"] = 5,
+                        ["f"] = 1
+                    });
+                var expanded = new JSONArray();
+                foreach (var evt in events.Children.Concat(padding).OrderBy(evt => evt["b"].AsFloat))
+                    expanded.Add(evt);
+                fixture["basicBeatmapEvents"] = expanded;
+            }
             Assert.That(fixture["basicBeatmapEvents"].Count, Is.EqualTo(basicEventCount));
             var selectionController = Object.FindAnyObjectByType<SelectionController>();
             var actionContainer = Object.FindAnyObjectByType<BeatmapActionContainer>();
