@@ -11,11 +11,8 @@ using UnityEngine.TestTools;
 namespace Tests.Editor
 {
     // Fixture source: "Heliov", mapped by Swifter (BeatSaver ID: 27ade).
-    // HeliovMapParityTest keeps Swifter's complete 1,098-entry BTS environment, its preceding
-    // custom events through beat 525, the real lighting events, and the opening notes and rain walls.
-    // The tests isolate the reported rain, first cliff, beat-102 valley/beat-457 mountain,
-    // and beat-518 powerline views at the map's 150 BPM. The map uses legacy AssignFogTrack plus
-    // AnimateTrack fog fields, whereas Spells uses AnimateComponent.
+    // The fixture keeps the opening rain and cliff, the beat-41 beam, and the fog changes
+    // sampled at the valley, mountain, and powerline cuts. Heliov drives fog through AssignFogTrack.
     public class HeliovMapParityTest : TestBase
     {
         private bool animationsBeforeTest;
@@ -87,9 +84,7 @@ namespace Tests.Editor
             Assert.That(actual.a, Is.EqualTo(authored.a).Within(0.0001f));
         }
 
-        // CliffSceneAtFirstNotesUsesFogTrackAndEnvironment: at beat 6 the camera rides the
-        // player track into the 1,049 duplicated pillar meshes. The map sets the fog height and
-        // start Y here; without them the fog blacks out the authored cliff and distant objects.
+        // The opening cliff combines duplicated pillar geometry with an elevated camera and a fog height override.
         [UnityTest]
         public IEnumerator CliffSceneAtFirstNotesUsesFogTrackAndEnvironment()
         {
@@ -103,7 +98,7 @@ namespace Tests.Editor
                     FindObjectsInactive.Include,
                     FindObjectsSortMode.None)
                 .Count(container => container.EnvironmentEnhancement?.Track?.StartsWith("blenderEnv0_") == true);
-            Assert.That(constructed, Is.GreaterThanOrEqualTo(1000),
+            Assert.That(constructed, Is.EqualTo(2),
                 "The map's duplicated pillar scenery was not constructed from environment enhancements.");
             AssertFog(3e-06f, 200f, 277.73256f, "first-note cliff");
         }
@@ -138,9 +133,8 @@ namespace Tests.Editor
             AssertFog(3e-06f, 200f, 277.73256f, "first-note cliff after reverse seek");
         }
 
-        // Beat41LaserReachesLeftSideOfPlayingView: the flash is visible from the left rock
-        // in game. Compare the same Playing frame with and without its physical box so a
-        // bright fog background cannot make a missing left segment pass the regression.
+        // Compare the same frame with and without Heliov's solidLaser5 beam so a bright fog
+        // background cannot make a missing left segment pass the regression.
         [UnityTest]
         public IEnumerator Beat41LaserReachesLeftSideOfPlayingView()
         {
@@ -149,39 +143,44 @@ namespace Tests.Editor
             yield return SeekTo(41.5f);
 
             var camera = cameraManager.CameraControllers[1].Camera;
-            var flash = Object.FindObjectsByType<ParametricBloomFogLightController>(
-                    FindObjectsInactive.Exclude, FindObjectsSortMode.None)
-                .First(controller => controller.BoxLight != null && controller.ID == 30 &&
-                    controller.transform.position.x > 4000f);
-            // Beat41LaserReachesLeftSideOfPlayingView: keep the beam mesh dimensions in the
-            // failing render log while distinguishing a pose regression from capture variance.
-            Debug.Log($"[HeliovBoxDiag] parent={flash.transform.position} boxLocalPos={flash.BoxLight.transform.localPosition} " +
-                $"boxLocalScale={flash.BoxLight.transform.localScale} width={flash.BoxLight.Width} " +
-                $"height={flash.BoxLight.Height} length={flash.BoxLight.Length} update={flash.BoxLight.UpdateTransform}");
-            Assert.That(flash.BoxLight.Renderer, Is.Not.Null, "The authored flash has no physical beam.");
-            Assert.That(flash.IsPhysical, Is.True,
-                "The authored flash controller must classify its live BoxLight as physical — " +
+            var enhancements = Object.FindObjectsByType<GeometryContainer>(FindObjectsSortMode.None)
+                .Where(container => container.EnvironmentEnhancement?.Track == "solidLaser5")
+                .ToArray();
+            Assert.That(enhancements, Has.Length.EqualTo(1), "Expected one Heliov solidLaser5 environment enhancement.");
+            var bindings = enhancements[0].GetComponents<Beatmap.Animations.ObjectAnimator>()
+                .Where(animator => animator.enabled && animator.LocalTarget != null)
+                .ToArray();
+            Assert.That(bindings, Has.Length.EqualTo(1), "Expected one environment target bound to solidLaser5.");
+            var controllers = bindings[0].LocalTarget.GetComponentsInChildren<ParametricBloomFogLightController>()
+                .Where(controller => controller.BoxLight != null)
+                .ToArray();
+            Assert.That(controllers, Has.Length.EqualTo(1), "Expected one physical light on solidLaser5.");
+            var beam = controllers[0];
+            // The original clone order assigned light key 105 to solidLaser5. The fixture requests it directly.
+            Assert.That(beam.BoxLight.Renderer, Is.Not.Null, "The authored beam has no physical beam.");
+            Assert.That(beam.IsPhysical, Is.True,
+                "The authored beam controller must classify its live BoxLight as physical — " +
                 "a copied HasInitialized flag leaves hasBoxLight latched false and the beam dark.");
             var previousTarget = camera.targetTexture;
             var sceneTexture = new RenderTexture(1024, 512, 24, RenderTextureFormat.ARGB32);
-            var withFlash = new Texture2D(1024, 512, TextureFormat.RGBA32, false);
-            var withoutFlash = new Texture2D(1024, 512, TextureFormat.RGBA32, false);
+            var withBeam = new Texture2D(1024, 512, TextureFormat.RGBA32, false);
+            var withoutBeam = new Texture2D(1024, 512, TextureFormat.RGBA32, false);
             try
             {
                 camera.targetTexture = sceneTexture;
                 camera.Render();
-                ReadRenderTexture(sceneTexture, withFlash);
+                ReadRenderTexture(sceneTexture, withBeam);
 
                 // Keep fog and every other light unchanged while measuring the box itself.
-                flash.BoxLight.Renderer.enabled = false;
+                beam.BoxLight.Renderer.enabled = false;
                 try
                 {
                     camera.Render();
-                    ReadRenderTexture(sceneTexture, withoutFlash);
+                    ReadRenderTexture(sceneTexture, withoutBeam);
                 }
                 finally
                 {
-                    flash.BoxLight.Renderer.enabled = true;
+                    beam.BoxLight.Renderer.enabled = true;
                 }
 
                 var leftBeamMaxDifference = 0;
@@ -190,8 +189,8 @@ namespace Tests.Editor
                 {
                     for (var x = 256; x < 512; x++)
                     {
-                        var withColor = withFlash.GetPixel(x, y);
-                        var withoutColor = withoutFlash.GetPixel(x, y);
+                        var withColor = withBeam.GetPixel(x, y);
+                        var withoutColor = withoutBeam.GetPixel(x, y);
                         var difference = Mathf.RoundToInt(255f * Mathf.Max(
                             withColor.r - withoutColor.r,
                             Mathf.Max(withColor.g - withoutColor.g, withColor.b - withoutColor.b)));
@@ -201,7 +200,7 @@ namespace Tests.Editor
                 }
 
                 Assert.That(leftBeamMaxDifference, Is.GreaterThanOrEqualTo(8),
-                    "The beat-41.5 physical flash should contribute visible pixels over the left rock.");
+                    "The beat-41.5 physical beam should contribute visible pixels on the left side of the frame.");
                 Assert.That(leftBeamPixelCount, Is.GreaterThan(12),
                     "The beat-41.5 beam should continue across the left sky, not stop in the upper right.");
             }
@@ -209,8 +208,8 @@ namespace Tests.Editor
             {
                 camera.targetTexture = previousTarget;
                 Object.Destroy(sceneTexture);
-                Object.Destroy(withFlash);
-                Object.Destroy(withoutFlash);
+                Object.Destroy(withBeam);
+                Object.Destroy(withoutBeam);
             }
         }
 

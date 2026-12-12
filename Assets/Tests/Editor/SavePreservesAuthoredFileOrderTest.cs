@@ -25,7 +25,7 @@ namespace Tests.Editor
             Application.dataPath,
             "Tests",
             "Fixtures",
-            "WorldCavesInEnvironmentEssence.json");
+            "WorldCavesEnvironmentFixture.json");
 
         private int originalMapVersion;
         private int originalDecimalPrecision;

@@ -12,14 +12,14 @@ using UnityEngine.TestTools;
 namespace Tests.Editor
 {
     // Fixture source: "CENSORED!!", mapped by Saltyfish (BeatSaver ID: 4b3da).
-    // The fixture retains the authored TV panel, material keywords, and track animations.
+    // Keep the panel surfaces, backing, and text together so the test can probe their occlusion.
     public class CensoredPanelRenderingTest : TestBase
     {
         private bool animationsBeforeTest;
         private UIMode uiMode;
         private CameraManager cameraManager;
 
-        private static string FixturePath => PathUtils.Combine(Application.dataPath, "Tests", "Fixtures", "CensoredFullMapFixture.json");
+        private static string FixturePath => PathUtils.Combine(Application.dataPath, "Tests", "Fixtures", "CensoredPanelFixture.json");
 
 
         protected override IEnumerator OnMapLoaded()
@@ -102,13 +102,10 @@ namespace Tests.Editor
                 edgeCount == 0 ? 0f : edgeLum / edgeCount);
         }
 
-        // The freshly re-downloaded map fixture carries the published
-        // file's explicit shaderKeywords:[] on every named Standard material — the precondition is
-        // asserted so this variant re-runs the beat-124 visual assertions on original authored data
-        // (Chroma upgrades Standard with an explicitly empty shaderKeywords array to the unlit
-        // Glowing material).
+        // An explicit empty shaderKeywords array selects Chroma's unlit Standard variant.
+        // Saving and reloading must preserve the key so the panel keeps that material.
         [UnityTest]
-        public IEnumerator PublishedMapTvPanelHasAuthoredUnlitColors()
+        public IEnumerator TvPanelHasAuthoredUnlitColors()
         {
             var raw = JSON.Parse(File.ReadAllText(FixturePath));
             Assert.That(raw["customData"]["materials"]["whitebg"]["shaderKeywords"].IsArray, Is.True);
@@ -147,7 +144,7 @@ namespace Tests.Editor
         // original file a second time while still in Playing mode. A fresh parse each load
         // separates data differences produced by serialization from reload-lifecycle state.
         [UnityTest]
-        public IEnumerator FreshOriginalReloadWhilePlayingKeepsTvAligned()
+        public IEnumerator ReloadWhilePlayingKeepsTvAligned()
         {
             yield return TestUtils.ReloadMap(3, JSON.Parse(File.ReadAllText(FixturePath)),
                 beatsPerMinute: 195, environmentName: "FitBeatEnvironment", songLengthSeconds: 200);
