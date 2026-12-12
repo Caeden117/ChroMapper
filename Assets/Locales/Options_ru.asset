@@ -1779,6 +1779,26 @@ MonoBehaviour:
     m_Localized: Export copied objects as JSON when leaving ChroMapper and import recognized clipboard JSON when returning.
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Localized: "Скрыть эффект появления нот"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Localized: "Скрывает источники света появления нот в режимах Playing и Preview. Настройки карты и переопределения для отдельных нот по-прежнему действуют."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Localized: "Разделять пользовательские события по дорожкам треков"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Localized: "Группирует пользовательские события по типу и трекам. Дорожки AnimateTrack идут последними и включают треки объектов карты. Новые события получают цель дорожки. Дорожки треков исчезают, когда на них больше ничто не ссылается."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Localized: "Применять модели событий к пользовательским событиям"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

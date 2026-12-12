@@ -1622,6 +1622,26 @@ MonoBehaviour:
     m_Localized: Export copied objects as JSON when leaving ChroMapper and import recognized clipboard JSON when returning.
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Localized: "Hwide Note Spawn Effect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Localized: "Hwides note spawn wights in Pwaying and Pwview modes. Map settings and pew-note overrides stiww appwy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Localized: "Spwit custom events out to wanes pew twack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Localized: "Gwoups custom events by type and twacks. AnimateTrack wanes appeaw wast and incwude twacks assigned to map objects. New events inhewit the wane tawget. Twack wanes disappeaw when nothing wefewences them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Localized: "Appwy event modews to Custom Events"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

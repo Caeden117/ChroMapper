@@ -1709,6 +1709,26 @@ MonoBehaviour:
     m_Localized: Export copied objects as JSON when leaving ChroMapper and import recognized clipboard JSON when returning.
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Localized: "노트 스폰 효과 숨기기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Localized: "Playing 및 Preview 모드에서 노트 스폰 조명을 숨깁니다. 맵 설정과 노트별 재정의는 계속 적용됩니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Localized: "커스텀 이벤트를 트랙별 레인으로 분리"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Localized: "커스텀 이벤트를 유형과 트랙별로 묶습니다. AnimateTrack 레인은 마지막에 표시되며 맵 오브젝트에 지정된 트랙도 포함합니다. 새 이벤트에는 레인의 대상이 입력됩니다. 참조가 사라진 트랙 레인은 제거됩니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Localized: "커스텀 이벤트에 이벤트 모델 적용"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

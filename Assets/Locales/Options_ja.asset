@@ -1569,6 +1569,26 @@ MonoBehaviour:
     m_Localized: Export copied objects as JSON when leaving ChroMapper and import recognized clipboard JSON when returning.
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Localized: "ノーツスポーンエフェクトを非表示"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Localized: "Playing モードと Preview モードでノーツのスポーンライトを非表示にします。マップ設定とノーツごとのオーバーライドは引き続き適用されます。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Localized: "カスタムイベントをトラックごとのレーンに分割"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Localized: "カスタムイベントを種類とトラックで分類します。AnimateTrack のレーンは最後に表示され、マップオブジェクトに割り当てたトラックも含まれます。新しいイベントにはレーンの対象が設定されます。参照がなくなったトラックのレーンは消えます。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Localized: "カスタムイベントにイベントモデルを適用"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

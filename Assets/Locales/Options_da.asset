@@ -1608,6 +1608,26 @@ MonoBehaviour:
     m_Localized: Export copied objects as JSON when leaving ChroMapper and import recognized clipboard JSON when returning.
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Localized: "Skjul note-spawn-effekt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Localized: "Skjuler note-spawn-lys i tilstandene Playing og Preview. Indstillinger på kortet og tilsidesættelser pr. note gælder stadig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Localized: "Opdel brugerdefinerede events i baner pr. spor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Localized: "Grupperer brugerdefinerede events efter type og spor. AnimateTrack-baner vises til sidst og omfatter spor tildelt kortobjekter. Nye events får banens mål. Sporbaner fjernes, når intet henviser til dem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Localized: "Anvend eventmodeller på brugerdefinerede events"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
