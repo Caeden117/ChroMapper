@@ -23,20 +23,20 @@ namespace Beatmap.Base
     {
         public string DirectoryAndFile { get; set; }
 
-        public string Version { get; set; }
+        private string version;
+        private int majorVersion = -1;
 
-        public int MajorVersion
+        public string Version
         {
-            get
+            get => version;
+            set
             {
-                if (string.IsNullOrEmpty(Version))
-                {
-                    return -1;
-                }
-
-                return (int)char.GetNumericValue(Version[0]);
+                version = value;
+                majorVersion = string.IsNullOrEmpty(value) ? -1 : (int)char.GetNumericValue(value[0]);
             }
         }
+
+        public int MajorVersion => majorVersion;
 
         public List<BaseBpmEvent> BpmEvents { get; set; } = new();
         public List<BaseNote> Notes { get; set; } = new();

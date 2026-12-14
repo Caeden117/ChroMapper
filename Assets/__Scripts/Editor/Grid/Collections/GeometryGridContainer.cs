@@ -65,7 +65,7 @@ public class GeometryGridContainer : BeatmapObjectContainerCollection<BaseEnviro
             regexLookup);
         if (container == null) return;
         container.Setup();
-        if (LoadedContainers.TryAdd(eh, container)) ObjectsWithContainers.Add(eh);
+        if (LoadedContainers.TryAdd(eh, container)) AddObjectWithContainer(eh);
         geometryAppearanceSo.SetGeometryAppearance(container);
         container.Selected = SelectionController.IsObjectSelected(eh);
     }
@@ -145,7 +145,7 @@ public class GeometryGridContainer : BeatmapObjectContainerCollection<BaseEnviro
         }
 
         LoadedContainers.Clear();
-        ObjectsWithContainers.Clear();
+        ClearObjectsWithContainers();
     }
 
     public override void RefreshPool(float lowerBound, float upperBound, bool forceRefresh = false)

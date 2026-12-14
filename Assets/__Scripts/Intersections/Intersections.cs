@@ -39,7 +39,11 @@ public static partial class Intersections
     //public static void UnregisterCollider(IntersectionCollider collider) => colliders[collider.CollisionLayer].Remove(collider);
     public static void RegisterColliderToGroups(IntersectionCollider collider)
     {
+        if (collider.RegisteredSlots.Count > 0)
+            UnregisterColliderFromGroups(collider);
+
         var groupDictionary = groupedColliders[collider.CollisionLayer];
+        collider.RegisteredLayer = collider.CollisionLayer;
 
         foreach (var group in collider.CollisionGroups)
         {
@@ -49,39 +53,53 @@ public static partial class Intersections
                 groupDictionary.Add(group, list);
             }
 
+            var slotIndex = list.Count;
             list.Add(collider);
+            collider.RegisteredSlots.Add((group, slotIndex));
         }
     }
 
     public static bool UnregisterColliderFromGroups(IntersectionCollider collider)
     {
-        var groupDictionary = groupedColliders[collider.CollisionLayer];
+        if (collider.RegisteredSlots.Count == 0)
+            return false;
 
+        var groupDictionary = groupedColliders[collider.RegisteredLayer];
         var successful = false;
 
-        foreach (var group in collider.CollisionGroups)
+        for (var i = 0; i < collider.RegisteredSlots.Count; i++)
         {
-            if (groupDictionary.TryGetValue(@group, out var list))
+            var (group, slotIndex) = collider.RegisteredSlots[i];
+            if (!groupDictionary.TryGetValue(group, out var list)
+                || slotIndex >= list.Count
+                || !ReferenceEquals(list[slotIndex], collider))
             {
-                // Dense event rows share a collision group. Match the registered references without
-                // calling UnityEngine.Object.Equals for every candidate in the list.
-                for (var index = 0; index < list.Count; index++)
+                continue;
+            }
+
+            var lastIndex = list.Count - 1;
+            if (slotIndex != lastIndex)
+            {
+                var last = list[lastIndex];
+                list[slotIndex] = last;
+                for (var j = 0; j < last.RegisteredSlots.Count; j++)
                 {
-                    if (!ReferenceEquals(list[index], collider))
+                    if (last.RegisteredSlots[j].Group == group && last.RegisteredSlots[j].Index == lastIndex)
                     {
-                        continue;
+                        last.RegisteredSlots[j] = (group, slotIndex);
+                        break;
                     }
-                    list.RemoveAt(index);
-                    successful = true;
-                    break;
-                }
-                if (list.Count == 0)
-                {
-                    groupDictionary.Remove(@group);
                 }
             }
+
+            list.RemoveAt(lastIndex);
+            if (list.Count == 0)
+                groupDictionary.Remove(group);
+            successful = true;
         }
 
+        collider.RegisteredSlots.Clear();
+        collider.RegisteredLayer = -1;
         return successful;
     }
 

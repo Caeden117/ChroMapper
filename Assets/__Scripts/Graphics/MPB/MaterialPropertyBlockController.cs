@@ -8,6 +8,8 @@ public class MaterialPropertyBlockController : MonoBehaviour
     public List<Renderer> Renderers = new();
     private readonly Dictionary<Renderer, int> indexMap = new();
 
+    public int AppliedVersion { get; private set; }
+
     public MaterialPropertyBlock Mpb => mpb ??= new MaterialPropertyBlock();
     private MaterialPropertyBlock mpb;
 
@@ -21,6 +23,7 @@ public class MaterialPropertyBlockController : MonoBehaviour
     {
         var len = Renderers.Count;
         for (var i = 0; i < len; i++) Renderers[i].SetPropertyBlock(mpb);
+        AppliedVersion++;
     }
 
     public void ShowRenderer(bool active)

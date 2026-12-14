@@ -1,4 +1,5 @@
 using Beatmap.Base;
+using Beatmap.Shared;
 using TMPro;
 using UnityEngine;
 
@@ -52,6 +53,8 @@ namespace Beatmap.Containers
         public override void Setup()
         {
             displacementRenderer = CoreRenderer.GetComponent<ScreenDisplacementRenderer>();
+            if (displacementRenderer != null)
+                displacementRenderer.BindPropertyBlockController(MpbController);
             // The box-selection prefab has no outline filter; only the obstacle prefab wires one.
             editorOutlineMesh = outlineFilter != null ? outlineFilter.sharedMesh : null;
             SelectionMpbController.Mpb.SetFloat(handleScaleId, 1f);
@@ -163,29 +166,25 @@ namespace Beatmap.Containers
             return float.IsFinite(length) ? length : float.Epsilon;
         }
 
-        public Vector3 ReadSize()
-        {
-            var bounds = ObstacleData.GetShape();
-
-            return new Vector3(
-                    Mathf.Abs(bounds.Width),
-                    Mathf.Abs(bounds.Height),
-                    0f
-                )
-                * BeatmapConstant.LaneSize;
-        }
-
-        public Vector3 ReadPosition()
-        {
-            var bounds = ObstacleData.GetShape();
-
-            return new Vector3(
+        private static Vector3 PositionFromBounds(ObstacleBounds bounds) =>
+            new Vector3(
                     bounds.Position + (bounds.Width / 2.0f),
                     bounds.StartHeight + (bounds.Height < 0f ? bounds.Height : 0f),
                     0f
                 )
                 * BeatmapConstant.LaneSize;
-        }
+
+        private static Vector3 SizeFromBounds(ObstacleBounds bounds) =>
+            new Vector3(
+                    Mathf.Abs(bounds.Width),
+                    Mathf.Abs(bounds.Height),
+                    0f
+                )
+                * BeatmapConstant.LaneSize;
+
+        public Vector3 ReadSize() => SizeFromBounds(ObstacleData.GetShape());
+
+        public Vector3 ReadPosition() => PositionFromBounds(ObstacleData.GetShape());
 
         public void UpdateScaleWithLength(float length)
         {
@@ -232,12 +231,15 @@ namespace Beatmap.Containers
                     (ObstacleData.SongBpmTime * EditorScaleController.EditorScale * BeatmapConstant.LaneSize)
                     + (length < 0f ? length : 0f)
                     + BeatmapConstant.ZOffset);
-            Animator.LocalTarget.localPosition = ReadPosition();
+            var bounds = ObstacleData.GetShape();
+            Animator.LocalTarget.localPosition = PositionFromBounds(bounds);
             // Noodle "scale" resizes the visual child. Scaling the container root would also move
             // its coordinate-derived position.
             Animator.LocalTarget.localScale = ObstacleData.CustomVisualScale;
 
-            UpdateScaleWithLength(length);
+            var size = SizeFromBounds(bounds);
+            size.z = length;
+            SetScale(size);
 
             if (localRotation != Vector3.zero) Animator.LocalTarget.localEulerAngles = localRotation;
 

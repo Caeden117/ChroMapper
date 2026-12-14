@@ -142,6 +142,26 @@ namespace Beatmap.Animations
         private AnimateProperty<Color>[] materialPathColors = Array.Empty<AnimateProperty<Color>>();
         private AnimateProperty<Color>[] chainPathColors = Array.Empty<AnimateProperty<Color>>();
 
+        // Cached container type flags and Unity references avoid repeated managed-to-native null checks,
+        // Transform/GameObject property lookups, and activeSelf queries across ~2.4k active walls/frame.
+        private bool hasContainer;
+        private bool isObstacleContainer;
+        private bool isNoteContainer;
+        private bool isChainContainer;
+        private bool isGeometryContainer;
+        private Transform cachedContainerTransform;
+        private GameObject cachedLocalTargetGameObject;
+        private bool localTargetActive;
+        private AudioTimeSyncController cachedClock;
+        private bool hasCachedClock;
+
+        private bool hasWorldTarget;
+        private int lastNoodleAnimationLifetime;
+        private bool hasLivePathBaseProvider;
+
+        private GameplayTransformCache gameplayTransforms;
+        private PausedObstacleFrameCache pausedObstacleCache;
+
         public Dictionary<string, IAnimateProperty> AnimatedProperties = new();
         private IAnimateProperty[] properties = Array.Empty<IAnimateProperty>();
         private List<NotePoseContributor> notePoseContributors;
@@ -158,8 +178,33 @@ namespace Beatmap.Animations
         private static readonly int cutoutTexOffsetId = Shader.PropertyToID("_CutoutTexOffset");
         private static readonly int animSpawnedId = Shader.PropertyToID("_AnimationSpawned");
 
+        private void InvalidateGameplayStateCache()
+        {
+            pausedObstacleCache.Invalidate();
+            gameplayTransforms.Invalidate();
+        }
+
+        private void CacheTargetReferences()
+        {
+            hasContainer = container != null;
+            isObstacleContainer = container is ObstacleContainer;
+            isNoteContainer = container is NoteContainer;
+            isChainContainer = container is ChainContainer;
+            isGeometryContainer = container is GeometryContainer;
+            cachedContainerTransform = hasContainer ? container.transform : null;
+            cachedLocalTargetGameObject = LocalTarget != null ? LocalTarget.gameObject : null;
+            localTargetActive = cachedLocalTargetGameObject != null && cachedLocalTargetGameObject.activeSelf;
+            cachedClock = Context != null ? Context.Atsc : null;
+            hasCachedClock = cachedClock != null;
+        }
+
         public void ResetData()
         {
+            InvalidateGameplayStateCache();
+            lastNoodleAnimationLifetime = 0;
+            hasLivePathBaseProvider = false;
+            hasWorldTarget = false;
+            CacheTargetReferences();
             AnimatedProperties.Clear();
             notePoseContributors?.Clear();
             properties = Array.Empty<IAnimateProperty>();
@@ -294,6 +339,7 @@ namespace Beatmap.Animations
         // Disabled animators leave the update lists. Reattach them before the next frame or seek.
         private void OnEnable()
         {
+            InvalidateGameplayStateCache();
             materialTrackVersion = -1;
             materialBlockVersion = -1;
             hasAppliedGeometryPose = false;
@@ -343,6 +389,7 @@ namespace Beatmap.Animations
         // Clear streamed values before a stopped seek pushes values for its new time.
         public void FlushPendingAnimations()
         {
+            InvalidateGameplayStateCache();
             // A stopped seek can move before the first time override. Clear it before active tracks resample
             // so a future freeze does not keep the object's lifetime pinned while rewinding.
             time = null;
@@ -378,6 +425,7 @@ namespace Beatmap.Animations
 
         private void ApplyTrackAnimation()
         {
+            InvalidateGameplayStateCache();
             if (container is NoteContainer lookNote)
                 lookNote.HasHitLookRotation = false;
 
@@ -411,7 +459,8 @@ namespace Beatmap.Animations
             TargetType = TargetTypes.GameplayObject;
             // A pooled container can carry the parked-hidden visual target from the playback
             // preload lead. Start visible; UpdateAnimationState hides it again when needed.
-            LocalTarget.gameObject.SetActive(true);
+            cachedLocalTargetGameObject.SetActive(true);
+            localTargetActive = true;
             OffsetPosition.HoldUntilFlush = true;
             // A seek can run after Update, so Unity's following LateUpdate must retain its sampled pose.
             LocalRotation.HoldUntilFlush = true;
@@ -453,6 +502,7 @@ namespace Beatmap.Animations
 
             RequireAnimationTrack();
             WorldTarget = AnimationTrack.transform;
+            hasWorldTarget = WorldTarget != null;
 
             if (obj.CustomLocalRotation is JSONNode rot) LocalRotation.Preload(Quaternion.Euler(rot.ReadVector3()));
             switch (obj.CustomWorldRotation)
@@ -491,7 +541,7 @@ namespace Beatmap.Animations
                 Debug.LogError($"disableNoteGravity is bugged when combined with definitePosition, please remove it! {BeatmapLogContext.Describe(obj)}");
                 var position = AnimationTrack.ObjectParentTransform.localPosition;
                 position.y = (position.y * -0.1f) + 1;
-                AnimationTrack.ObjectParentTransform.localPosition = position;
+                AnimationTrack.SetObjectParentLocalPosition(position);
             }
 
             var boundProperties = new List<IAnimateProperty>(AnimatedProperties.Count);
@@ -499,9 +549,10 @@ namespace Beatmap.Animations
             foreach (var prop in AnimatedProperties)
             {
                 prop.Value.CompletePreparedOrder();
+                hasLivePathBaseProvider |= prop.Value.HasBaseProvider;
                 if (IsNote)
                     NotePoseContributor.AddTo(ref notePoseContributors, prop.Value);
-                if (container is ChainContainer && IsColorProperty(prop.Key))
+                if (isChainContainer && IsColorProperty(prop.Key))
                     sliceColors.Add((AnimateProperty<Color>)prop.Value);
 
                 else
@@ -569,6 +620,7 @@ namespace Beatmap.Animations
 
         internal void RefreshColorBirthTime(BaseGrid obj)
         {
+            InvalidateGameplayStateCache();
             if (deferColorUntilBirth)
                 colorBirthTime = TracksManager.GetColorBirthTime(obj);
         }
@@ -606,6 +658,7 @@ namespace Beatmap.Animations
 
             LocalTarget = AnimationThis.transform;
             WorldTarget = AnimationThis.transform;
+            hasWorldTarget = WorldTarget != null;
 
             if (eh.Scale is Vector3 scale) Scale.Default = scale;
             if (eh.Position is Vector3 p) OffsetPosition.Default = (v2 ? BeatmapConstant.LaneSize : 1f) * p;
@@ -661,6 +714,7 @@ namespace Beatmap.Animations
             TargetType = TargetTypes.Transform;
             LocalTarget = target;
             WorldTarget = target;
+            hasWorldTarget = WorldTarget != null;
             directEnvironmentTarget = true;
             directEnvironmentTargetIsV2 = v2;
             // Reuse the enhancement's mesh reference to avoid searching during animation updates.
@@ -908,6 +962,7 @@ namespace Beatmap.Animations
             trackParentTargetIsV2 = isV2Map;
             LocalTarget = track.ObjectParentTransform;
             WorldTarget = track.transform;
+            hasWorldTarget = WorldTarget != null;
             trackParentSpawnPosition = WorldTarget.localPosition;
             trackParentSpawnRotation = WorldTarget.localRotation;
             trackParentSpawnScale = WorldTarget.localScale;
@@ -1151,26 +1206,65 @@ namespace Beatmap.Animations
                 SetLifeTime(hasTrackTime ? normalized : -1f);
         }
 
+        private bool IsEligibleForPausedObstacleSkip() =>
+            isObstacleContainer
+            && TargetType == TargetTypes.GameplayObject
+            && !ShouldRecycle
+            && !hasLivePathBaseProvider
+            && hasCachedClock
+            && !cachedClock.IsPlaying
+            && !BaseProviderManager.HasLiveTrackPoseInputs;
+
+        private bool CanSkipSettledPausedObstacleFrame(float currentSongBpmTime, float time) =>
+            pausedObstacleCache.IsSettled
+            && IsEligibleForPausedObstacleSkip()
+            && !colorRestorePending
+            && pausedObstacleCache.Matches(time, currentSongBpmTime, GetTrackUpdateVersion());
+
+        private void DiscardPendingObstacleContributions()
+        {
+            LocalRotation.DiscardPending();
+            WorldRotation.DiscardPending();
+            OffsetPosition.DiscardPending();
+            LocalPosition.DiscardPending();
+            WorldPosition.DiscardPending();
+            Scale.DiscardPending();
+            Colors.DiscardPending();
+            Opacity.DiscardPending();
+            Interactable.DiscardPending();
+        }
+
         private bool UpdateAnimationState()
         {
-            var time = this.time ?? (Context.Atsc != null ? Context.Atsc.CurrentSongBpmTime : 0);
+            var currentSongBpmTime = hasCachedClock ? cachedClock.CurrentSongBpmTime : 0f;
+            var time = this.time ?? currentSongBpmTime;
+            if (CanSkipSettledPausedObstacleFrame(currentSongBpmTime, time))
+            {
+                pausedObstacleCache.SkippedUpdate = true;
+                return true;
+            }
 
-            if (container != null && container.ObjectData is BaseGrid obj)
+            pausedObstacleCache.SkippedUpdate = false;
+
+            if (hasContainer && container.ObjectData is BaseGrid obj)
             {
                 // Track time can hold exactly one. Native fake notes finish there instead of waiting for a later frame.
-                var fakeNoteFinished = container is NoteContainer && obj.CustomFake && time >= timeEnd;
+                var fakeNoteFinished = isNoteContainer && obj.CustomFake && time >= timeEnd;
                 var noodleAnimationLifetime = time > timeEnd || fakeNoteFinished ? -1 : 1;
-                if (!(container is ChainContainer))
+                // Skipping unchanged lifetime writes avoids ~280k redundant _AnimationSpawned MPB calls/capture.
+                if (!isChainContainer && noodleAnimationLifetime != lastNoodleAnimationLifetime)
                 {
                     container.MpbController.Mpb.SetFloat(
                         animSpawnedId,
                         noodleAnimationLifetime);
-                    if (container is NoteContainer nc)
+                    if (isNoteContainer)
                     {
-                        nc.ArrowMpbController.Mpb.SetFloat(
+                        ((NoteContainer)container).ArrowMpbController.Mpb.SetFloat(
                             animSpawnedId,
                             noodleAnimationLifetime);
                     }
+
+                    lastNoodleAnimationLifetime = noodleAnimationLifetime;
                 }
 
                 UpdateAnimatedLife(obj, time);
@@ -1206,20 +1300,25 @@ namespace Beatmap.Animations
 
             if (AnimatedTrack)
             {
-                AnimationTrack.UpdateTime(time);
+                var holdDefinite = WorldPosition.Count > 0
+                    && (isNoteContainer || isObstacleContainer || timeBegin < time)
+                    && time < timeEnd;
+                // Skipping this throwaway write avoids redundant track evaluation before HoldDefinitePosition overwrites Z.
+                if (!(isObstacleContainer && holdDefinite))
+                    AnimationTrack.UpdateTime(time);
                 // A container spawned into the playback preload lead parks at JUMP_FAR and would
                 // render as distant scenery; native does not create it until the floor-slide
                 // start, so keep the visual target hidden until then. An authored _time
                 // animation resolves inside the object's lifetime, so it keeps its pose.
                 var parkedBeyondVisibleWindow = AnimationTrack.ParkedBeyondVisibleWindow(time);
-                if (LocalTarget.gameObject.activeSelf == parkedBeyondVisibleWindow)
-                    LocalTarget.gameObject.SetActive(!parkedBeyondVisibleWindow);
-                // Do not expose normal travel between Update and LateUpdate on definite-position objects.
-                if (WorldPosition.Count > 0
-                    && (container is NoteContainer or ObstacleContainer || timeBegin < time) && time < timeEnd)
+                if (localTargetActive == parkedBeyondVisibleWindow)
                 {
-                    AnimationTrack.HoldDefinitePosition(time);
+                    localTargetActive = !parkedBeyondVisibleWindow;
+                    cachedLocalTargetGameObject.SetActive(localTargetActive);
                 }
+                // Do not expose normal travel between Update and LateUpdate on definite-position objects.
+                if (holdDefinite)
+                    AnimationTrack.HoldDefinitePosition(time);
             }
 
             return true;
@@ -1237,6 +1336,29 @@ namespace Beatmap.Animations
 
         internal void ApplyAnimationFrame()
         {
+            var currentSongBpmTime = hasCachedClock ? cachedClock.CurrentSongBpmTime : 0f;
+            var time = this.time ?? currentSongBpmTime;
+            if (CanSkipSettledPausedObstacleFrame(currentSongBpmTime, time))
+            {
+                pausedObstacleCache.SkippedUpdate = false;
+                DiscardPendingObstacleContributions();
+                return;
+            }
+
+            // ObjectAnimationUpdateLoop runs before TrackAnimationUpdateLoop. When a track changes after
+            // this obstacle skipped Update, replay the object path before pushing track values so the
+            // composition remains in path -> track order.
+            if (pausedObstacleCache.SkippedUpdate)
+            {
+                pausedObstacleCache.SkippedUpdate = false;
+                FlushPendingAnimations();
+                ApplyTrackTime(null);
+                if (!UpdateAnimationState())
+                    return;
+                for (var i = 0; i < tracks.Count; i++)
+                    tracks[i].PushEvaluatedValuesToChild(this);
+            }
+
             // Tracks have evaluated this frame. Keep their resolved time for the next object-path update.
             ApplyTrackTime(null);
             ApplyAnimation();
@@ -1272,7 +1394,7 @@ namespace Beatmap.Animations
                 return;
             }
 
-            var time = this.time ?? (Context.Atsc != null ? Context.Atsc.CurrentSongBpmTime : 0);
+            var time = this.time ?? (hasCachedClock ? cachedClock.CurrentSongBpmTime : 0);
             if (TargetType == TargetTypes.Material)
             {
                 materialCutout = 1f - Opacity.Default;
@@ -1287,7 +1409,7 @@ namespace Beatmap.Animations
 
             var hasChainPathColor = false;
             // Editor preloading can precede native wall and arc creation. Those hidden objects cannot retain earlier colors.
-            if (deferColorUntilBirth && Context.Atsc.CurrentSongBpmTime < colorBirthTime)
+            if (deferColorUntilBirth && cachedClock.CurrentSongBpmTime < colorBirthTime)
             {
                 Colors.Flush();
                 colorRestorePending |= animatedColorApplied;
@@ -1358,6 +1480,11 @@ namespace Beatmap.Animations
             {
                 ApplyNoteLook(lookNote, time);
             }
+
+            if (IsEligibleForPausedObstacleSkip())
+                pausedObstacleCache.Record(time, cachedClock.CurrentSongBpmTime, GetTrackUpdateVersion());
+            else if (isObstacleContainer)
+                pausedObstacleCache.IsSettled = false;
         }
 
         // Standard geometry keeps its pose until a track changes. Rebuild its contributions together
@@ -1380,6 +1507,7 @@ namespace Beatmap.Animations
 
         private void FlushTransformAnimations()
         {
+            InvalidateGameplayStateCache();
             LocalRotation.Flush();
             WorldRotation.Flush();
             notePathWorldRotation = null;
@@ -1391,16 +1519,27 @@ namespace Beatmap.Animations
 
         private void ApplyTransformAnimation(float time)
         {
-            if (container is GeometryContainer)
+            var gameplayObjectTarget = TargetType == TargetTypes.GameplayObject
+                && !isGeometryContainer
+                && !trackParentTarget;
+            if (isGeometryContainer)
                 ApplyGeometryRotation(false);
             else if (LocalRotation.Count > 0)
-                LocalTarget.localRotation = LocalRotation.Get();
+            {
+                var rot = LocalRotation.Get();
+                // ApplyNoteLook starts from the animated pose, so unchanged note rotations must still be written.
+                gameplayTransforms.WriteLocalRotation(
+                    LocalTarget,
+                    rot,
+                    gameplayObjectTarget,
+                    forceWrite: isNoteContainer);
+            }
 
             // Choose the version-specific position source before writing transforms.
-            if (trackParentTarget || (TargetType == TargetTypes.Transform && container is GeometryContainer))
+            if (trackParentTarget || (TargetType == TargetTypes.Transform && isGeometryContainer))
             {
                 // Apply rotation first so it cannot move the world position written below.
-                if (trackParentTarget && !trackParentTargetIsV2 && WorldTarget is Transform && WorldRotation.Count > 0)
+                if (trackParentTarget && !trackParentTargetIsV2 && hasWorldTarget && WorldRotation.Count > 0)
                     WorldTarget.localRotation = WorldRotation.Get();
                 ApplyTransformPosition(false);
             }
@@ -1410,18 +1549,19 @@ namespace Beatmap.Animations
                 var localPosition = hasLocalPosition ? LocalPosition.Get() : Vector3.zero;
                 var hasOffsetPosition = OffsetPosition.Count > 0;
                 var offsetPosition = hasOffsetPosition ? OffsetPosition.Get() : Vector3.zero;
-                if (hasLocalPosition)
-                    LocalTarget.localPosition = localPosition;
-                else if (hasOffsetPosition)
-                    LocalTarget.localPosition = offsetPosition;
+                if (hasLocalPosition || hasOffsetPosition)
+                {
+                    var pos = hasLocalPosition ? localPosition : offsetPosition;
+                    gameplayTransforms.WriteLocalPosition(LocalTarget, pos, gameplayObjectTarget);
+                }
             }
 
             if (Scale.Count > 0)
-                LocalTarget.localScale = Scale.Get();
+                gameplayTransforms.WriteLocalScale(LocalTarget, Scale.Get(), gameplayObjectTarget);
 
             // The v3 parent rotation was already consumed before writing its world position.
-            if (WorldTarget is Transform && WorldRotation.Count > 0
-                && container is not GeometryContainer && (!trackParentTarget || trackParentTargetIsV2))
+            if (hasWorldTarget && WorldRotation.Count > 0
+                && !isGeometryContainer && (!trackParentTarget || trackParentTargetIsV2))
             {
                 // Notes sample paths before tracks arrive. Noodle applies the path after the track and spawn turns.
                 if (notePathWorldRotation is Quaternion pathRotation)
@@ -1429,17 +1569,27 @@ namespace Beatmap.Animations
                     WorldRotation.Add(pathRotation);
                     notePathWorldRotation = null;
                 }
-                WorldTarget.localRotation = WorldRotation.Get();
+
+                gameplayTransforms.WriteWorldRotation(WorldTarget, WorldRotation.Get(), gameplayObjectTarget);
             }
 
-            if (!trackParentTarget && container is not GeometryContainer && WorldPosition.Count > 0)
+            if (!trackParentTarget && !isGeometryContainer && WorldPosition.Count > 0)
             {
-                if ((container is NoteContainer or ObstacleContainer || timeBegin < time) && time < timeEnd)
+                if ((isNoteContainer || isObstacleContainer || timeBegin < time) && time < timeEnd)
                     AnimationTrack.HoldDefinitePosition(time);
-                if (container is not null and not GeometryContainer)
-                    container.transform.localPosition = WorldPosition.Get();
+
+                var wpos = WorldPosition.Get();
+                if (hasContainer)
+                {
+                    gameplayTransforms.WriteContainerPosition(
+                        cachedContainerTransform,
+                        wpos,
+                        gameplayObjectTarget);
+                }
                 else
-                    WorldTarget.localPosition = WorldPosition.Get();
+                {
+                    WorldTarget.localPosition = wpos;
+                }
             }
         }
 
@@ -1999,6 +2149,7 @@ namespace Beatmap.Animations
 
         public void RestoreRemovedTrackProperty(string key)
         {
+            InvalidateGameplayStateCache();
             if (key is AnimationPropertyKeys.LegacyTimeKey or AnimationPropertyKeys.TimeKey)
                 SetLifeTime(-1);
 
@@ -2155,6 +2306,7 @@ namespace Beatmap.Animations
 
         public void SetLifeTime(float normalTime)
         {
+            InvalidateGameplayStateCache();
             time = normalTime < 0
                 ? null
                 : Mathf.LerpUnclamped(timeBegin, timeEnd, normalTime);
@@ -2465,6 +2617,7 @@ namespace Beatmap.Animations
 
         private void ApplyCurrentPose()
         {
+            InvalidateGameplayStateCache();
             hasAppliedGeometryPose = false;
             if (PullsTrackValues && TargetType != TargetTypes.Material)
             {
@@ -2528,10 +2681,10 @@ namespace Beatmap.Animations
             {
                 AnimationTrack = TracksManager.CreateIndividualTrack(container.ObjectData as BaseGrid);
                 AnimationTrack.AttachContainer(container);
-                AnimationTrack.ObjectParentTransform.localPosition = new Vector3(
+                AnimationTrack.SetObjectParentLocalPosition(new Vector3(
                     container.transform.localPosition.x,
                     container.transform.localPosition.y,
-                    0);
+                    0));
                 AnimationTrack.transform.localPosition = Vector3.zero;
                 container.transform.localPosition = Vector3.zero;
                 AnimatedTrack = true;
@@ -2730,6 +2883,115 @@ namespace Beatmap.Animations
             return a;
         }
 
+        // Skips redundant path/track/transform evaluation on paused walls whose song time, effective
+        // lifetime time, and bound track versions are unchanged (~13 ms/frame saved on ~2.4k active paused walls).
+        private struct PausedObstacleFrameCache
+        {
+            public bool IsSettled;
+            public bool SkippedUpdate;
+            private float time;
+            private float songBpmTime;
+            private int trackVersion;
+
+            public void Invalidate()
+            {
+                IsSettled = false;
+                SkippedUpdate = false;
+            }
+
+            public bool Matches(float currentTime, float currentSongBpmTime, int currentTrackVersion) =>
+                time == currentTime
+                && songBpmTime == currentSongBpmTime
+                && trackVersion == currentTrackVersion;
+
+            public void Record(float currentTime, float currentSongBpmTime, int currentTrackVersion)
+            {
+                time = currentTime;
+                songBpmTime = currentSongBpmTime;
+                trackVersion = currentTrackVersion;
+                IsSettled = true;
+            }
+        }
+
+        // Suppresses identical native Transform setter calls during gameplay playback (~1.4M redundant
+        // set_localPosition/Rotation/Scale calls across a 94-frame dense-wall capture).
+        private struct GameplayTransformCache
+        {
+            private bool hasLocalPosition;
+            private Vector3 lastLocalPosition;
+            private bool hasLocalRotation;
+            private Quaternion lastLocalRotation;
+            private bool hasLocalScale;
+            private Vector3 lastLocalScale;
+            private bool hasWorldRotation;
+            private Quaternion lastWorldRotation;
+            private bool hasContainerPosition;
+            private Vector3 lastContainerPosition;
+
+            public void Invalidate()
+            {
+                hasLocalPosition = false;
+                hasLocalRotation = false;
+                hasLocalScale = false;
+                hasWorldRotation = false;
+                hasContainerPosition = false;
+            }
+
+            public void WriteLocalPosition(Transform target, Vector3 value, bool cache)
+            {
+                if (!cache || ShouldWrite(ref hasLocalPosition, ref lastLocalPosition, value))
+                    target.localPosition = value;
+            }
+
+            public void WriteLocalRotation(Transform target, Quaternion value, bool cache, bool forceWrite)
+            {
+                if (!cache || ShouldWrite(ref hasLocalRotation, ref lastLocalRotation, value, forceWrite))
+                    target.localRotation = value;
+            }
+
+            public void WriteLocalScale(Transform target, Vector3 value, bool cache)
+            {
+                if (!cache || ShouldWrite(ref hasLocalScale, ref lastLocalScale, value))
+                    target.localScale = value;
+            }
+
+            public void WriteWorldRotation(Transform target, Quaternion value, bool cache)
+            {
+                if (!cache || ShouldWrite(ref hasWorldRotation, ref lastWorldRotation, value))
+                    target.localRotation = value;
+            }
+
+            public void WriteContainerPosition(Transform target, Vector3 value, bool cache)
+            {
+                if (!cache || ShouldWrite(ref hasContainerPosition, ref lastContainerPosition, value))
+                    target.localPosition = value;
+            }
+
+            private static bool ShouldWrite(ref bool has, ref Vector3 last, Vector3 value)
+            {
+                if (has && value.x == last.x && value.y == last.y && value.z == last.z)
+                    return false;
+
+                has = true;
+                last = value;
+                return true;
+            }
+
+            private static bool ShouldWrite(
+                ref bool has, ref Quaternion last, Quaternion value, bool forceWrite = false)
+            {
+                if (!forceWrite && has && value.x == last.x && value.y == last.y
+                    && value.z == last.z && value.w == last.w)
+                {
+                    return false;
+                }
+
+                has = true;
+                last = value;
+                return true;
+            }
+        }
+
         public class Aggregator<T> where T : struct
         {
             public int Count;
@@ -2789,6 +3051,13 @@ namespace Beatmap.Animations
                 Count = Keep;
                 value = retainedValue;
                 return result;
+            }
+
+            // Drops per-frame track pushes without clearing HoldUntilFlush state when a paused obstacle skips LateUpdate.
+            public void DiscardPending()
+            {
+                Count = Keep;
+                value = retainedValue;
             }
 
             public void Flush()

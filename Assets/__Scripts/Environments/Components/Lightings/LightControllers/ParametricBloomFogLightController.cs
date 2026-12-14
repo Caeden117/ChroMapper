@@ -51,6 +51,7 @@ public class ParametricBloomFogLightController : LightController
     private bool hasBoxLight;
     private bool hasSpriteLight;
     private bool shouldRefresh = true;
+    private bool renderersSynced;
 
     [SerializeField] private float startAlpha = 1f;
     [SerializeField] private float collisionLength = float.MaxValue;
@@ -169,7 +170,6 @@ public class ParametricBloomFogLightController : LightController
             }
 
             BoxLight.InitIfNeeded();
-            EnabledRenderers = BoxLight.Renderer != null && BoxLight.Renderer.enabled;
         }
 
         if (hasSpriteLight)
@@ -187,31 +187,49 @@ public class ParametricBloomFogLightController : LightController
             SpriteLight.InitIfNeeded();
         }
 
+        EnabledRenderers = (hasBoxLight && BoxLight.Renderer.enabled)
+            || (hasSpriteLight && SpriteLight.Renderer.enabled);
+        renderersSynced = false;
         return true;
+    }
+
+    private void EnsureInitialized()
+    {
+        if (HasInitialized)
+            return;
+
+        HasInitialized = Initialize();
     }
 
     private void OnEnable() => shouldRefresh = true;
     private void OnDisable() => shouldRefresh = false;
 
     public override bool ShouldInclude => true;
-    public override bool ShouldRefresh => shouldRefresh || (UpdateAlways && isActiveAndEnabled);
+    public override bool ShouldRefresh => isActiveAndEnabled && (shouldRefresh || UpdateAlways);
 
     public override void SetColor(Color color)
     {
         Color = color;
         shouldRefresh = true;
-        if (HasInitialized && !UpdateAlways) Refresh();
+        if (HasInitialized && !UpdateAlways && isActiveAndEnabled)
+            Refresh();
     }
 
     public override void Refresh()
     {
         if (!shouldRefresh && !UpdateAlways) return;
+        EnsureInitialized();
 
         var rendered = !DisableRenderersOnZeroAlpha || Color.a > 0.01f;
-        if (!rendered && !EnabledRenderers) return;
-
-        if (EnabledRenderers != rendered)
+        if (!rendered && renderersSynced && !EnabledRenderers)
         {
+            shouldRefresh = false;
+            return;
+        }
+
+        if (!renderersSynced || EnabledRenderers != rendered)
+        {
+            renderersSynced = true;
             EnabledRenderers = rendered;
             if (hasBoxLight) BoxLight.Renderer.enabled = rendered;
             if (hasSpriteLight) SpriteLight.Renderer.enabled = rendered;

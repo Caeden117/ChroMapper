@@ -71,6 +71,7 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
     public Dictionary<BaseObject, ObjectContainer> LoadedContainers = new();
 
     public List<BaseObject> ObjectsWithContainers = new();
+    private readonly Dictionary<BaseObject, int> containerObjectIndices = new();
 
     private float previousAtscBeat = -1;
     private int previousChunk = -1;
@@ -282,7 +283,7 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         dequeued.Selected = SelectionController.IsObjectSelected(obj);
         PluginLoader.BroadcastEvent<ObjectLoadedAttribute, ObjectContainer>(dequeued);
         LoadedContainers.Add(obj, dequeued);
-        ObjectsWithContainers.Add(obj);
+        AddObjectWithContainer(obj);
         obj.HasAttachedContainer = true;
         HandleContainerSpawn(dequeued, obj);
         OnContainerSpawned?.Invoke(obj);
@@ -298,10 +299,16 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         // Recycle dictionary-owned visuals even when a stale object flag incorrectly says no container is attached.
         if (!LoadedContainers.TryGetValue(obj, out var container))
         {
-            if (indexInObjectsWithContainers is not null)
-                ObjectsWithContainers.RemoveAt(indexInObjectsWithContainers.Value);
-            else // TODO O(N), and this is called in a loop
+            if (indexInObjectsWithContainers is { } missingContainerIndex
+                && missingContainerIndex < ObjectsWithContainers.Count
+                && ReferenceEquals(ObjectsWithContainers[missingContainerIndex], obj))
+            {
+                RemoveObjectWithContainerAt(missingContainerIndex);
+            }
+            else
+            {
                 RemoveContainerObjectByReference(obj);
+            }
             obj.HasAttachedContainer = false;
             return;
         }
@@ -315,10 +322,16 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         }
         LoadedContainers.Remove(obj);
 
-        if (indexInObjectsWithContainers is not null)
-            ObjectsWithContainers.RemoveAt(indexInObjectsWithContainers.Value);
-        else // TODO O(N), and this is called in a loop
+        if (indexInObjectsWithContainers is { } loadedContainerIndex
+            && loadedContainerIndex < ObjectsWithContainers.Count
+            && ReferenceEquals(ObjectsWithContainers[loadedContainerIndex], obj))
+        {
+            RemoveObjectWithContainerAt(loadedContainerIndex);
+        }
+        else
+        {
             RemoveContainerObjectByReference(obj);
+        }
         if (containerIsAlive)
         {
             AddPooledContainer(container);
@@ -352,15 +365,47 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
             RecycleContainer(ObjectsWithContainers[^1], ObjectsWithContainers.Count - 1);
     }
 
+    protected void AddObjectWithContainer(BaseObject obj)
+    {
+        containerObjectIndices[obj] = ObjectsWithContainers.Count;
+        ObjectsWithContainers.Add(obj);
+    }
+
+    protected void ClearObjectsWithContainers()
+    {
+        ObjectsWithContainers.Clear();
+        containerObjectIndices.Clear();
+    }
+
+    protected void ReplaceObjectWithContainer(BaseObject oldObject, BaseObject newObject)
+    {
+        if (!containerObjectIndices.TryGetValue(oldObject, out var index))
+            return;
+
+        ObjectsWithContainers[index] = newObject;
+        containerObjectIndices.Remove(oldObject);
+        containerObjectIndices[newObject] = index;
+    }
+
+    private void RemoveObjectWithContainerAt(int index)
+    {
+        var removed = ObjectsWithContainers[index];
+        var lastIndex = ObjectsWithContainers.Count - 1;
+        if (index != lastIndex)
+        {
+            var last = ObjectsWithContainers[lastIndex];
+            ObjectsWithContainers[index] = last;
+            containerObjectIndices[last] = index;
+        }
+
+        ObjectsWithContainers.RemoveAt(lastIndex);
+        containerObjectIndices.Remove(removed);
+    }
+
     private void RemoveContainerObjectByReference(BaseObject obj)
     {
-        for (var i = 0; i < ObjectsWithContainers.Count; i++)
-        {
-            if (!ReferenceEquals(ObjectsWithContainers[i], obj))
-                continue;
-            ObjectsWithContainers.RemoveAt(i);
-            return;
-        }
+        if (containerObjectIndices.TryGetValue(obj, out var index))
+            RemoveObjectWithContainerAt(index);
     }
 
     private void CreateNewObject()

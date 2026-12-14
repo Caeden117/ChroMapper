@@ -20,6 +20,7 @@ namespace Beatmap.Animations
     public interface IAnimateProperty
     {
         public float StartTime { get; }
+        public bool HasBaseProvider { get; }
         public bool IsEmpty();
         public bool UpdateProperty(float time);
         public bool ResetEvaluatedValue();
@@ -39,6 +40,9 @@ namespace Beatmap.Animations
         public T Default;
 
         public float StartTime { get; private set; } = Mathf.Infinity;
+
+        public bool HasBaseProvider { get; private set; }
+
         private PointDefinition<T>[] evaluated = Array.Empty<PointDefinition<T>>();
         private int count;
         private float[] instantTransformWriteTimes = Array.Empty<float>();
@@ -184,10 +188,12 @@ namespace Beatmap.Animations
 
         private void PrepareTransformWriteTimes()
         {
+            HasBaseProvider = false;
             instantTransformWriteTimes = new float[count];
             for (var i = 0; i < count; i++)
             {
                 var definition = evaluated[i];
+                HasBaseProvider |= definition.HasBaseProvider;
                 instantTransformWriteTimes[i] = definition.StartTime;
                 if (i > 0 && (definition.IsConstant || definition.Duration == 0f)
                     && (evaluated[i - 1].IsConstant || evaluated[i - 1].Duration == 0f)

@@ -45,6 +45,7 @@ namespace Tests.Editor
                 .GetComponentInChildren<TimelineLegacyAnimation>(true);
             Assert.That(animation, Is.Not.Null);
             Assert.That(animation.enabled, Is.True);
+            animation.PhaseSeconds = 0f;
             clock.MoveToJsonTime(2f);
             yield return null;
             var expected = animation.transform.localRotation;

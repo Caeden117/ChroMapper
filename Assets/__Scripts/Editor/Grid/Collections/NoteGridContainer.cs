@@ -3,6 +3,7 @@ using Beatmap.Appearances;
 using Beatmap.Base;
 using Beatmap.Containers;
 using Beatmap.Enums;
+using SimpleJSON;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -29,6 +30,9 @@ public class NoteGridContainer : BeatmapObjectContainerCollection<BaseNote>
     private string disableNoteGravityKey;
     private const string LegacyDisableNoteGravityKey = "_disableNoteGravity";
     private const string DisableNoteGravityKey = "disableNoteGravity";
+    private string flipKey;
+    private const string LegacyFlipKey = "_flip";
+    private const string FlipKey = "flip";
     private NoteSpawnEffect spawnEffectPrefab;
 
     public static bool ShowArcVisualizer { get; private set; }
@@ -47,6 +51,9 @@ public class NoteGridContainer : BeatmapObjectContainerCollection<BaseNote>
         disableNoteGravityKey = BeatSaberSongContainer.Instance.Map.MajorVersion == 2
             ? LegacyDisableNoteGravityKey
             : DisableNoteGravityKey;
+        flipKey = BeatSaberSongContainer.Instance.Map.MajorVersion == 2
+            ? LegacyFlipKey
+            : FlipKey;
     }
 
     public override void SilentRemoveObject(BaseObject obj)
@@ -399,36 +406,52 @@ public class NoteGridContainer : BeatmapObjectContainerCollection<BaseNote>
     private void CalculateFlip(BaseNote note, float endX, out float startX, out float yAvoidance)
     {
         startX = endX;
-        yAvoidance = 0f;
-        if (note.Type == (int)NoteType.Bomb)
-            return;
-
-        BaseNote otherColor = null;
-        var colorCount = 0;
-        foreach (var other in GetBetween(note.JsonTime - Epsilon, note.JsonTime + Epsilon))
+        var side = 0f;
+        if (note.Type != (int)NoteType.Bomb)
         {
-            if (other.Type == (int)NoteType.Bomb)
-                continue;
-
-            colorCount++;
-            if (other.Type != note.Type)
-                otherColor = other;
-        }
-        if (colorCount == 2 && otherColor != null)
-        {
-            var position = GetNativeNotePosition(note);
-            var otherPosition = GetNativeNotePosition(otherColor);
-            if (note.Type == (int)NoteType.Red ? position.x > otherPosition.x : position.x < otherPosition.x)
+            BaseNote otherColor = null;
+            var colorCount = 0;
+            foreach (var other in GetBetween(note.JsonTime - Epsilon, note.JsonTime + Epsilon))
             {
-                startX = otherPosition.x;
-                var side = position.x > otherPosition.x ? 1f : -1f;
-                if ((position.x > otherPosition.x && position.y < otherPosition.y)
-                    || (position.x < otherPosition.x && position.y > otherPosition.y))
-                    side = -side;
+                if (other.Type == (int)NoteType.Bomb)
+                    continue;
 
-                yAvoidance = side > 0f ? side * 0.45f : side * 0.15f;
+                colorCount++;
+                if (other.Type != note.Type)
+                    otherColor = other;
+            }
+
+            if (colorCount == 2 && otherColor != null)
+            {
+                var position = GetNativeNotePosition(note);
+                var otherPosition = GetNativeNotePosition(otherColor);
+                if (note.Type == (int)NoteType.Red ? position.x > otherPosition.x : position.x < otherPosition.x)
+                {
+                    startX = otherPosition.x;
+                    side = position.x > otherPosition.x
+                        ? 1f
+                        : -1f;
+                    if ((position.x > otherPosition.x && position.y < otherPosition.y)
+                        || (position.x < otherPosition.x && position.y > otherPosition.y))
+                    {
+                        side = -side;
+                    }
+                }
             }
         }
+
+        if (note.CustomData?.GetValueOrDefault(flipKey, null) is JSONArray flip)
+        {
+            if (note.Type != (int)NoteType.Bomb && flip.Count > 0 && flip[0].IsNumber)
+                startX = (flip[0].AsFloat + 0.5f) * BeatmapConstant.LaneSize;
+
+            if (flip.Count > 1 && flip[1].IsNumber)
+                side = flip[1].AsFloat;
+        }
+
+        yAvoidance = side > 0f
+            ? side * 0.45f
+            : side * 0.15f;
     }
 
     private void RefreshJumpStatesAtTime(float jsonTime)

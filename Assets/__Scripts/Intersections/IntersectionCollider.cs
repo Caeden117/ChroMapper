@@ -41,6 +41,12 @@ public class IntersectionCollider : MonoBehaviour
     /// </summary>
     [NonSerialized] public int CollisionLayer;
 
+    internal int RegisteredLayer = -1;
+    internal readonly List<(int Group, int Index)> RegisteredSlots = new(1);
+    private Mesh cachedMesh;
+    private Vector3 cachedCenter;
+    private Vector3 cachedSize;
+
     // A ribbon can render on an editor layer while sharing the picking layer of its event.
     [NonSerialized] public int CollisionLayerOverride = -1;
 
@@ -49,7 +55,7 @@ public class IntersectionCollider : MonoBehaviour
     /// </summary>
     [NonSerialized] public List<int> CollisionGroups = new List<int> { 0 };
 
-    private void OnEnable() => RefreshMeshData();
+    private void OnEnable() => RefreshMeshData(register: true, forceMeshRead: false);
 
     private void OnDisable() => Intersections.UnregisterColliderFromGroups(this);
 
@@ -84,16 +90,42 @@ public class IntersectionCollider : MonoBehaviour
     public void HardRefresh()
     {
         var wasRegistered = Intersections.UnregisterColliderFromGroups(this);
-        RefreshMeshData(wasRegistered);
+        RefreshMeshData(wasRegistered, forceMeshRead: true);
     }
 
-    private void RefreshMeshData(bool register = true)
+    // UpdateGridPosition runs multiple times per spawn and on in-place refreshes. Skip
+    // unregister/register churn when the collider is already assigned solely to this chunk.
+    public void SetCollisionGroup(int group)
+    {
+        if (CollisionGroups.Count == 1 && CollisionGroups[0] == group)
+            return;
+
+        var unregistered = Intersections.UnregisterColliderFromGroups(this);
+        CollisionGroups.Clear();
+        CollisionGroups.Add(group);
+        if (unregistered)
+            Intersections.RegisterColliderToGroups(this);
+    }
+
+    private void RefreshMeshData(bool register = true, bool forceMeshRead = false)
     {
         if (Mesh == null) return;
 
         CollisionLayer = CollisionLayerOverride >= 0
             ? CollisionLayerOverride
             : gameObject.layer;
+        if (!forceMeshRead
+            && MeshVertices != null
+            && ReferenceEquals(Mesh, cachedMesh)
+            && Center == cachedCenter
+            && Size == cachedSize)
+        {
+            if (CollisionGroups == null || CollisionGroups.Count == 0) CollisionGroups = new List<int> { 0 };
+
+            if (register) Intersections.RegisterColliderToGroups(this);
+            return;
+        }
+
         Mesh.GetVertices(vertexReadback);
         if (MeshVertices == null || MeshVertices.Length != vertexReadback.Count)
             Array.Resize(ref MeshVertices, vertexReadback.Count);
@@ -121,6 +153,10 @@ public class IntersectionCollider : MonoBehaviour
 
             CollisionBounds.Encapsulate(MeshVertices[i]);
         }
+
+        cachedMesh = Mesh;
+        cachedCenter = Center;
+        cachedSize = Size;
 
         if (CollisionGroups == null || CollisionGroups.Count == 0) CollisionGroups = new List<int> { 0 };
 

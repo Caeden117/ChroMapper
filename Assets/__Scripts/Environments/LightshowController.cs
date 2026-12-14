@@ -13,6 +13,7 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
     private IBeatmapUpdate[] activeEffects = Array.Empty<IBeatmapUpdate>();
     private IEnvironmentComponentUpdate[] componentUpdates = Array.Empty<IEnvironmentComponentUpdate>();
     private LightCollision[] lightCollisions = Array.Empty<LightCollision>();
+    private LightReflection[] lightReflections = Array.Empty<LightReflection>();
 
     private int activeSize;
     private int componentSize;
@@ -46,6 +47,7 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
         activeEffects = Array.Empty<IBeatmapUpdate>();
         componentUpdates = Array.Empty<IEnvironmentComponentUpdate>();
         lightCollisions = Array.Empty<LightCollision>();
+        lightReflections = Array.Empty<LightReflection>();
     }
 
     private void UpdateTime()
@@ -85,6 +87,20 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
 
             collision.RefreshCollision();
         }
+
+        foreach (var reflection in lightReflections)
+        {
+            if (!reflection.CanRefreshCollision)
+                continue;
+
+            if (!physicsTransformsSynced)
+            {
+                Physics.SyncTransforms();
+                physicsTransformsSynced = true;
+            }
+
+            reflection.RefreshCollision();
+        }
     }
 
     public void Refresh()
@@ -114,6 +130,7 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
         componentUpdates = descriptor.GetComponentUpdates();
         componentSize = componentUpdates.Length;
         lightCollisions = descriptor.GetComponentsInChildren<LightCollision>(true);
+        lightReflections = descriptor.GetComponentsInChildren<LightReflection>(true);
     }
 
     public void PopulateLightshow()

@@ -31,6 +31,8 @@ public class Track : MonoBehaviour
     private float zScale = 1f;
     private float floorDurationSongBpm;
     private float movementPerBeat;
+    private Vector3 cachedObjectParentLocalPosition;
+    private bool hasCachedObjectParentLocalPosition;
 
     internal const float FloorDurationSeconds = 0.5f;
     private const float FloorTravelDistance = 100f;
@@ -56,10 +58,37 @@ public class Track : MonoBehaviour
 
     public void OnDisable()
     {
+        hasCachedObjectParentLocalPosition = false;
         if (!movementUpdatesRegistered)
             return;
         vNjsProvider.UnregisterMovementTrack(this);
         movementUpdatesRegistered = false;
+    }
+
+    internal void SetObjectParentLocalPosition(Vector3 position)
+    {
+        if (hasCachedObjectParentLocalPosition
+            && position.x == cachedObjectParentLocalPosition.x
+            && position.y == cachedObjectParentLocalPosition.y
+            && position.z == cachedObjectParentLocalPosition.z)
+        {
+            return;
+        }
+
+        ObjectParentTransform.localPosition = position;
+        cachedObjectParentLocalPosition = position;
+        hasCachedObjectParentLocalPosition = true;
+    }
+
+    private Vector3 GetObjectParentLocalPosition()
+    {
+        if (!hasCachedObjectParentLocalPosition)
+        {
+            cachedObjectParentLocalPosition = ObjectParentTransform.localPosition;
+            hasCachedObjectParentLocalPosition = true;
+        }
+
+        return cachedObjectParentLocalPosition;
     }
 
     private void RegisterMovementUpdates()
@@ -80,16 +109,14 @@ public class Track : MonoBehaviour
 
     public void UpdatePosition(float position)
     {
-        ObjectParentTransform.localPosition = new Vector3(
-            ObjectParentTransform.localPosition.x,
-            ObjectParentTransform.localPosition.y,
-            position * zScale);
+        var current = GetObjectParentLocalPosition();
+        SetObjectParentLocalPosition(new Vector3(current.x, current.y, position * zScale));
     }
 
     // Noodle replaces the floor movement's end position with the definite position, retaining only its approach distance.
     public void HoldDefinitePosition(float time)
     {
-        var position = ObjectParentTransform.localPosition;
+        var position = GetObjectParentLocalPosition();
         if (gridObject is BaseNote note)
         {
             var lane = note.GetPosition();
@@ -100,7 +127,7 @@ public class Track : MonoBehaviour
         // Ordinary travel compensates this child offset. Definite-position travel must preserve that compensation too.
         if (gridObject is BaseObstacle)
             position.z += ObstacleContainer.AnimationZOffset;
-        ObjectParentTransform.localPosition = position;
+        SetObjectParentLocalPosition(position);
     }
 
     // Playback preloads containers ahead of this window and UpdateTime parks them at JUMP_FAR;
@@ -111,7 +138,7 @@ public class Track : MonoBehaviour
     public void UpdateTime(float time)
     {
         float z;
-        var position = ObjectParentTransform.localPosition;
+        var position = GetObjectParentLocalPosition();
 
         // Arcs use continuous jump travel rather than the half-second approach used by notes and walls.
         if (gridObject is BaseArc)
@@ -271,7 +298,7 @@ public class Track : MonoBehaviour
                 }
         }
 
-        ObjectParentTransform.localPosition = position;
+        SetObjectParentLocalPosition(position);
     }
 
     private float GetFloorPosition(float time, float jumpStartTime) =>
@@ -317,6 +344,7 @@ public class Track : MonoBehaviour
 
     public void InitState()
     {
+        hasCachedObjectParentLocalPosition = false;
         useCustom = (gridObject.CustomNoteJumpMovementSpeed?.IsNumber ?? false)
             || (gridObject.CustomNoteJumpStartBeatOffset?.IsNumber ?? false);
         if (!useCustom)
@@ -416,6 +444,8 @@ public class Track : MonoBehaviour
         SelfTransform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
         SelfTransform.localScale = Vector3.one;
         ObjectParentTransform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+        cachedObjectParentLocalPosition = Vector3.zero;
+        hasCachedObjectParentLocalPosition = true;
         ObjectParentTransform.localScale = Vector3.one;
 
         if (gameObject.TryGetComponent<TrackAnimator>(out var animator)) animator.enabled = false;

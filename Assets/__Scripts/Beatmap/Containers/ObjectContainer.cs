@@ -113,12 +113,7 @@ namespace Beatmap.Containers
             var chunkId = ChunkID;
 
             foreach (var c in Colliders)
-            {
-                var unregistered = Intersections.UnregisterColliderFromGroups(c);
-                c.CollisionGroups.Clear();
-                c.CollisionGroups.Add(chunkId);
-                if (unregistered) Intersections.RegisterColliderToGroups(c);
-            }
+                c.SetCollisionGroup(chunkId);
         }
 
         public void RefreshOutlineVisual() => SelectionMpbController.ShowRenderer(selected | highlighted | dragged);
