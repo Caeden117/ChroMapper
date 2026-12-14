@@ -417,6 +417,9 @@ namespace Tests.Editor
             Settings.Instance.Animations = previousAnimations;
             CameraController.CursorState = previousCursor;
             TearDownVirtualInput();
+            var pauseManager = Object.FindAnyObjectByType<PauseManager>();
+            if (PauseManager.IsPaused && pauseManager != null)
+                pauseManager.TogglePause();
             TestUtils.ResetSharedInputState();
             yield break;
         }
@@ -459,6 +462,62 @@ namespace Tests.Editor
             Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.None));
             Assert.That(cursor.Warps, Is.Empty,
                 "Stopping Playing warped the cursor even though playback owned no cursor lock.");
+        }
+
+        [UnityTest]
+        public IEnumerator EscapeWhileHoldingRightClickDoesNotPauseOrTrapCursor()
+        {
+            var editing = cameras.CameraControllers[0];
+            var pauseManager = Object.FindAnyObjectByType<PauseManager>();
+            using var input = new CMInput();
+            input.Camera.AddCallbacks(editing);
+            input.PauseMenu.AddCallbacks(pauseManager);
+            input.Camera.Enable();
+            input.PauseMenu.Enable();
+
+            var startPosition = new Vector2(200, 200);
+            cursor.DesktopPosition = startPosition;
+            SetVirtualControl(VirtualMouse.position, startPosition);
+            try
+            {
+                PressVirtualButton(VirtualMouse.rightButton);
+                yield return null;
+                Assert.That(editing.MovingCamera, Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.Locked));
+
+                PressVirtualButton(VirtualKeyboard.escapeKey);
+                yield return null;
+                Assert.That(PauseManager.IsPaused, Is.False);
+                Assert.That(editing.MovingCamera, Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.Locked));
+                Assert.That(
+                    CMInputCallbackInstaller.IsActionMapDisabled(typeof(CMInput.IPauseMenuActions)),
+                    Is.True);
+
+                ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+                yield return null;
+                Assert.That(editing.MovingCamera, Is.False);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.None));
+                Assert.That(cursor.Warps, Is.EqualTo(new[] { startPosition }));
+                Assert.That(
+                    CMInputCallbackInstaller.IsActionMapDisabled(typeof(CMInput.IPauseMenuActions)),
+                    Is.False);
+
+                PressVirtualButton(VirtualKeyboard.escapeKey);
+                yield return null;
+                ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+                yield return null;
+                Assert.That(PauseManager.IsPaused, Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.None));
+            }
+            finally
+            {
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+                ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+                if (PauseManager.IsPaused)
+                    pauseManager.TogglePause();
+            }
         }
 
 #if UNITY_EDITOR_WIN

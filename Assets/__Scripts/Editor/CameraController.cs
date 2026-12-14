@@ -55,6 +55,7 @@ public class CameraController : MonoBehaviour, CMInput.ICameraActions
         typeof(CMInput.IBPMTapperActions),
         typeof(CMInput.IEventUIActions),
         typeof(CMInput.IUIModeActions),
+        typeof(CMInput.IPauseMenuActions),
         typeof(CMInput.IArcObjectsActions),
         typeof(CMInput.IArcPlacementActions),
         typeof(CMInput.IChainObjectsActions),
@@ -138,6 +139,8 @@ public class CameraController : MonoBehaviour, CMInput.ICameraActions
             lockOntoNoteGrid = value;
         }
     }
+
+    public static bool IsMovingCamera => instance != null && instance.canMoveCamera;
 
     public bool MovingCamera => canMoveCamera;
 
