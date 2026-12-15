@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Beatmap.Base;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ public class TrackLaneRingsPositionEffect : BasicMovementEffect<TrackLaneRingsPo
     private int evaluationFrame;
     private bool evaluationValid;
     private bool isPlaying;
+    private readonly List<LightPairRotationEffect> dependentPairRotations = new();
 
     private void Awake()
     {
@@ -46,6 +48,86 @@ public class TrackLaneRingsPositionEffect : BasicMovementEffect<TrackLaneRingsPo
         evaluationState = null;
         evaluationValid = false;
         base.Initialize();
+        for (var i = 0; i < dependentPairRotations.Count; i++)
+        {
+            if (dependentPairRotations[i] != null)
+                dependentPairRotations[i].InvalidateTimelineFrom(float.MinValue);
+        }
+    }
+
+    internal void RegisterDependentPairRotation(LightPairRotationEffect pairRotation)
+    {
+        if (pairRotation == null || dependentPairRotations.Contains(pairRotation))
+            return;
+
+        dependentPairRotations.Add(pairRotation);
+    }
+
+    internal void UnregisterDependentPairRotation(LightPairRotationEffect pairRotation)
+    {
+        if (pairRotation != null)
+            dependentPairRotations.Remove(pairRotation);
+    }
+
+    protected override void InvalidateFrom(float time)
+    {
+        base.InvalidateFrom(time);
+        for (var i = 0; i < dependentPairRotations.Count; i++)
+        {
+            if (dependentPairRotations[i] != null)
+                dependentPairRotations[i].InvalidateTimelineFrom(time);
+        }
+    }
+
+    internal bool TrySampleRingLocalPositionZ(int ringIndex, float songSeconds, out float localPositionZ)
+    {
+        localPositionZ = 0f;
+        if (container == null
+            || ringManager == null
+            || ringIndex < 0
+            || ringIndex >= ringManager.Rings.Count
+            || (Visual != null && !Visual.enabled))
+        {
+            return false;
+        }
+
+        var beat = Atsc.GetBeatFromSeconds(songSeconds);
+        EnsureSnapshotsUpTo(beat);
+        var (_, _, state) = container.GetStateAt(beat);
+        if (state != null && IsEndSentinel(state))
+            state = container.GetPreviousStateFrom(state);
+
+        if (state != null && !state.SnapshotValid)
+        {
+            RecomputeFromSentinelTo(beat);
+            (_, _, state) = container.GetStateAt(beat);
+        }
+
+        if (state == null || state.RingPositions == null || ringIndex >= state.RingPositions.Length)
+            return false;
+
+        TrackLaneRingsRotationEffect.GetPreviewRenderState(
+            songSeconds,
+            TrackLaneRingsRotationEffect.EmulatedFixedDeltaTime,
+            out _,
+            out var fixedFrame,
+            out var interpolation);
+        var previousPosition = state.PreviousRingPositions[ringIndex];
+        var currentPosition = state.RingPositions[ringIndex];
+        if (fixedFrame > state.SnapshotFrame)
+        {
+            AdvanceDiscretePair(
+                state,
+                ringIndex,
+                ringManager.Rings[ringIndex].PositionOffset.z,
+                state.SnapshotFrame,
+                fixedFrame,
+                ref previousPosition,
+                ref currentPosition);
+        }
+
+        localPositionZ = previousPosition + ((currentPosition - previousPosition) * interpolation);
+        return true;
     }
 
     public override void UpdateTime(bool isPlaying, float currentTime)

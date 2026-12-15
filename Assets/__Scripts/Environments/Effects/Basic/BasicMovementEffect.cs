@@ -36,10 +36,12 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
 
     protected bool IsStartSentinel(TState state) => ReferenceEquals(state, startSentinel);
 
+    protected bool IsEndSentinel(TState state) => ReferenceEquals(state, endSentinel);
+
     // Forward moves in RingZoom/RingRotation/LaserSpeed *_TimeShiftForward* and cross-track tests remove at the
     // old beat and insert at a later beat before UpdateTime runs. Retain the earliest pending predecessor so the
     // later insertion cannot skip the intervening dependent snapshots; this is O(1) and preserves unaffected history.
-    protected void InvalidateFrom(float time)
+    protected virtual void InvalidateFrom(float time)
     {
         if (!dirty || time < dirtyFromTime)
         {
@@ -50,6 +52,23 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
         appliedState = null;
         appliedNextState = null;
     }
+
+    internal void InvalidateTimelineFrom(float time) => InvalidateFrom(time);
+
+    protected void EnsureSnapshotsUpTo(float targetTime)
+    {
+        if (container == null)
+            return;
+
+        if (dirty || targetTime > computedUpToTime)
+        {
+            var start = dirty ? dirtyFromTime : computedUpToTime;
+            RecomputeTo(start, targetTime);
+        }
+    }
+
+    protected void RecomputeFromSentinelTo(float targetTime) =>
+        RecomputeTo(startSentinel.StartTime, targetTime);
 
     public override void Initialize()
     {
@@ -121,14 +140,7 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
 
         // Recompute the chain forward from the last dirty point, or continue
         // forward from the last computed node if the playhead has moved past it.
-        if (dirty || currentTime > computedUpToTime)
-        {
-            // Continue from the last computed node during ordinary forward playback.
-            // Restarting at the sentinel made each newly crossed event replay and resize
-            // every earlier snapshot, producing the allocation spikes seen in profiling.
-            var start = dirty ? dirtyFromTime : computedUpToTime;
-            RecomputeTo(start, currentTime);
-        }
+        EnsureSnapshotsUpTo(currentTime);
 
         // Most playback frames remain inside the same event interval. Reuse the resolved
         // nodes instead of performing bucket lookup and successor traversal for every
@@ -151,7 +163,7 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
             // state: rebuild from the sentinel before any movement effect consumes it.
             if (!appliedState.SnapshotValid)
             {
-                RecomputeTo(startSentinel.StartTime, currentTime);
+                RecomputeFromSentinelTo(currentTime);
                 if (!TrySetAppliedState(currentTime))
                 {
                     return;
@@ -223,6 +235,10 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
 
     private void RecomputeTo(float start, float target)
     {
+        // float.MinValue invalidates the entire timeline, while bucket lookup still needs the first real state.
+        if (start < startSentinel.StartTime)
+            start = startSentinel.StartTime;
+
         container.SetStateAt(start);
         var prev = container.CurrentState;
         // If the state at the starting beat has not had its snapshot built yet,
