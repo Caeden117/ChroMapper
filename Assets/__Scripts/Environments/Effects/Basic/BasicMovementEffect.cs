@@ -15,6 +15,8 @@ public interface IBpmTimingEffect
 // us resume from the last unaffected node after any edit.
 public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IBpmTimingEffect where TState : BasicMovementStateData
 {
+    internal event Action<float> InvalidatedFrom;
+
     protected BasicEventStateChunksContainer<TState> container;
     private TState startSentinel;
     private TState endSentinel;
@@ -36,12 +38,10 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
 
     protected bool IsStartSentinel(TState state) => ReferenceEquals(state, startSentinel);
 
-    protected bool IsEndSentinel(TState state) => ReferenceEquals(state, endSentinel);
-
     // Forward moves in RingZoom/RingRotation/LaserSpeed *_TimeShiftForward* and cross-track tests remove at the
     // old beat and insert at a later beat before UpdateTime runs. Retain the earliest pending predecessor so the
     // later insertion cannot skip the intervening dependent snapshots; this is O(1) and preserves unaffected history.
-    protected virtual void InvalidateFrom(float time)
+    protected void InvalidateFrom(float time)
     {
         if (!dirty || time < dirtyFromTime)
         {
@@ -51,11 +51,10 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
         dirty = true;
         appliedState = null;
         appliedNextState = null;
+        InvalidatedFrom?.Invoke(time);
     }
 
-    internal void InvalidateTimelineFrom(float time) => InvalidateFrom(time);
-
-    protected void EnsureSnapshotsUpTo(float targetTime)
+    private void EnsureSnapshotsUpTo(float targetTime)
     {
         if (container == null)
             return;
@@ -67,8 +66,31 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
         }
     }
 
-    protected void RecomputeFromSentinelTo(float targetTime) =>
-        RecomputeTo(startSentinel.StartTime, targetTime);
+    protected bool TryResolveStateAt(float beat, out TState state)
+    {
+        state = null;
+        if (container == null)
+            return false;
+
+        EnsureSnapshotsUpTo(beat);
+        state = GetNonEndStateAt(beat);
+        if (state != null && !state.SnapshotValid)
+        {
+            RecomputeTo(startSentinel.StartTime, beat);
+            state = GetNonEndStateAt(beat);
+        }
+
+        return state != null;
+    }
+
+    private TState GetNonEndStateAt(float beat)
+    {
+        var (_, _, state) = container.GetStateAt(beat);
+        if (state != null && ReferenceEquals(state, endSentinel))
+            state = container.GetPreviousStateFrom(state);
+
+        return state;
+    }
 
     public override void Initialize()
     {
@@ -93,6 +115,7 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
         appliedState = null;
         appliedNextState = null;
         appliedTime = float.MinValue;
+        InvalidatedFrom?.Invoke(float.MinValue);
     }
 
     public override void Refresh()
@@ -163,7 +186,7 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
             // state: rebuild from the sentinel before any movement effect consumes it.
             if (!appliedState.SnapshotValid)
             {
-                RecomputeFromSentinelTo(currentTime);
+                RecomputeTo(startSentinel.StartTime, currentTime);
                 if (!TrySetAppliedState(currentTime))
                 {
                     return;

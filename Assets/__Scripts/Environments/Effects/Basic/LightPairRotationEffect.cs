@@ -12,7 +12,7 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
     public LightPairRotation Visual;
 
     private System.Func<float, float> positionSampler;
-    private TrackLaneRing parentRing;
+    private Transform parentRingTransform;
     private TrackLaneRingsPositionEffect parentRingPositionEffect;
     private int parentRingIndex = -1;
 
@@ -24,14 +24,12 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
     private float GetDefaultPositionZ(float callbackSeconds)
     {
         if (parentRingPositionEffect != null
-            && parentRingPositionEffect.TrySampleRingLocalPositionZ(parentRingIndex, callbackSeconds, out var localZ))
+            && parentRingPositionEffect.TrySampleRingWorldPositionZ(
+                parentRingIndex,
+                callbackSeconds,
+                out var ringWorldZ))
         {
-            var ringTransform = parentRing.CachedTransform != null ? parentRing.CachedTransform : parentRing.transform;
-            var ringLocalPosition = new Vector3(parentRing.PositionOffset.x, parentRing.PositionOffset.y, localZ);
-            var ringWorldZ = ringTransform.parent != null
-                ? ringTransform.parent.TransformPoint(ringLocalPosition).z
-                : ringLocalPosition.z;
-            return ringWorldZ + (Visual.transform.position.z - ringTransform.position.z);
+            return ringWorldZ + (Visual.transform.position.z - parentRingTransform.position.z);
         }
 
         return Visual.transform.position.z;
@@ -51,9 +49,9 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
                 $"LightPairRotationEffect on '{name}' has no LightPairRotation visual.");
 
         if (parentRingPositionEffect != null)
-            parentRingPositionEffect.UnregisterDependentPairRotation(this);
+            parentRingPositionEffect.InvalidatedFrom -= InvalidateFrom;
 
-        parentRing = null;
+        parentRingTransform = null;
         parentRingPositionEffect = null;
         parentRingIndex = -1;
         if (Visual.UseZPositionForAngleOffset)
@@ -68,10 +66,10 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
                 var ringIndex = manager.Rings.IndexOf(ring);
                 if (ringIndex >= 0)
                 {
-                    parentRing = ring;
+                    parentRingTransform = ring.transform;
                     parentRingPositionEffect = ringPositionEffect;
                     parentRingIndex = ringIndex;
-                    parentRingPositionEffect.RegisterDependentPairRotation(this);
+                    parentRingPositionEffect.InvalidatedFrom += InvalidateFrom;
                 }
             }
         }
@@ -83,7 +81,7 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
     private void OnDestroy()
     {
         if (parentRingPositionEffect != null)
-            parentRingPositionEffect.UnregisterDependentPairRotation(this);
+            parentRingPositionEffect.InvalidatedFrom -= InvalidateFrom;
     }
 
     protected override LightPairRotationStateData CreateState(BaseEvent data) => new(data);
