@@ -686,6 +686,15 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
     protected override void OnMapObjectsAssigned() => RebuildLanes();
 
+    internal void RefreshLanesAfterMapReload()
+    {
+        if (!Settings.Instance.SplitCustomEventsByTrack)
+            return;
+
+        RebuildLanes();
+        RefreshTrack();
+    }
+
     private void HandleLaneSettingChanged(object value)
     {
         if ((bool)value)

@@ -20,6 +20,10 @@ public class BasicEventManager : BeatmapObjectManager<BaseEvent>
 
     [SerializeField] private LightshowController lightshowController;
 
+    private bool eventsReplaced;
+
+    internal void MarkEventsReplaced() => eventsReplaced = true;
+
     protected override void Awake()
     {
         base.Awake();
@@ -34,6 +38,8 @@ public class BasicEventManager : BeatmapObjectManager<BaseEvent>
 
     private void HandleBeatmapTimingChanged(float _)
     {
+        var replaceEvents = eventsReplaced;
+        eventsReplaced = false;
         var descriptor = Context.Descriptor;
         // Map loading retimes objects before the environment establishes its state managers.
         if (descriptor == null || !AllowAction)
@@ -44,7 +50,10 @@ public class BasicEventManager : BeatmapObjectManager<BaseEvent>
         if (map == null)
             return;
 
-        descriptor.BasicEventEffectManager.RecomputeSongBpmTimes(map.Events);
+        if (replaceEvents)
+            descriptor.BasicEventEffectManager.ReloadEvents(map.Events);
+        else
+            descriptor.BasicEventEffectManager.RecomputeSongBpmTimes(map.Events);
 
         if (lightshowController.Mode == LightshowMode.None)
             UpdateTime(false, -1f);

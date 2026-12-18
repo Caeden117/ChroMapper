@@ -260,10 +260,10 @@ namespace Beatmap.V2
                                                 materials.Add(n.Key, V2Material.GetFromJson(n.Value.AsObject));
                                             else
                                                 Debug.LogWarning($"Duplicate key \"{n.Key}\" found in materials");
-                                        break;
                                     }
+                                    else
+                                        Debug.LogWarning("Could not read materials");
 
-                                    Debug.LogWarning("Could not read materials");
                                     map.CustomData.Remove(cKey);
                                     break;
                                 case "_time":

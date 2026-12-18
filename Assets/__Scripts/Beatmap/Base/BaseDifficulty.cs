@@ -397,6 +397,7 @@ namespace Beatmap.Base
             CustomData[BookmarksUseOfficialBpmEventsKey] = true;
 
             BpmChanges.Clear();
+            BootstrapBpmEvents(songBpm);
         }
 
         public void ConvertCustomDataVersion(int fromVersion, int toVersion)

@@ -544,8 +544,13 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         RefreshFutureObjectsPosition(jsonTime, objectTimesRecomputed: false);
 
     // Reload already binds and retimes the merged map before the grid reads it.
-    internal static void RefreshAfterMapReload() =>
+    internal static void RefreshAfterMapReload()
+    {
         RefreshFutureObjectsPosition(0f, objectTimesRecomputed: true);
+        var customEvents = GetCollectionForType<CustomEventGridContainer>(ObjectType.CustomEvent);
+        if (customEvents != null)
+            customEvents.RefreshLanesAfterMapReload();
+    }
 
     private static void RefreshFutureObjectsPosition(float jsonTime, bool objectTimesRecomputed)
     {

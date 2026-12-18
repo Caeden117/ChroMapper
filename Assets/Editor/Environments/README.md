@@ -1,6 +1,8 @@
 # ChroMapper environment generation
 
-The JSON files in `Assets/__Scenes/Environments/Data/` are UGEcko exports of Beat Saber environment data. Keep these source files unchanged.
+The JSON files in `Assets/__Scenes/Environments/Data/` are Ecko exports of Beat Saber environment data. Native component properties belong in these files. Verified 1.44.1 additions and the external exporter changes required to preserve them are documented in [EnvironmentExporterRequirements.md](../../../Tools/EnvironmentExporterRequirements.md). The external exporter itself has not been changed.
+
+Do not hand-edit environment export JSON as an independent fix. Any added or corrected native data must also be implemented in Ecko's exporter project and verified to export the same JSON format and values before updating the checked-in data.
 
 `EnvironmentDataObject` defines each exported object and its component arrays. `EnvironmentDataInfo` defines environment metadata, including the color scheme and light tracks.
 

@@ -602,6 +602,23 @@ public class AudioTimeSyncController : MonoBehaviour,
         OnPlayToggled?.Invoke(IsPlaying);
     }
 
+    internal void ResumePlaybackAtSongBpmTime(float songBpmTime)
+    {
+        if (IsPlaying)
+            return;
+
+        var visualSeconds = GetSecondsFromBeat(songBpmTime);
+        audioLatencyCompensationSeconds = Settings.Instance.AudioLatencyCompensation / 1000f;
+        var latencySeconds = audioLatencyCompensationSeconds * (songSpeed / 10f);
+        var audioSeconds = visualSeconds + latencySeconds;
+        if (SongAudioSource.clip != null)
+            audioSeconds = Mathf.Clamp(audioSeconds, 0f, SongAudioSource.clip.length);
+
+        SetTimeFieldsFromSeconds(audioSeconds);
+        ValidatePosition();
+        TogglePlaying();
+    }
+
     public void CancelPlaying()
     {
         if (!IsPlaying) return;

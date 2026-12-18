@@ -201,6 +201,12 @@ public class BasicEventEffectManager : MonoBehaviour
         return effects.Count > 0;
     }
 
+    public void ReloadEvents(IEnumerable<BaseEvent> data)
+    {
+        Reinitialize();
+        PopulateReinitializedData(data);
+    }
+
     public void RecomputeSongBpmTimes(IEnumerable<BaseEvent> data)
     {
         foreach (var manager in Effects)

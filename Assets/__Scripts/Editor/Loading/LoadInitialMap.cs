@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,6 +10,13 @@ public class LoadInitialMap : MonoBehaviour
     public static event Action OnLevelLoaded;
 
     internal bool IsReloading { get; private set; }
+
+    internal static bool IsAnyReloadInProgress { get; private set; }
+
+    private static readonly Type[] reloadDisabledActionMaps = typeof(CMInput)
+        .GetNestedTypes()
+        .Where(t => t.IsInterface && t != typeof(CMInput.IUtilsActions))
+        .ToArray();
 
     [SerializeField] private BeatmapRuntimeContext context;
 
@@ -28,7 +36,16 @@ public class LoadInitialMap : MonoBehaviour
 
     private void Start() => LoadedDifficultySelectController.OnLoadedDifficultyChanged += UpdatePlatformColors;
 
-    private void OnDestroy() => LoadedDifficultySelectController.OnLoadedDifficultyChanged -= UpdatePlatformColors;
+    private void OnDestroy()
+    {
+        LoadedDifficultySelectController.OnLoadedDifficultyChanged -= UpdatePlatformColors;
+        if (IsReloading)
+        {
+            IsReloading = false;
+            IsAnyReloadInProgress = false;
+            CMInputCallbackInstaller.ClearDisabledActionMaps(typeof(LoadInitialMap), reloadDisabledActionMaps);
+        }
+    }
 
     public IEnumerator LoadMap()
     {
@@ -81,19 +98,24 @@ public class LoadInitialMap : MonoBehaviour
 
     // Reload map data without replacing the mapper scene. Still reload the environment scene so spawned
     // enhancements and environment state cannot survive from the previous map. Preserve the live editor state.
-    public IEnumerator ReloadCurrentMapInPlace() => ReloadMapInPlace(true);
+    public IEnumerator ReloadCurrentMapInPlace() => ReloadMapInPlace(true, null);
+
+    internal IEnumerator ReloadCurrentMapInPlace(Action applyPendingMap) => ReloadMapInPlace(true, applyPendingMap);
 
     // Loading a different map restores its saved metadata instead of carrying over the outgoing map's live state.
-    internal IEnumerator LoadMapInPlace() => ReloadMapInPlace(false);
+    internal IEnumerator LoadMapInPlace() => ReloadMapInPlace(false, null);
 
-    private IEnumerator ReloadMapInPlace(bool preserveEditorState)
+    private IEnumerator ReloadMapInPlace(bool preserveEditorState, Action applyPendingMap)
     {
         if (IsReloading || BeatSaberSongContainer.Instance == null)
             yield break;
 
         IsReloading = true;
+        IsAnyReloadInProgress = true;
+        CMInputCallbackInstaller.DisableActionMaps(typeof(LoadInitialMap), reloadDisabledActionMaps);
         try
         {
+            SelectionController.DeselectAll();
             var clock = context.Atsc;
             while (!clock.Initialized)
                 yield return null;
@@ -138,22 +160,31 @@ public class LoadInitialMap : MonoBehaviour
             context.NotifyColorScheme();
             UpdateObjectContainerColors();
 
-            loader.UpdateMapData(BeatSaberSongContainer.Instance.Map);
+            applyPendingMap?.Invoke();
+            var map = BeatSaberSongContainer.Instance.Map;
+            loader.UpdateMapData(map);
+            if (applyPendingMap != null)
+                map.RecomputeAllObjectSongBpmTimes();
+
             loader.HardRefreshBeforeEditorStateRestore();
             yield return null;
             EditorStateService.LoadMapData(BeatSaberSongContainer.Instance.Info);
             // Metadata restoration snaps the cursor. Restore the exact live time before resuming or notifying callers.
             if (preserveEditorState)
-                clock.MoveToSongBpmTime(currentSongBpmTime);
-
-            if (resumePlayback)
-                clock.TogglePlaying();
+            {
+                if (resumePlayback)
+                    clock.ResumePlaybackAtSongBpmTime(currentSongBpmTime);
+                else
+                    clock.MoveToSongBpmTime(currentSongBpmTime);
+            }
 
             OnLevelLoaded?.Invoke();
         }
         finally
         {
             IsReloading = false;
+            IsAnyReloadInProgress = false;
+            CMInputCallbackInstaller.ClearDisabledActionMaps(typeof(LoadInitialMap), reloadDisabledActionMaps);
         }
     }
 

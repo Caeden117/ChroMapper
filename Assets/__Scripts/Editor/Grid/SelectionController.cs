@@ -296,6 +296,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
         bool automaticallyRefreshes = true,
         bool addActionEvent = true)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         if (!addsToSelection)
             DeselectAll(); //This SHOULD deselect every object unless you otherwise specify, but it aint working.
         var collection = BeatmapObjectContainerCollection.GetCollectionForType(obj.ObjectType);
@@ -329,6 +332,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
         bool addsToSelection = false,
         bool addActionEvent = true)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         if (!addsToSelection)
             DeselectAll(); //This SHOULD deselect every object unless you otherwise specify, but it aint working.
         if (first.SongBpmTime > second.SongBpmTime) (first, second) = (second, first);
@@ -405,6 +411,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
     /// </summary>
     public void Delete(bool triggersAction = true)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         var objects = SelectedObjects
             .Where(x =>
                 (allowedObjectToEdit[x.ObjectType] & editModeContext.EditingMode) > 0)
@@ -458,6 +467,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
     /// <param name="cut">Whether or not to delete the original selection after copying them.</param>
     public void Copy(bool cut = false)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         if (!HasSelectedObjects())
             return;
 
@@ -501,6 +513,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
     /// </summary>
     public void Paste(bool triggersAction = true, bool overwriteSection = false)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         var newObjects = GetNewObjects(CopiedObjects, out var pastedInnerEvents);
         if (newObjects.Count == 0)
             return;
@@ -1230,6 +1245,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
 
     public void MoveSelection(float beats, bool snapObjects = false)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         // GLS inner events cannot exist before the zero offset of their event box group; reject the whole shift atomically.
         if (SelectedObjects.AsValueEnumerable().OfType<BaseGLSEvent>().Any(evt => evt.RelativeJsonTime + beats < 0f))
         {
@@ -1359,6 +1377,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
 
     public void ShiftSelection(int leftRight, int upDown)
     {
+        if (LoadInitialMap.IsAnyReloadInProgress)
+            return;
+
         // GLS events are owned by their parent group, so move them between box lanes through one rebuilt group per selection.
         var shiftedGlsEvents = new List<BaseGLSEvent>();
         var glsActions = CreateShiftedGlsEventActions(leftRight, shiftedGlsEvents);
