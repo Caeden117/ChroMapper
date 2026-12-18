@@ -39,14 +39,25 @@ public class EnvironmentDescriptor : MonoBehaviour
     private bool hasInitialized;
     private IEnvironmentComponentUpdate[] componentUpdates;
     private AudioTimeSyncController timelineClock;
+    private Scene ownedScene;
 
     internal EnvironmentEnhancementState EnhancementState;
+
+    public Scene OwnedScene => ownedScene.IsValid() ? ownedScene : gameObject.scene;
+
+    private void Awake() => ownedScene = gameObject.scene;
 
     public void PrepareForUnload()
     {
         // Mirrors can reference planes on other environment objects. Stop their callbacks before track
         // cleanup destroys those planes, while leaving animators registered until cleanup releases them.
-        foreach (var root in gameObject.scene.GetRootGameObjects())
+        foreach (var mirror in GetComponentsInChildren<PlanarReflection>(true))
+            mirror.enabled = false;
+
+        if (!OwnedScene.IsValid() || !OwnedScene.isLoaded)
+            return;
+
+        foreach (var root in OwnedScene.GetRootGameObjects())
         {
             foreach (var mirror in root.GetComponentsInChildren<PlanarReflection>(true))
                 mirror.enabled = false;
@@ -55,6 +66,9 @@ public class EnvironmentDescriptor : MonoBehaviour
 
     public void Initialize(BeatmapRuntimeContext context)
     {
+        if (!ownedScene.IsValid())
+            ownedScene = gameObject.scene;
+
         timelineClock = context.Atsc;
         BindTimelineComponents(gameObject);
         ResetCloneSiblingIndices();

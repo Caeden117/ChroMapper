@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,6 +25,26 @@ namespace Tests.Editor
         private static readonly int ColorId = Shader.PropertyToID("_Color");
         private static readonly Vector3 OriginalMiddlePosition = new(5f, 6f, 7f);
         private static readonly Vector3 EditedMiddlePosition = new(40f, 41f, 42f);
+        private const string SourceId = "DefaultEnvironment.[0]Environment.[10]NearBuildingLeft (1)";
+        private const string SourceMeshId = SourceId + ".[0]Mesh";
+        private const string CloneMeshIdSuffix = "NearBuildingLeft (1)(Clone).[0]Mesh";
+        private const string ChildTrackName = "cloneMesh";
+        private const string ParentTrackName = "cloneParent";
+        private const string PillarPairId =
+            "BTSEnvironment.[0]Environment.[23]SmallPillarPair (3)";
+        private const string TrackName = "pillar3";
+
+        // Native local/world Z of SmallPillarPair (3); the Environment root sits at the origin.
+        private const float NativePillarZ = 75f;
+        private const float EditedPillarZ = 80f;
+
+        // Type 12 is the pair's left-rotation event (LightPairRotationEffect.LeftEventType).
+        private const string MapJson =
+            "{\"version\":\"3.2.0\"," +
+            "\"basicBeatmapEvents\":[" +
+                "{\"b\":1,\"et\":12,\"i\":1,\"f\":1}" +
+            "]}";
+        private GameObject detachedChild;
         private bool previousAnimations;
 
         protected override IEnumerator OnMapLoaded()
@@ -507,6 +528,237 @@ namespace Tests.Editor
                 "The restored tail instruction must precede the newly authored instruction.");
         }
 
+        [UnityTest]
+        public IEnumerator BatchGeometryReplacementUndoAndRedoRefreshEnvironmentOnce()
+        {
+            var context = Object.FindAnyObjectByType<BeatmapRuntimeContext>();
+            var actions = Object.FindAnyObjectByType<BeatmapActionContainer>();
+            Assert.That(
+                context.Descriptor,
+                Is.Not.Null,
+                "The default test environment must be loaded for RefreshPool(true) to run a rebuild.");
+
+            var instructions = new List<BaseEnvironmentEnhancement>();
+            for (var i = 0; i < 6; i++)
+                instructions.Add(SpawnPrimitiveEnhancement("Cube", new Vector3(i, 0f, 0f)));
+            Assert.That(
+                Collection.MapObjects,
+                Has.Count.EqualTo(6),
+                "Setup must load six Chroma cube geometry instructions.");
+
+            // NodeEditor_EndEdit replaces the selected originals with edited clones in one action.
+            var first = instructions[0];
+            var third = instructions[2];
+            var fifth = instructions[4];
+            var editedFirst = BeatmapFactory.Clone(first);
+            editedFirst.Position = new Vector3(10f, 0f, 0f);
+            var editedThird = BeatmapFactory.Clone(third);
+            editedThird.Position = new Vector3(0f, 10f, 0f);
+            var editedFifth = BeatmapFactory.Clone(fifth);
+            editedFifth.Position = new Vector3(0f, 0f, 10f);
+            var action = new BeatmapObjectModifiedCollectionAction(
+                new List<BaseObject> { editedFirst, editedThird, editedFifth },
+                new List<BaseObject> { first, third, fifth },
+                "Edited (3) objects with Node Editor.");
+
+            var refreshCount = 0;
+            Action<BloomFogParams> onGeometryRebuilt = _ => refreshCount++;
+            context.OnBloomFogParamsChanged += onGeometryRebuilt;
+            try
+            {
+                // AddAction(perform: true) executes the first Redo exactly like the Node Editor does.
+                BeatmapActionContainer.AddAction(action, true);
+                Assert.That(
+                    refreshCount,
+                    Is.LessThanOrEqualTo(1),
+                    "Replacing 3 of 6 geometry instructions must batch into one environment rebuild; "
+                    + $"RefreshPool(true) ran {refreshCount} times during Redo.");
+                Assert.That(Collection.MapObjects, Has.Count.EqualTo(6));
+                Assert.That(Collection.MapObjects[0], Is.SameAs(editedFirst));
+                Assert.That(Collection.MapObjects[2], Is.SameAs(editedThird));
+                Assert.That(Collection.MapObjects[4], Is.SameAs(editedFifth));
+
+                refreshCount = 0;
+                Assert.That(actions.Undo(), Is.SameAs(action), "The recorded edit must be the undone action.");
+                Assert.That(
+                    refreshCount,
+                    Is.LessThanOrEqualTo(1),
+                    "Restoring 3 geometry instructions must batch into one environment rebuild; "
+                    + $"RefreshPool(true) ran {refreshCount} times during Undo.");
+                Assert.That(Collection.MapObjects[0], Is.SameAs(first));
+                Assert.That(Collection.MapObjects[2], Is.SameAs(third));
+                Assert.That(Collection.MapObjects[4], Is.SameAs(fifth));
+
+                refreshCount = 0;
+                Assert.That(actions.Redo(), Is.SameAs(action), "The recorded edit must be the redone action.");
+                Assert.That(
+                    refreshCount,
+                    Is.LessThanOrEqualTo(1),
+                    "Reapplying 3 geometry instructions must batch into one environment rebuild; "
+                    + $"RefreshPool(true) ran {refreshCount} times during Redo.");
+                Assert.That(Collection.MapObjects[0], Is.SameAs(editedFirst));
+                Assert.That(Collection.MapObjects[2], Is.SameAs(editedThird));
+                Assert.That(Collection.MapObjects[4], Is.SameAs(editedFifth));
+            }
+            finally
+            {
+                context.OnBloomFogParamsChanged -= onGeometryRebuilt;
+            }
+
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator PoolRefreshDestroysTrackParentedCloneChildOnRemoval()
+        {
+            Settings.Instance.Animations = true;
+            yield return TestUtils.ReloadMap(
+                3,
+                JSON.Parse(@"{
+                    ""version"":""3.3.0"",
+                    ""customData"":{
+                        ""environment"":[
+                            {""id"":""DefaultEnvironment.[0]Environment.[10]NearBuildingLeft (1)"",""lookupMethod"":""Exact"",""duplicate"":1},
+                            {""id"":""NearBuildingLeft (1)(Clone).[0]Mesh"",""lookupMethod"":""EndsWith"",""track"":""cloneMesh""}
+                        ],
+                        ""customEvents"":[{
+                            ""b"":0,
+                            ""t"":""AssignTrackParent"",
+                            ""d"":{""parentTrack"":""cloneParent"",""childrenTracks"":[""cloneMesh""]}
+                        }]
+                    }
+                }"),
+                environmentName: "DefaultEnvironment");
+            TestUtils.CaptureCurrentMapAsSharedBaseline();
+
+            var descriptor = Object.FindAnyObjectByType<BeatmapRuntimeContext>().Descriptor;
+            var collection = Object.FindAnyObjectByType<GeometryGridContainer>();
+            var tracks = Object.FindAnyObjectByType<TracksManager>();
+
+            Assert.That(
+                descriptor.ChromaIDMarkers.Any(marker => marker.ChromaID == SourceId),
+                Is.True,
+                "DefaultEnvironment must export " + SourceId);
+            Assert.That(
+                descriptor.ChromaIDMarkers.Any(marker => marker.ChromaID == SourceMeshId),
+                Is.True,
+                "DefaultEnvironment must export " + SourceMeshId);
+            Assert.That(
+                collection.MapObjects,
+                Has.Count.EqualTo(2),
+                "The map must load exactly the two authored enhancement instructions.");
+
+            var cloneMesh = descriptor.ChromaIDMarkers
+                .FirstOrDefault(marker => marker.ChromaID.EndsWith(CloneMeshIdSuffix));
+            Assert.That(
+                cloneMesh,
+                Is.Not.Null,
+                "duplicate:1 did not produce a " + CloneMeshIdSuffix + " marker.");
+            detachedChild = cloneMesh.gameObject;
+
+            var parentTrack = tracks.GetAnimationTrack(ParentTrackName);
+            var childTrack = tracks.GetAnimationTrack(ChildTrackName);
+            Assert.That(
+                detachedChild.transform.parent,
+                Is.SameAs(childTrack.Track.ObjectParentTransform),
+                "AssignTrackParent must physically reparent the clone's Mesh under its own track's "
+                + "object parent.");
+            Assert.That(
+                detachedChild.transform.IsChildOf(parentTrack.Track.ObjectParentTransform),
+                Is.True,
+                "The clone's Mesh must end up under the parent track's object parent.");
+            Assert.That(
+                detachedChild.scene == descriptor.gameObject.scene,
+                Is.False,
+                "The detached Mesh must have moved out of the environment scene into 03_Mapper.");
+
+            // Deleting the enhancement instructions in the editor refreshes the pool, which runs
+            // EnvironmentEnhancementState.Restore().
+            foreach (var instruction in collection.MapObjects.ToArray())
+                collection.MapObjects.Remove(instruction);
+
+            collection.RefreshPool(true);
+
+            Assert.That(
+                detachedChild == null,
+                Is.True,
+                "Removing the enhancements destroyed the clone root but left its track-detached Mesh "
+                + "child orphaned under the parent track in 03_Mapper.");
+        }
+
+        [UnityTest]
+        public IEnumerator PoolRefreshClearsLightPairPositionSamplerOnRemovedPillarEdit()
+        {
+            Settings.Instance.Animations = true;
+            yield return TestUtils.ReloadMap(3, JSON.Parse(MapJson), environmentName: "BTSEnvironment");
+            TestUtils.CaptureCurrentMapAsSharedBaseline();
+
+            var context = Object.FindAnyObjectByType<BeatmapRuntimeContext>();
+            var collection = Object.FindAnyObjectByType<GeometryGridContainer>();
+            var lightshow = Object.FindAnyObjectByType<LightshowController>();
+            Assert.That(lightshow.Mode, Is.EqualTo(LightshowMode.Full),
+                "The test requires the full lightshow so rotation snapshots drive the visual.");
+
+            var pillar = context.Descriptor.ChromaIDMarkers
+                .Single(marker => marker.ChromaID == PillarPairId).transform;
+            var effect = pillar.GetComponent<LightPairRotationEffect>();
+            Assert.That(effect, Is.Not.Null,
+                "SmallPillarPair (3) must carry the pair rotation effect this test exercises.");
+            Assert.That(effect.Visual, Is.Not.Null);
+            Assert.That(effect.Visual.UseZPositionForAngleOffset, Is.True,
+                "The test requires the pair's Z-position random-start offset.");
+            Assert.That(effect.LeftEventType, Is.EqualTo(12),
+                "The fixture's beat-1 event must match the pair's left-rotation event type.");
+            Assert.That(pillar.position.z, Is.EqualTo(NativePillarZ).Within(0.001f),
+                "The fixture must start from the pillar's native Z.");
+
+            var leftRotationBase = effect.Visual.Transforms[0].Transform;
+
+            // Cross the laser rotation event so the snapshot drives RotationBaseL at the native Z.
+            var clock = context.Atsc;
+            clock.MoveToJsonTime(4f);
+            yield return null;
+            yield return null;
+
+            var nativeRotation = leftRotationBase.localRotation;
+
+            // The user's edit: move the pillar to Z 80 and put it on a track. Applying the
+            // instruction binds the track sampler that feeds the laser's random-start offset.
+            var enhancement = BeatmapFactory.EnvironmentEnhancement(new JSONObject
+            {
+                ["id"] = PillarPairId,
+                ["lookupMethod"] = "Exact",
+                ["position"] = JSON.Parse("[0,0,80]"),
+                ["track"] = TrackName
+            });
+            collection.MapObjects.Add(enhancement);
+            collection.RefreshPool(true);
+            yield return null;
+
+            Assert.That(pillar.position.z, Is.EqualTo(EditedPillarZ).Within(0.001f),
+                "The enhancement must move the pillar to its edited Z.");
+            var enhancedRotation = leftRotationBase.localRotation;
+            var expectedShift = (EditedPillarZ - NativePillarZ) * effect.Visual.ZPositionAngleOffsetScale;
+            Assert.That(
+                Quaternion.Angle(nativeRotation, enhancedRotation),
+                Is.EqualTo(expectedShift).Within(0.1f),
+                "The bound track sampler must feed the edited Z into the laser rotation offset.");
+
+            // The user deletes the instruction: the pool refresh restores the native transform.
+            collection.MapObjects.Remove(enhancement);
+            collection.RefreshPool(true);
+            yield return null;
+
+            Assert.That(pillar.position.z, Is.EqualTo(NativePillarZ).Within(0.001f),
+                "Restoring the environment must move the pillar back to its native Z.");
+            var restoredRotation = leftRotationBase.localRotation;
+            Assert.That(
+                Quaternion.Angle(nativeRotation, restoredRotation),
+                Is.LessThan(0.01f),
+                "Removing the edit must drop the stale track sampler so the rebuilt rotation snapshot "
+                + "samples the restored transform Z, not the removed enhancement's Z.");
+        }
+
         private static GeometryGridContainer Collection => Object.FindAnyObjectByType<GeometryGridContainer>();
 
         private static BeatmapActionContainer Actions => Object.FindAnyObjectByType<BeatmapActionContainer>();
@@ -711,6 +963,11 @@ namespace Tests.Editor
         [UnityTearDown]
         public IEnumerator RestoreEditor()
         {
+            if (detachedChild != null)
+                Object.DestroyImmediate(detachedChild);
+
+            detachedChild = null;
+
             var clock = Object.FindAnyObjectByType<AudioTimeSyncController>();
             if (clock != null && clock.IsPlaying)
                 TestUtils.PauseDeterministicPlayback(clock);

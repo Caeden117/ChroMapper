@@ -131,7 +131,7 @@ public class LoadInitialMap : MonoBehaviour
             EditorStateService.BeginMapLoad();
 
             var previousEnvironment = context.Descriptor != null
-                ? context.Descriptor.gameObject.scene
+                ? context.Descriptor.OwnedScene
                 : default;
             if (previousEnvironment.IsValid())
             {

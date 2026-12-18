@@ -5,12 +5,14 @@ using UnityEngine.SceneManagement;
 
 // Enhancement instructions can write into existing hierarchies and register clones outside their containers.
 // Keep the environment's original state once so replaying edited instructions can undo those writes first.
+// Constructed once per loaded scene so does not need to be super hotpath pilled.
 internal sealed class EnvironmentEnhancementState
 {
     private readonly EnvironmentDescriptor descriptor;
     private readonly List<TransformState> transforms = new();
     private readonly List<Action> restores = new();
     private readonly List<GameObject> clones = new();
+    private readonly List<GameObject> cloneDescendants = new();
     private readonly List<IEnvironmentComponentUpdate> componentUpdates = new();
     private readonly ChromaIDMarker[] markers;
 
@@ -57,7 +59,7 @@ internal sealed class EnvironmentEnhancementState
         foreach (var effect in descriptor.LightColorGroupEffectManager.IdToEffect.Values)
             restores.Add(effect.CaptureRegistrations());
 
-        foreach (var root in descriptor.gameObject.scene.GetRootGameObjects())
+        foreach (var root in descriptor.OwnedScene.GetRootGameObjects())
             CaptureHierarchy(root);
 
     }
@@ -107,11 +109,20 @@ internal sealed class EnvironmentEnhancementState
             var offset = ring.PositionOffset;
             restores.Add(() => ring.PositionOffset = offset);
         }
+
+        foreach (var rotation in root.GetComponentsInChildren<LightPairRotationEffect>(true))
+            restores.Add(() => rotation.BindPositionSampler(null));
     }
 
     public void AddClone(GameObject clone)
     {
         clones.Add(clone);
+        foreach (var child in clone.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.gameObject != clone)
+                cloneDescendants.Add(child.gameObject);
+        }
+
         // Track bindings can subsequently move children outside the clone's hierarchy.
         componentUpdates.AddRange(clone.GetComponentsInChildren<IEnvironmentComponentUpdate>(true));
     }
@@ -134,7 +145,14 @@ internal sealed class EnvironmentEnhancementState
                 UnityEngine.Object.DestroyImmediate(clones[i]);
         }
 
+        for (var i = cloneDescendants.Count - 1; i >= 0; i--)
+        {
+            if (cloneDescendants[i] != null)
+                UnityEngine.Object.DestroyImmediate(cloneDescendants[i]);
+        }
+
         clones.Clear();
+        cloneDescendants.Clear();
         componentUpdates.Clear();
         descriptor.ChromaIDMarkers.Clear();
         descriptor.ChromaIDMarkers.AddRange(markers);

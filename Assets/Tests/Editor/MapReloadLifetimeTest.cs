@@ -6,11 +6,17 @@ using SimpleJSON;
 using Tests.Infrastructure;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.SceneManagement;
 
 namespace Tests.Editor
 {
     public class MapReloadLifetimeTest : TestBase
     {
+        private const string EnvironmentSceneName = "DefaultEnvironment";
+        private const string MapperSceneName = "03_Mapper";
+        private const string RootTrackName = "envRoot";
+        private const string ParentTrackName = "parent";
+
         [UnityTest]
         public IEnumerator ReloadStopsMirrorsBeforeDestroyingTrackParentedPlanes()
         {
@@ -195,6 +201,139 @@ namespace Tests.Editor
             }
 
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TrackParentedEnvironmentRootReloadKeepsMapperSceneAlive()
+        {
+            yield return TestUtils.ReloadMap(
+                3,
+                JSON.Parse(@"{
+                    ""version"":""3.2.0"",
+                    ""customData"":{
+                        ""customEvents"":[{
+                            ""b"":0,""t"":""AssignTrackParent"",
+                            ""d"":{""parentTrack"":""parent"",""childrenTracks"":[""envRoot""]}
+                        }],
+                        ""environment"":[{
+                            ""id"":""DefaultEnvironment.[0]Environment"",
+                            ""lookupMethod"":""Exact"",""track"":""envRoot""
+                        }]
+                    }
+                }"),
+                environmentName: EnvironmentSceneName);
+
+            // The beat-0 AssignTrackParent applies inside LoadAll, and the environment enhancement
+            // binds the descriptor root during LoadEnvironmentEnhancements; settle a frame at the
+            // loaded beat-0 cursor before inspecting the resulting ownership.
+            yield return null;
+            yield return null;
+
+            try
+            {
+                var context = Object.FindAnyObjectByType<BeatmapRuntimeContext>();
+                var descriptor = context.Descriptor;
+                Assert.That(descriptor, Is.Not.Null, "The DefaultEnvironment descriptor did not load.");
+                Assert.That(descriptor.ID, Is.EqualTo(EnvironmentSceneName));
+
+                var environmentScene = SceneManager.GetSceneByName(EnvironmentSceneName);
+                Assert.That(
+                    environmentScene.IsValid() && environmentScene.isLoaded,
+                    Is.True,
+                    $"The additive {EnvironmentSceneName} scene must remain loaded alongside {MapperSceneName}.");
+                var mapperScene = SceneManager.GetSceneByName(MapperSceneName);
+                Assert.That(
+                    mapperScene.IsValid() && mapperScene.isLoaded,
+                    Is.True,
+                    $"The live {MapperSceneName} scene must be loaded before the reload.");
+
+                // Non-vacuity: the reported bindings must actually engage. envRoot has a parent from
+                // AssignTrackParent, and the enhancement bound the descriptor root transform to envRoot.
+                var tracks = Object.FindAnyObjectByType<TracksManager>();
+                Assert.That(
+                    tracks.TryGetAnimationTrack(RootTrackName, out var rootTrack),
+                    Is.True,
+                    "The envRoot animation track was not created.");
+                Assert.That(
+                    tracks.TryGetAnimationTrack(ParentTrackName, out var parentTrack),
+                    Is.True,
+                    "The parent animation track was not created.");
+                Assert.That(
+                    rootTrack.Parents.Contains(parentTrack),
+                    Is.True,
+                    "AssignTrackParent did not bind envRoot under parent at beat 0.");
+                Assert.That(
+                    rootTrack.Children.Any(child => child.LocalTarget == descriptor.transform),
+                    Is.True,
+                    "The environment enhancement did not bind the environment root to envRoot.");
+                Assert.That(
+                    descriptor.gameObject.scene,
+                    Is.EqualTo(mapperScene),
+                    "The test requires track parenting to move the descriptor root physically into 03_Mapper.");
+
+                // Ownership remains the additive scene even though the hierarchy moved.
+                Assert.That(
+                    descriptor.OwnedScene,
+                    Is.EqualTo(environmentScene),
+                    "EnvironmentDescriptor must retain explicit ownership of its additive environment scene.");
+
+                var previousDescriptor = descriptor;
+                yield return TestUtils.ReloadMap(
+                    3,
+                    new JSONObject { ["version"] = "3.2.0" },
+                    environmentName: EnvironmentSceneName);
+                yield return null;
+
+                mapperScene = SceneManager.GetSceneByName(MapperSceneName);
+                Assert.That(
+                    mapperScene.IsValid() && mapperScene.isLoaded,
+                    Is.True,
+                    $"The in-place reload must not unload the live {MapperSceneName} scene.");
+                Assert.That(
+                    previousDescriptor == null,
+                    Is.True,
+                    "The track-parented previous descriptor must be destroyed cleanly during environment cleanup.");
+                Assert.That(
+                    context.Descriptor != null,
+                    Is.True,
+                    "The reload did not create a replacement EnvironmentDescriptor.");
+                Assert.That(
+                    context.Descriptor != previousDescriptor,
+                    Is.True,
+                    "The reload reused the previous descriptor instead of loading a fresh environment.");
+
+                var reloadedEnvironmentScene = SceneManager.GetSceneByName(EnvironmentSceneName);
+                Assert.That(
+                    reloadedEnvironmentScene.IsValid() && reloadedEnvironmentScene.isLoaded,
+                    Is.True,
+                    $"The replacement {EnvironmentSceneName} scene must be valid and loaded.");
+                Assert.That(
+                    context.Descriptor.OwnedScene,
+                    Is.EqualTo(reloadedEnvironmentScene),
+                    "The replacement descriptor must own the freshly loaded additive environment scene.");
+            }
+            finally
+            {
+                var cleanupContext = Object.FindAnyObjectByType<BeatmapRuntimeContext>();
+                var cleanupDescriptor = cleanupContext != null ? cleanupContext.Descriptor : null;
+                if (cleanupDescriptor != null && cleanupDescriptor.transform.parent != null)
+                {
+                    var ownedScene = SceneManager.GetSceneByName(cleanupDescriptor.ID);
+
+                    cleanupDescriptor.transform.SetParent(null);
+                    if (ownedScene.IsValid() && ownedScene.isLoaded)
+                    {
+                        if (cleanupDescriptor.gameObject.scene != ownedScene)
+                            SceneManager.MoveGameObjectToScene(cleanupDescriptor.gameObject, ownedScene);
+                    }
+                    else
+                    {
+                        if (cleanupContext != null)
+                            cleanupContext.SetEnvironment(null);
+                        Object.DestroyImmediate(cleanupDescriptor.gameObject);
+                    }
+                }
+            }
         }
 
         [UnityOneTimeTearDown]

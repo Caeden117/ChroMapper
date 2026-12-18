@@ -17,6 +17,10 @@ namespace Tests.Editor
 {
     internal class NodeEditorTest : TestBase
     {
+        private const string IdenticalCubeJson =
+            @"{""geometry"":{""type"":""Cube"",""material"":""standard""},""position"":[1,1,1]}";
+        private static readonly Vector3 EditedPosition = new(2f, 2f, 2f);
+
         protected override IEnumerator OnMapLoaded()
         {
             NodeEditorController.IsActive = true;
@@ -550,5 +554,63 @@ namespace Tests.Editor
             // Node apply must use a parent managed by GLSManager so child replacement and selection match editor behavior.
             BeatmapObjectContainerCollection.GetCollectionForType(group.ObjectType).SpawnObject(group, false, false, true);
         }
+
+        [UnityTest]
+        public IEnumerator MultiEditOnContentIdenticalGeometryDoesNotThrow()
+        {
+            var collection = Object.FindAnyObjectByType<GeometryGridContainer>();
+            var nodeEditor = Object.FindAnyObjectByType<NodeEditorController>();
+            var inputField = nodeEditor.GetComponentInChildren<TMP_InputField>();
+
+            var first = BeatmapFactory.EnvironmentEnhancement(JSON.Parse(IdenticalCubeJson));
+            var second = BeatmapFactory.EnvironmentEnhancement(JSON.Parse(IdenticalCubeJson));
+            collection.SpawnObject(first, removeConflicting: false, refreshesPool: false);
+            collection.SpawnObject(second, removeConflicting: false, refreshesPool: false);
+            Assert.AreNotSame(first, second, "The test requires two distinct instruction objects.");
+            Assert.That(second, Is.EqualTo(first), "The test requires content-identical instructions.");
+            Assert.That(collection.MapObjects, Has.Count.EqualTo(2));
+
+            SelectionController.Select(first);
+            SelectionController.Select(second, true);
+            Assert.That(
+                SelectionController.SelectedObjects,
+                Has.Count.EqualTo(2),
+                "Reference-identity selection must retain both identical instructions.");
+
+            var previousUseKeybind = Settings.Instance.NodeEditor_UseKeybind;
+            Settings.Instance.NodeEditor_UseKeybind = true;
+            try
+            {
+                // Replay the real commit path: edit the merged JSON the Node Editor produced for the
+                // multi-selection, moving the shared position from [1,1,1] to [2,2,2].
+                var editedJson = JSON.Parse(inputField.text);
+                Assert.AreEqual(1f, editedJson["position"][0].AsFloat, "The merged JSON must show the shared position.");
+                Assert.AreEqual(1f, editedJson["position"][1].AsFloat, "The merged JSON must show the shared position.");
+                Assert.AreEqual(1f, editedJson["position"][2].AsFloat, "The merged JSON must show the shared position.");
+
+                editedJson["position"] = JSON.Parse("[2,2,2]");
+                nodeEditor.NodeEditor_EndEdit(editedJson.ToString());
+
+                LogAssert.NoUnexpectedReceived();
+                yield return null;
+
+                Assert.That(collection.MapObjects, Has.Count.EqualTo(2));
+                Assert.That(
+                    collection.MapObjects[0].Position,
+                    Is.EqualTo(EditedPosition),
+                    "The first identical cube must receive the shared position edit.");
+                Assert.That(
+                    collection.MapObjects[1].Position,
+                    Is.EqualTo(EditedPosition),
+                    "The second identical cube must receive the shared position edit.");
+            }
+            finally
+            {
+                nodeEditor.Close();
+                Settings.Instance.NodeEditor_UseKeybind = previousUseKeybind;
+                NodeEditorController.IsActive = true;
+            }
+        }
+
     }
 }

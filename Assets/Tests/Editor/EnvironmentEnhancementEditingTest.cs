@@ -5,6 +5,8 @@ using Beatmap.Base.Customs;
 using Beatmap.Containers;
 using Beatmap.Enums;
 using Beatmap.Helper;
+using Beatmap.V2;
+using Beatmap.V3;
 using NUnit.Framework;
 using SimpleJSON;
 using Tests.Infrastructure;
@@ -477,5 +479,74 @@ namespace Tests.Editor
             Actions.Redo();
             AssertOrder(first, middle, last, fourth);
         }
+        [Test]
+        public void CopyPasteAndUndoRemovesPastedGeometryFromMapObjectsAndSavedMap()
+        {
+            var first = SpawnPrimitiveEnhancement("Cube", new Vector3(0f, 0f, 0f));
+            SpawnPrimitiveEnhancement("Cube", new Vector3(1f, 0f, 0f));
+            SpawnPrimitiveEnhancement("Cube", new Vector3(2f, 0f, 0f));
+            Assert.That(Collection.MapObjects, Has.Count.EqualTo(3),
+                "Setup must load three Chroma geometry instructions at beat 0.");
+
+            var selection = Object.FindAnyObjectByType<SelectionController>();
+            var actions = Object.FindAnyObjectByType<BeatmapActionContainer>();
+            var atsc = Object.FindAnyObjectByType<AudioTimeSyncController>();
+
+            try
+            {
+                SelectionController.Select(first);
+                selection.Copy();
+                Assert.That(SelectionController.CopiedObjects, Has.Count.EqualTo(1),
+                    "Copying the selected cube must place one instruction on the clipboard.");
+
+                atsc.MoveToJsonTime(4f);
+                selection.Paste();
+                Assert.That(Collection.MapObjects, Has.Count.EqualTo(4),
+                    "Pasting the copied cube at beat 4 must add a fourth instruction.");
+
+                var ignoreFailingMessages = LogAssert.ignoreFailingMessages;
+                LogAssert.ignoreFailingMessages = true;
+                try
+                {
+                    actions.Undo();
+                }
+                finally
+                {
+                    LogAssert.ignoreFailingMessages = ignoreFailingMessages;
+                }
+
+                Assert.That(Collection.MapObjects, Has.Count.EqualTo(3),
+                    "Undoing the paste must remove the pasted cube and restore the three authored instructions.");
+
+                var map = BeatSaberSongContainer.Instance.Map;
+                var previousVersion = Settings.Instance.MapVersion;
+                try
+                {
+                    Settings.Instance.MapVersion = 3;
+                    var v3 = V3Difficulty.GetOutputJson(map);
+                    Assert.That(
+                        v3["customData"]["environment"].AsArray.Count,
+                        Is.EqualTo(3),
+                        "V3 save output must not retain the undone paste.");
+
+                    Settings.Instance.MapVersion = 2;
+                    var v2 = V2Difficulty.GetOutputJson(map);
+                    Assert.That(
+                        v2["_customData"]["_environment"].AsArray.Count,
+                        Is.EqualTo(3),
+                        "V2 save output must not retain the undone paste.");
+                }
+                finally
+                {
+                    Settings.Instance.MapVersion = previousVersion;
+                }
+            }
+            finally
+            {
+                ClipboardJsonController.ResetTextClipboardAfterTests();
+                SelectionController.CopiedObjects.Clear();
+            }
+        }
+
     }
 }

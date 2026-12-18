@@ -124,7 +124,7 @@ namespace Beatmap.Containers
             }
             var container = Instantiate(prefab).GetComponent<GeometryContainer>();
             if (context.Descriptor != null)
-                SceneManager.MoveGameObjectToScene(container.gameObject, context.Descriptor.gameObject.scene);
+                SceneManager.MoveGameObjectToScene(container.gameObject, context.Descriptor.OwnedScene);
             container.Context = context;
             container.Animator.Context = context;
             container.Animator.TracksManager = tracksManager;

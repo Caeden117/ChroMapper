@@ -47,6 +47,14 @@ public class SpectrogramDataProvider : MonoBehaviour
             clock.OnPlayToggled -= OnPlayToggled;
         }
         clock = atsc;
+        if (!isActiveAndEnabled)
+        {
+            CancelPreparation();
+            sourceClip = null;
+            timeline = null;
+            return;
+        }
+
         var clip = clock.SongAudioSource.clip;
         var latencyMilliseconds = Settings.Instance.AudioLatencyCompensation;
         if (sourceClip != clip || sourceLatencyMilliseconds != latencyMilliseconds)
@@ -117,6 +125,26 @@ public class SpectrogramDataProvider : MonoBehaviour
         {
             gpuPreparation.Dispose();
             gpuPreparation = null;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (clock != null)
+            Initialize(clock);
+    }
+
+    private void OnDisable()
+    {
+        if (preparation != null)
+        {
+            CancelPreparation();
+            sourceClip = null;
+        }
+        if (clock != null)
+        {
+            clock.OnTimeChanged -= UpdateSpectrum;
+            clock.OnPlayToggled -= OnPlayToggled;
         }
     }
 

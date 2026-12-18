@@ -108,13 +108,13 @@ public class LoadedDifficultySelectController : MonoBehaviour
             || song.Map.EnvironmentEnhancements.Count > 0
             || HasEnvironmentRemoval(song.MapDifficultyInfo, song.Map.MajorVersion)
             || HasEnvironmentRemoval(infoDifficulty, newMap.MajorVersion);
+        var previousScene = descriptor.OwnedScene;
         if (reloadEnvironment)
             descriptor.PrepareForUnload();
 
         mapLoader.DestroyTrackBoundEnvironmentObjects();
         if (reloadEnvironment)
         {
-            var previousScene = descriptor.gameObject.scene;
             context.SetEnvironment(null);
             var sceneUnload = SceneManager.UnloadSceneAsync(previousScene);
             while (!sceneUnload.isDone)

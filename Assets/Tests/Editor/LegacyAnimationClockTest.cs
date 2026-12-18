@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Linq;
+using Beatmap.Helper;
 using NUnit.Framework;
 using SimpleJSON;
 using Tests.Infrastructure;
@@ -15,6 +17,9 @@ namespace Tests.Editor
         private AudioTimeSyncController clock;
         private UIMode mode;
         private CameraManager cameras;
+        private const string HalloweenEnvironmentName = "HalloweenEnvironment";
+        private const string CrowId = "HalloweenEnvironment.[0]Environment.[152]Crow (3)";
+        private bool requiresSceneReload;
 
         protected override IEnumerator OnMapLoaded()
         {
@@ -121,6 +126,63 @@ namespace Tests.Editor
             }
         }
 
+        [UnityTest]
+        public IEnumerator SeekingAfterDeletingNeverActivatedCloneDoesNotThrow()
+        {
+            yield return TestUtils.ReloadMap(
+                3,
+                new JSONObject { ["version"] = "3.2.0" },
+                environmentName: HalloweenEnvironmentName);
+            TestUtils.CaptureCurrentMapAsSharedBaseline();
+
+            var collection = Object.FindAnyObjectByType<GeometryGridContainer>();
+            var descriptor = Object.FindAnyObjectByType<BeatmapRuntimeContext>().Descriptor;
+            clock = Object.FindAnyObjectByType<AudioTimeSyncController>();
+            previousClockEnabled = clock.enabled;
+            requiresSceneReload = true;
+
+            // The deactivate instruction must run before the duplicate so Instantiate copies a disabled
+            // hierarchy and the clone never activates.
+            var deactivate = BeatmapFactory.EnvironmentEnhancement(new JSONObject
+            {
+                ["id"] = CrowId,
+                ["lookupMethod"] = "Exact",
+                ["active"] = false
+            });
+            var duplicate = BeatmapFactory.EnvironmentEnhancement(new JSONObject
+            {
+                ["id"] = CrowId,
+                ["lookupMethod"] = "Exact",
+                ["duplicate"] = 1
+            });
+            collection.MapObjects.Add(deactivate);
+            collection.MapObjects.Add(duplicate);
+            collection.RefreshPool(true);
+
+            var clone = descriptor.ChromaIDMarkers
+                .FirstOrDefault(marker => marker.ChromaID.EndsWith("Crow (3)(Clone)"));
+            Assert.That(clone, Is.Not.Null, "Duplicating the deactivated crow must register a clone marker.");
+            Assert.That(
+                clone.gameObject.activeInHierarchy,
+                Is.False,
+                "The clone must never have activated for the missing OnDestroy to be reachable.");
+            Assert.That(
+                clone.GetComponentsInChildren<TimelineLegacyAnimation>(true),
+                Is.Not.Empty,
+                "The clone must carry the legacy animation that BindTimelineComponents subscribes to the clock.");
+
+            collection.MapObjects.Remove(deactivate);
+            collection.MapObjects.Remove(duplicate);
+            collection.RefreshPool(true);
+
+            Assert.DoesNotThrow(
+                () => clock.MoveToJsonTime(2f),
+                "Seeking must not invoke the destroyed clone's TimelineLegacyAnimation.Refresh.");
+            Assert.DoesNotThrow(
+                () => clock.MoveToJsonTime(4f),
+                "Later seeks must survive the deleted clone too.");
+        }
+
         [UnityTearDown]
         public IEnumerator RestoreMap()
         {
@@ -139,7 +201,12 @@ namespace Tests.Editor
                 cameras.SelectCamera(CameraType.Editing);
 
             Settings.Instance.Animations = previousAnimations;
-            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.3.0" });
+            var forceSceneReload = requiresSceneReload;
+            requiresSceneReload = false;
+            yield return TestUtils.ReloadMap(
+                3,
+                new JSONObject { ["version"] = "3.3.0" },
+                forceSceneReload: forceSceneReload);
             TestUtils.CaptureCurrentMapAsSharedBaseline();
         }
     }
