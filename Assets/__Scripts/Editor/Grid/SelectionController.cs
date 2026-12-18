@@ -678,7 +678,9 @@ public class SelectionController : MonoBehaviour, CMInput.ISelectingActions, CMI
             .Select(x =>
             {
                 selectedType |= (int)x.ObjectType;
-                return BeatmapFactory.Clone(x);
+                var clone = BeatmapFactory.Clone(x);
+                clone.FileOrder = int.MaxValue;
+                return clone;
             })
             .ToHashSet(ReferenceIdentityComparer<BaseObject>.Instance);
 

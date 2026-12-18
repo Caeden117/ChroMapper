@@ -28,6 +28,35 @@ public class GeometryGridContainer : BeatmapObjectContainerCollection<BaseEnviro
 
     public override IComparer<BaseEnvironmentEnhancement> SortComparer => InstructionOrder;
 
+    // Yeah this isn't actually binary search but swapping to a custom collection for environment enhancements is a lot of work for no real gain.
+    //  Since we have at most a couple thousand things in this collection and this only runs on deletes / pastes etc
+    //  trying to find some ways to optimize this is saving at most milliseconds on paste operations and is just not worth it.
+    //  Rest assured I am not a fan of this collection implementing BeatmapObjectContainerCollection though.
+    protected override bool TryBinarySearchForObjectIndex(BaseEnvironmentEnhancement obj, out int index)
+    {
+        var span = MapObjects.AsSpan();
+        for (var candidate = 0; candidate < span.Length; candidate++)
+        {
+            if (span[candidate] == obj)
+            {
+                index = candidate;
+                return true;
+            }
+        }
+
+        for (var candidate = 0; candidate < span.Length; candidate++)
+        {
+            if (span[candidate].HasSameContent(obj))
+            {
+                index = candidate;
+                return true;
+            }
+        }
+
+        index = -1;
+        return false;
+    }
+
     protected override void OnMapObjectsAssigned()
     {
         if (ReferenceEquals(orderedInstructions, MapObjects))

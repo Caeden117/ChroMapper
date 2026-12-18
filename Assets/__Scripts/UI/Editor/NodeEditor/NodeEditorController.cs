@@ -232,23 +232,23 @@ public class NodeEditorController : MonoBehaviour, CMInput.INodeEditorActions
             if (string.IsNullOrEmpty(newNode.ToString())) //Damn you Jackz
                 throw new Exception("Node cannot be empty.");
 
-            var objectJsonMap = editingObjects
-                .ToDictionary(
-                    obj => obj,
-                    obj => obj.ToJson().Clone()); // the clone is needed because custom data is a reference in toJson
+            // the clone is needed because custom data is a reference in toJson
+            var objectJsons = new List<JSONNode>(editingObjects.Count);
+            for (var i = 0; i < editingObjects.Count; i++)
+                objectJsons.Add(editingObjects[i].ToJson().Clone());
 
-            ApplyJson(editingNode.AsObject, newNode.AsObject, objectJsonMap);
+            ApplyJson(editingNode.AsObject, newNode.AsObject, objectJsons);
 
             // Inner GLS nodes are owned by their group, unlike every ordinary Node Editor object.
             if (editingObjects.All(obj => obj is BaseGLSEvent))
             {
-                ApplyInnerGlsEdit(objectJsonMap);
+                ApplyInnerGlsEdit(objectJsons);
             }
             else
             {
-                var editedObjects = objectJsonMap
-                    .Select(pair => CreateEditedObject(pair.Key, pair.Value))
-                    .ToList();
+                var editedObjects = new List<BaseObject>(editingObjects.Count);
+                for (var i = 0; i < editingObjects.Count; i++)
+                    editedObjects.Add(CreateEditedObject(editingObjects[i], objectJsons[i]));
 
                 BeatmapActionContainer.AddAction(
                     new BeatmapObjectModifiedCollectionAction(
@@ -288,21 +288,20 @@ public class NodeEditorController : MonoBehaviour, CMInput.INodeEditorActions
         return edited;
     }
 
-    private void ApplyInnerGlsEdit(IReadOnlyDictionary<BaseObject, JSONNode> objectJsonMap)
+    private void ApplyInnerGlsEdit(IReadOnlyList<JSONNode> objectJsons)
     {
         // The open inner GLS grid can select nodes from only its current parent group.
         var originalGroup = ((BaseGLSEvent)editingObjects[0]).EventBoxGroupData;
         var editedGroup = BeatmapFactory.Clone(originalGroup);
         var eventLookup = new GLSEventLookupIndex(originalGroup);
         var editedSelectedEvents = new List<BaseGLSEvent>();
-        foreach (var selectedEvent in editingObjects.Cast<BaseGLSEvent>())
+        for (var i = 0; i < editingObjects.Count; i++)
         {
+            var selectedEvent = (BaseGLSEvent)editingObjects[i];
             if (!eventLookup.TryGetCloneEvent(selectedEvent, editedGroup, out _, out var editedEvent))
-            {
                 continue;
-            }
 
-            editedEvent.Apply(CreateEditedObject(selectedEvent, objectJsonMap[selectedEvent]));
+            editedEvent.Apply(CreateEditedObject(selectedEvent, objectJsons[i]));
             editedSelectedEvents.Add(editedEvent);
         }
 
@@ -428,14 +427,15 @@ public class NodeEditorController : MonoBehaviour, CMInput.INodeEditorActions
         return result;
     }
 
-    private void ApplyJson(JSONObject old, JSONObject updated, Dictionary<BaseObject, JSONNode> objects)
+    private void ApplyJson(JSONObject old, JSONObject updated, List<JSONNode> objects)
     {
         foreach (var key in old.Keys)
         {
             if (updated.HasKey(key)) continue;
 
             // User removed this key, blat it
-            foreach (var o in objects) o.Value.Remove(key);
+            foreach (var o in objects)
+                o.Remove(key);
         }
 
         foreach (var key in updated.Keys)
@@ -447,27 +447,29 @@ public class NodeEditorController : MonoBehaviour, CMInput.INodeEditorActions
                 ApplyJson(
                     old[key].AsObject,
                     updated[key].AsObject,
-                    objects.ToDictionary(it => it.Key, it => it.Value[key]));
+                    objects.ConvertAll(it => it[key]));
             }
             else if (updated[key].IsArray && old[key].IsArray)
             {
                 ApplyJson(
                     old[key].AsArray,
                     updated[key].AsArray,
-                    objects.ToDictionary(it => it.Key, it => it.Value[key].AsArray));
+                    objects.ConvertAll(it => it[key].AsArray));
             }
             else
             {
-                foreach (var o in objects) o.Value[key] = updated[key];
+                foreach (var o in objects)
+                    o[key] = updated[key];
             }
         }
     }
 
-    private void ApplyJson(JSONArray old, JSONArray updated, Dictionary<BaseObject, JSONArray> objects)
+    private void ApplyJson(JSONArray old, JSONArray updated, List<JSONArray> objects)
     {
         foreach (var o in objects)
         {
-            for (var i = o.Value.Count - 1; i >= updated.Count; i--) o.Value.Remove(i);
+            for (var i = o.Count - 1; i >= updated.Count; i--)
+                o.Remove(i);
         }
 
         for (var i = 0; i < updated.Count; i++)
@@ -476,18 +478,22 @@ public class NodeEditorController : MonoBehaviour, CMInput.INodeEditorActions
 
             if (updated[i].IsObject && old[i].IsObject)
             {
-                ApplyJson(old[i].AsObject, updated[i].AsObject, objects.ToDictionary(it => it.Key, it => it.Value[i]));
+                ApplyJson(
+                    old[i].AsObject,
+                    updated[i].AsObject,
+                    objects.ConvertAll(it => it[i]));
             }
             else if (updated[i].IsArray && old[i].IsArray)
             {
                 ApplyJson(
                     old[i].AsArray,
                     updated[i].AsArray,
-                    objects.ToDictionary(it => it.Key, it => it.Value[i].AsArray));
+                    objects.ConvertAll(it => it[i].AsArray));
             }
             else
             {
-                foreach (var o in objects) o.Value[i] = updated[i];
+                foreach (var o in objects)
+                    o[i] = updated[i];
             }
         }
     }

@@ -16,11 +16,15 @@ public class BeatmapObjectModifiedCollectionAction : BeatmapAction
     private readonly float firstBpmEventJsonTime;
 
     // This constructor is needed for United Mapping
-    public BeatmapObjectModifiedCollectionAction() : base() { }
+    public BeatmapObjectModifiedCollectionAction() : base()
+    {
+        affectsSeveralObjects = true;
+    }
 
     public BeatmapObjectModifiedCollectionAction(List<BaseObject> editedObjects, List<BaseObject> originalObjects,
         string comment = "No comment.") : base(editedObjects.Concat(originalObjects), comment)
     {
+        affectsSeveralObjects = true;
         this.EditedObjects = editedObjects;
         this.OriginalObjects = originalObjects;
 
@@ -58,8 +62,8 @@ public class BeatmapObjectModifiedCollectionAction : BeatmapAction
             BeatmapObjectContainerCollection.RefreshFutureObjectsPosition(firstBpmEventJsonTime);
         }
         
-        RefreshPools(Data);
         RefreshEventAppearance();
+        RefreshPools(Data);
         EndGlsEventReplacementBatch(
             glsEventCollection,
             OriginalObjects.OfType<BaseGLSEvent>(),
@@ -89,8 +93,8 @@ public class BeatmapObjectModifiedCollectionAction : BeatmapAction
             BeatmapObjectContainerCollection.RefreshFutureObjectsPosition(firstBpmEventJsonTime);
         }
         
-        RefreshPools(Data);
         RefreshEventAppearance();
+        RefreshPools(Data);
         EndGlsEventReplacementBatch(
             glsEventCollection,
             EditedObjects.OfType<BaseGLSEvent>(),

@@ -1025,7 +1025,7 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
 
     // Binary bounds restrict lookup to the exact beat. Check every reference before comparing content because identical
     // stacked objects have distinct local identities, while United Mapping packets carry content without FileOrder.
-    private bool TryBinarySearchForObjectIndex(T obj, out int index)
+    protected virtual bool TryBinarySearchForObjectIndex(T obj, out int index)
     {
         var span = MapObjects.AsSpan();
         var start = span.LowerBoundBy(obj.JsonTime, item => item.JsonTime);
