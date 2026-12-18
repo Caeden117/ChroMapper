@@ -421,10 +421,12 @@ public class BoxSelectionPlacement : BasePlacement<BaseObstacle, ObstacleContain
                     break;
                 }
             case BaseCustomEvent custom:
+                var laneIndex = CustomCollection.GetLaneIndex(custom);
+                if (laneIndex < 0)
+                    return;
+
                 position = new Vector2(
-                    0.5f
-                    + CustomCollection.CustomEventTypes.IndexOf(custom.Type)
-                    + (BoundsPosition.x / BeatmapConstant.LaneSize),
+                    0.5f + laneIndex + CustomCollection.GetLaneOriginX(),
                     0.5f);
                 break;
             case BaseEventBoxGroup glsGroup:

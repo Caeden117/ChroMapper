@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Beatmap.Base;
@@ -9,6 +10,8 @@ using SimpleJSON;
 using Tests.Infrastructure;
 using TMPro;
 using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace Tests.Editor
 {
@@ -223,6 +226,211 @@ namespace Tests.Editor
             }
         }
 
+        [UnityTest]
+        public IEnumerator PlacementOnLaterSplitLaneTargetsTheHoveredTrack()
+        {
+            Object.FindAnyObjectByType<EditModeContext>().EditingMode = EditingMode.Gameplay;
+            var collection = Collection();
+            var (_, _, animateC) = SpawnSplitLaneEvents(collection);
+            yield return null;
+
+            var sectionGrid = AnimateTrackSectionGrid();
+            var provider = sectionGrid.GetComponent<PlacementProvider>();
+            var placement = Object.FindAnyObjectByType<CustomEventPlacement>(FindObjectsInactive.Include);
+            var box = Object.FindAnyObjectByType<BoxSelectionPlacement>();
+            var previousAdvanced = Settings.Instance.AdvancedShit;
+            var previousPrecision = PrecisionPlacementController.IsEnabled;
+            var previousPlacementActive = placement.gameObject.activeSelf;
+            var originalBoxState = box.State;
+            var originalBoxBounds = box.Bounds;
+            var originalBoxBoundsPosition = box.BoundsPosition;
+            var originalBoxGroundHit = box.IsGroundHit;
+            try
+            {
+                Settings.Instance.AdvancedShit = true;
+                PrecisionPlacementController.IsEnabled = false;
+                placement.gameObject.SetActive(true);
+                placement.Initialize(provider);
+                ApplyProviderBounds(placement, provider);
+
+                var trackC = collection.LoadedContainers[animateC].transform.position;
+                var laneLocal = placement.PlacementTrack.InverseTransformPoint(trackC);
+                var hitPoint = placement.PlacementTrack.TransformPoint(
+                    new Vector3(laneLocal.x, laneLocal.y, 2f * EditorScaleController.EditorScale));
+                var hit = new Intersections.IntersectionHit(
+                    sectionGrid.XY.gameObject,
+                    new Bounds(Vector3.zero, Vector3.one),
+                    new Ray(hitPoint, Vector3.forward),
+                    0f);
+                placement.UpdateState(hit, PlacementInputState.Hover);
+                placement.HandleApply();
+                yield return null;
+
+                var placed = collection.MapObjects.SingleOrDefault(ev => Mathf.Abs(ev.JsonTime - 2f) < 0.01f);
+                Assert.That(placed, Is.Not.Null, "Interacting with the rendered \"C\" lane must place a custom event.");
+                Assert.That(placed.Type, Is.EqualTo("AnimateTrack"));
+                Assert.That(
+                    placed.CustomTrack?.Value,
+                    Is.EqualTo("C"),
+                    "The placed event must target the hovered lane's track \"C\".");
+            }
+            finally
+            {
+                box.Cancel();
+                box.State = originalBoxState;
+                box.Bounds = originalBoxBounds;
+                box.BoundsPosition = originalBoxBoundsPosition;
+                box.IsGroundHit = originalBoxGroundHit;
+                placement.gameObject.SetActive(previousPlacementActive);
+                PrecisionPlacementController.IsEnabled = previousPrecision;
+                Settings.Instance.AdvancedShit = previousAdvanced;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator BoxSelectionOnLaterSplitLaneSelectsOnlyTheHoveredTrack()
+        {
+            Object.FindAnyObjectByType<EditModeContext>().EditingMode = EditingMode.Gameplay;
+            var collection = Collection();
+            var (_, animateB, animateC) = SpawnSplitLaneEvents(collection);
+            yield return null;
+
+            var sectionGrid = AnimateTrackSectionGrid();
+            var provider = sectionGrid.GetComponent<PlacementProvider>();
+            var box = Object.FindAnyObjectByType<BoxSelectionPlacement>();
+            var placement = Object.FindAnyObjectByType<CustomEventPlacement>(FindObjectsInactive.Include);
+            var previousAdvanced = Settings.Instance.AdvancedShit;
+            var previousPrecision = PrecisionPlacementController.IsEnabled;
+            var previousPlacementActive = placement.gameObject.activeSelf;
+            var originalBoxSelect = Settings.Instance.BoxSelect;
+            var originalState = box.State;
+            var originalBounds = box.Bounds;
+            var originalBoundsPosition = box.BoundsPosition;
+            var originalGroundHit = box.IsGroundHit;
+            try
+            {
+                Settings.Instance.AdvancedShit = true;
+                PrecisionPlacementController.IsEnabled = false;
+                Settings.Instance.BoxSelect = true;
+                box.Initialize(provider);
+                ApplyProviderBounds(box, provider);
+                box.IsGroundHit = false;
+                box.State = PlacementState.Active;
+
+                var containerC = collection.LoadedContainers[animateC].transform.position;
+                var laneX = box.PlacementTrack.InverseTransformPoint(containerC).x;
+                var beat = animateC.SongBpmTime;
+                box.UpdateState(Hit(beat - 0.5f, laneX), PlacementInputState.Hover);
+                box.HandleApply();
+                box.UpdateState(Hit(beat + 0.5f, laneX), PlacementInputState.Hover);
+
+                Assert.That(
+                    SelectionController.IsObjectSelected(animateC),
+                    Is.True,
+                    "A box around the rendered track \"C\" lane must select its event.");
+                Assert.That(
+                    SelectionController.IsObjectSelected(animateB),
+                    Is.False,
+                    "A box around the rendered track \"C\" lane must not select track \"B\".");
+            }
+            finally
+            {
+                box.Cancel();
+                box.State = originalState;
+                box.Bounds = originalBounds;
+                box.BoundsPosition = originalBoundsPosition;
+                box.IsGroundHit = originalGroundHit;
+                placement.gameObject.SetActive(previousPlacementActive);
+                PrecisionPlacementController.IsEnabled = previousPrecision;
+                Settings.Instance.AdvancedShit = previousAdvanced;
+                Settings.Instance.BoxSelect = originalBoxSelect;
+            }
+
+            Intersections.IntersectionHit Hit(float hitBeat, float laneX)
+            {
+                var point = box.PlacementTrack.TransformPoint(
+                    new Vector3(laneX, 0f, hitBeat * EditorScaleController.EditorScale));
+                return new Intersections.IntersectionHit(
+                    sectionGrid.XY.gameObject,
+                    new Bounds(Vector3.zero, Vector3.one),
+                    new Ray(point, Vector3.forward),
+                    0f);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator VersionSwitchToV2PlacesNewEventUnderV2TrackKey()
+        {
+            Object.FindAnyObjectByType<EditModeContext>().EditingMode = EditingMode.Gameplay;
+            var collection = Collection();
+            BaseCustomEvent source = null;
+            BaseCustomEvent placed = null;
+            try
+            {
+                source = new BaseCustomEvent
+                {
+                    JsonTime = 0,
+                    Type = "AnimateTrack",
+                    Data = new JSONObject { ["track"] = "C" }
+                };
+                collection.SpawnObject(source);
+                yield return null;
+
+                Assert.That(Settings.Instance.MapVersion, Is.EqualTo(3), "The fixture must start on a V3 map.");
+                Assert.That(
+                    collection.Lanes.Any(lane => lane.Type == "AnimateTrack" && lane.Label == "C"),
+                    Is.True,
+                    "Split lanes must expose the spawned event's track \"C\".");
+
+                Object.FindAnyObjectByType<BeatmapVersionSwitchInputController>().PromptSwitchVersion();
+                yield return null;
+                ClickVersionButton("v2");
+                yield return null;
+                Assert.That(
+                    Settings.Instance.MapVersion,
+                    Is.EqualTo(2),
+                    "The v2 option must convert the map format.");
+
+                var lane = collection.Lanes.FirstOrDefault(
+                    candidate => candidate.Type == "AnimateTrack" && candidate.Label == "C");
+                Assert.That(lane, Is.Not.Null, "Switching formats must not drop the \"C\" lane.");
+
+                var placement = Object.FindAnyObjectByType<CustomEventPlacement>();
+                placement.QueuedData = new BaseCustomEvent { JsonTime = 5 };
+                placement.PlacementVisualContainer.transform.localPosition =
+                    new Vector3(lane.Column + 0.5f, 0.5f, 0);
+                placement.HandleApply();
+                yield return null;
+
+                placed = collection.MapObjects.Single(ev => ev.JsonTime == 5);
+                Assert.That(placed.Type, Is.EqualTo("AnimateTrack"));
+                Assert.That(
+                    placed.Data.HasKey("_track"),
+                    Is.True,
+                    "An event placed on lane \"C\" of a V2 map must write its target under \"_track\".");
+                Assert.That(
+                    placed.CustomTrack?.Value,
+                    Is.EqualTo("C"),
+                    "The placed V2 event must parse its CustomTrack.");
+            }
+            finally
+            {
+                if (source != null && collection.MapObjects.Contains(source))
+                    collection.DeleteObject(source, false, false);
+                if (placed != null && collection.MapObjects.Contains(placed))
+                    collection.DeleteObject(placed, false, false);
+
+                if (Settings.Instance.MapVersion == 2)
+                {
+                    Object.FindAnyObjectByType<BeatmapVersionSwitchInputController>().PromptSwitchVersion();
+                    ClickVersionButton("v3");
+                }
+
+                foreach (var dialog in Object.FindObjectsByType<DialogBox>(FindObjectsSortMode.None))
+                    dialog.Close();
+            }
+        }
+
         [Test]
         public void CuttingAndPastingAtTheSameBeatAppendsInExportAndSurvivesUndoRedo()
         {
@@ -391,6 +599,58 @@ namespace Tests.Editor
             Assert.That(collection.GetLaneIndex(first), Is.Not.EqualTo(collection.GetLaneIndex(second)));
             AssertPosition(collection, second);
         }
+
+        private static (BaseCustomEvent Path, BaseCustomEvent AnimateB, BaseCustomEvent AnimateC)
+            SpawnSplitLaneEvents(CustomEventGridContainer collection)
+        {
+            var pathAnimation = TrackEvent("AssignPathAnimation", "A");
+            var animateB = TrackEvent("AnimateTrack", "B");
+            var animateC = TrackEvent("AnimateTrack", "C");
+            collection.SpawnObject(pathAnimation);
+            collection.SpawnObject(animateB);
+            collection.SpawnObject(animateC);
+            collection.RefreshPool(true);
+            return (pathAnimation, animateB, animateC);
+        }
+
+        private static void ApplyProviderBounds(BasePlacement placement, PlacementProvider provider)
+        {
+            var providerTransform = provider.transform;
+            var scale = providerTransform.localScale;
+            var bounds = providerTransform.InverseTransformBounds(provider.Lane.XY.Interface.bounds);
+            bounds.center += new Vector3(
+                providerTransform.localPosition.x / scale.x,
+                providerTransform.localPosition.y / scale.y,
+                providerTransform.localPosition.z / scale.z);
+            bounds.extents = new Vector3(
+                bounds.extents.x / scale.x,
+                bounds.extents.y / scale.y,
+                bounds.extents.z / scale.z);
+            placement.Bounds = bounds;
+            placement.BoundsPosition = providerTransform.localPosition;
+        }
+
+        private static GridLane AnimateTrackSectionGrid() =>
+            Object.FindObjectsByType<GridLane>(FindObjectsSortMode.None)
+                .Single(grid => grid.gameObject.name == "AnimateTrack lanes");
+
+        private static void ClickVersionButton(string label)
+        {
+            var dialog = Object.FindAnyObjectByType<DialogBox>();
+            Assert.That(dialog, Is.Not.Null, "The version-switch dialog did not open.");
+            var buttons = dialog.GetComponentsInChildren<ButtonComponent>();
+            var index = System.Array.FindIndex(buttons, button =>
+                button.GetComponentsInChildren<TMP_Text>().Any(text => text.text == label));
+            Assert.That(index, Is.GreaterThanOrEqualTo(0), $"The conversion dialog must offer {label}.");
+            ((Button)buttons[index].Selectable).onClick.Invoke();
+        }
+
+        private static BaseCustomEvent TrackEvent(string type, string track) => new()
+        {
+            JsonTime = 1,
+            Type = type,
+            Data = new JSONObject { ["track"] = track }
+        };
 
         private static void AssertPosition(CustomEventGridContainer collection, BaseCustomEvent ev) =>
             Assert.That(

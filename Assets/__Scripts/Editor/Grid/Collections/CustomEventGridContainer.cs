@@ -666,6 +666,7 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
         BeatmapContext.Atsc.OnPlayToggled += SynchronizeParentAssignmentsOnPlay;
         readOnlyCustomEventTypes = customEventTypes.AsReadOnly();
         EditorScaleController.OnEditorScaleChanged += HandleEditorScaleChanged;
+        BeatmapVersionSwitchInputController.OnMapVersionChanged += HandleMapVersionChanged;
         UIMode.OnPreviewModeSwitched += OnUIPreviewModeSwitch;
         Settings.NotifyBySettingName(nameof(Settings.SplitCustomEventsByTrack), HandleLaneSettingChanged);
         OnMapObjectAdded += HandleMapObjectAdded;
@@ -677,6 +678,7 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
         BeatmapContext.Atsc.OnTimeChangedEarly -= SynchronizeParentAssignments;
         BeatmapContext.Atsc.OnPlayToggled -= SynchronizeParentAssignmentsOnPlay;
         EditorScaleController.OnEditorScaleChanged -= HandleEditorScaleChanged;
+        BeatmapVersionSwitchInputController.OnMapVersionChanged -= HandleMapVersionChanged;
         UIMode.OnPreviewModeSwitched -= OnUIPreviewModeSwitch;
         Settings.StopNotifyingBySettingName(nameof(Settings.SplitCustomEventsByTrack), HandleLaneSettingChanged);
         OnMapObjectAdded -= HandleMapObjectAdded;
@@ -693,6 +695,17 @@ public class CustomEventGridContainer : BeatmapObjectContainerCollection<BaseCus
 
         RebuildLanes();
         RefreshTrack();
+    }
+
+    private void HandleMapVersionChanged(int version)
+    {
+        var span = MapObjects.AsSpan();
+        for (var index = 0; index < span.Length; index++)
+            span[index].RefreshCustom();
+
+        RebuildLanes();
+        RefreshTrack();
+        RebuildV2FogBinding();
     }
 
     private void HandleLaneSettingChanged(object value)

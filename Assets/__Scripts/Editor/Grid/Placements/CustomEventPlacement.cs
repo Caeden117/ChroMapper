@@ -7,7 +7,14 @@ using UnityEngine;
 public class CustomEventPlacement : BasePlacement<BaseCustomEvent, CustomEventContainer, CustomEventGridContainer>
 {
     private readonly List<TextAsset> customEventDataPresets = new();
+    private PlacementProvider activeProvider;
     public override bool CanClickAndDrag => false;
+
+    public override void Initialize(PlacementProvider provider)
+    {
+        activeProvider = provider;
+        base.Initialize(provider);
+    }
 
     public override void Start()
     {
@@ -21,6 +28,30 @@ public class CustomEventPlacement : BasePlacement<BaseCustomEvent, CustomEventCo
         new BeatmapObjectPlacementAction(spawned, conflicts, "Placed a Custom Event.");
 
     protected override BaseCustomEvent GenerateOriginalData() => new();
+
+    protected override void HandleHitToPlacement(Intersections.IntersectionHit hit, Vector3 localPoint)
+    {
+        if (PrecisionPlacementController.IsEnabled && CanPrecisionPlacement)
+        {
+            base.HandleHitToPlacement(hit, localPoint);
+            return;
+        }
+
+        var snappedPosition = SnapWithHysteresis(localPoint.x, localPoint.y);
+        var placementZ = SongBpmTime * EditorScaleController.EditorScale;
+        var sectionOffset = Mathf.RoundToInt(
+            (BoundsPosition.x / BeatmapConstant.LaneSize) - ObjectContainerCollection.GetLaneOriginX());
+        var laneCount = activeProvider != null && activeProvider.Lane != null
+            ? activeProvider.Lane.Lane
+            : Mathf.RoundToInt(Bounds.max.x - Bounds.min.x);
+        var maxColumn = sectionOffset + Mathf.Max(0, laneCount - 1);
+
+        PlacementVisualContainer.transform.localPosition = new Vector3(
+                Mathf.Clamp(snappedPosition.x, sectionOffset, maxColumn),
+                0f,
+                placementZ)
+            + (Vector3)GridOffset;
+    }
 
     protected override void HandlePlacementToData(PlacementInputState inputState)
     {

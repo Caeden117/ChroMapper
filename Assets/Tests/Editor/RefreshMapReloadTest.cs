@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Beatmap.Base;
+using Beatmap.Enums;
 using Beatmap.Info;
 using NUnit.Framework;
 using SimpleJSON;
@@ -288,6 +289,15 @@ namespace Tests.Editor
                     LoadInitialMap.OnLevelLoaded -= onLoaded;
             }
         }
+
+        private static string TrackLaneFixtureJson(string track) => @"{
+            ""version"":""3.3.0"",
+            ""bpmEvents"":[{""b"":0,""m"":100}],
+            ""colorNotes"":[{""b"":2,""x"":1,""y"":1,""c"":0,""d"":1,""customData"":{""track"":""" + track + @"""}}]
+        }";
+
+        private static CustomEventGridContainer Collection() =>
+            BeatmapObjectContainerCollection.GetCollectionForType<CustomEventGridContainer>(ObjectType.CustomEvent);
 
         private static ParticleLightTimeline FindTypeTwoParticleTimeline()
         {
@@ -738,6 +748,50 @@ namespace Tests.Editor
                 particleTimeline.Visual.ParticleSystem.main.startColor.color,
                 scheme.EnvironmentRightColor,
                 "The Dragons particle emitter kept the stale value-1 event after the events reload.");
+        }
+
+        [UnityTest]
+        public IEnumerator NotesReloadRetargetsTrackLanesToRenamedTrack()
+        {
+            var previousSplit = Settings.Instance.SplitCustomEventsByTrack;
+            Settings.ApplyOptionByName(nameof(Settings.SplitCustomEventsByTrack), true);
+            try
+            {
+                yield return LoadRealDirectoryMap(
+                    3,
+                    JSON.Parse(TrackLaneFixtureJson("before")));
+
+                Object.FindAnyObjectByType<EditModeContext>().EditingMode = EditingMode.Gameplay;
+                var collection = Collection();
+                yield return null;
+
+                Assert.That(
+                    collection.Lanes.Any(lane => lane.Type == "AnimateTrack" && lane.Label == "before"),
+                    Is.True,
+                    "Split lanes must expose the loaded note's track \"before\".");
+
+                File.WriteAllText(difficultyPath, TrackLaneFixtureJson("after"));
+                yield return TriggerRefreshAndWait(0);
+
+                var container = BeatSaberSongContainer.Instance;
+                Assert.That(container.Map.Notes.Count, Is.EqualTo(1));
+                Assert.That(
+                    container.Map.Notes[0].CustomTrack?.Value,
+                    Is.EqualTo("after"),
+                    "The notes reload must install the externally edited track name.");
+                Assert.That(
+                    collection.Lanes.Any(lane => lane.Type == "AnimateTrack" && lane.Label == "after"),
+                    Is.True,
+                    "The lane index must gain a lane for the reloaded note's track \"after\".");
+                Assert.That(
+                    collection.Lanes.Any(lane => lane.Label == "before"),
+                    Is.False,
+                    "The replaced note's \"before\" lane must be dropped with its owner.");
+            }
+            finally
+            {
+                Settings.ApplyOptionByName(nameof(Settings.SplitCustomEventsByTrack), previousSplit);
+            }
         }
 
 
