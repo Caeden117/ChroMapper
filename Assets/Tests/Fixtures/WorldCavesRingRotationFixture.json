@@ -1,0 +1,34 @@
+{
+  "_version": "2.2.0",
+  "_events": [
+    {"_time":6,"_type":8,"_value":5,"_customData":{"_step":5,"_prop":15,"_rotation":45,"_direction":0,"_speed":0.5}},
+    {"_time":14,"_type":8,"_value":5,"_customData":{"_step":-5,"_prop":15,"_rotation":45,"_direction":0,"_speed":0.5}},
+    {"_time":22,"_type":8,"_value":5,"_customData":{"_step":10,"_prop":15,"_rotation":45,"_direction":0,"_speed":1}},
+    {"_time":30,"_type":8,"_value":5,"_customData":{"_step":0,"_prop":15,"_rotation":135,"_direction":0,"_speed":0.5}},
+    {"_time":38,"_type":8,"_value":5,"_customData":{"_step":0,"_prop":15,"_rotation":810,"_direction":0,"_speed":0.1}},
+    {"_time":102,"_type":8,"_value":5,"_customData":{"_step":375,"_prop":3,"_rotation":180,"_direction":0,"_speed":0.075}},
+    {"_time":134,"_type":8,"_value":5,"_customData":{"_step":75,"_prop":15,"_rotation":0,"_direction":0,"_speed":0.25}},
+    {"_time":150,"_type":8,"_value":5,"_customData":{"_step":225,"_prop":15,"_rotation":0,"_direction":0,"_speed":0.25}}
+  ],
+  "_customData": {
+    "_environment": [
+      {"_id":"\\[1\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring1"},
+      {"_id":"\\[2\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring2"},
+      {"_id":"\\[3\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring3"},
+      {"_id":"\\[4\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring4"},
+      {"_id":"\\[5\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring5"},
+      {"_id":"\\[6\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring6"},
+      {"_id":"\\[7\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring7"},
+      {"_id":"\\[8\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring8"},
+      {"_id":"\\[9\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring9"},
+      {"_id":"\\[10\\]PairLaserTrackLaneRing\\(Clone\\)$","_lookupMethod":"Regex","_track":"Ring10"}
+    ],
+    "_customEvents": [
+      {"_time":0,"_type":"AnimateTrack","_data":{"_track":"RingsParent","_duration":69,"_position":[[696969,0,0,0]]}},
+      {"_time":0.001,"_type":"AssignTrackParent","_data":{"_childrenTracks":["Ring1","Ring2","Ring3","Ring4","Ring5","Ring6","Ring7","Ring8","Ring9","Ring10"],"_parentTrack":"RingsParent","_worldPositionStays":true}},
+      {"_time":0,"_type":"AnimateTrack","_data":{"_track":"RingsParent","_position":[[0,0,1337,0]]}},
+      {"_time":105,"_type":"AnimateTrack","_data":{"_duration":30,"_track":"RingsParent","_position":[[0,0,1337,0],[0,0,3000,1,"easeInQuart"]]}},
+      {"_time":135,"_type":"AnimateTrack","_data":{"_duration":41,"_track":"RingsParent","_position":[[0,0,420,0],[0,0,5,1,"easeInOutCubic"]],"_scale":[[25,25,25,0],[1,1,1,0.25,"easeOutCirc"]]}}
+    ]
+  }
+}

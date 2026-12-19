@@ -1,0 +1,20 @@
+{
+  "_version":"2.2.0",
+  "_notes":[
+    {"_time":294,"_lineIndex":0,"_lineLayer":1,"_type":0,"_cutDirection":1,"_customData":{"_track":"note","_disableSpawnEffect":true,"_noteJumpStartBeatOffset":30,"_noteJumpMovementSpeed":18}},
+    {"_time":294,"_lineIndex":1,"_lineLayer":0,"_type":1,"_cutDirection":5,"_customData":{"_track":"note","_disableSpawnEffect":true,"_noteJumpStartBeatOffset":30,"_noteJumpMovementSpeed":18}}
+  ],
+  "_events":[],
+  "_obstacles":[],
+  "_customData":{
+    "_customEvents":[
+      {"_time":0,"_type":"AssignPlayerToTrack","_data":{"_track":"player"}},
+      {"_time":0,"_type":"AssignTrackParent","_data":{"_childrenTracks":["note"],"_parentTrack":"player"}},
+      {"_time":230,"_type":"AnimateTrack","_data":{"_track":"player","_duration":63.90016,"_position":[[296.771578,746.24965,-2357.009849,0],[296.771578,746.24965,-2357.009849,0.982813],[296.771578,733.02661,-2357.009849,0.984376],[296.771578,717.49063,-2357.009849,0.985938],[296.771578,699.2372,-2357.009849,0.987501],[296.771578,677.7909,-2357.009849,0.989063],[296.771578,652.59329,-2357.009849,0.990625],[296.771578,622.98819,-2357.009849,0.992188],[296.771578,588.20468,-2357.009849,0.99375],[296.771578,547.33701,-2357.009849,0.995313],[296.771578,499.32091,-2357.009849,0.996875],[296.771578,442.90601,-2357.009849,0.998438],[296.771578,376.62311,-2357.009849,1]],"_localRotation":[[-7.04253,3.09735,-0.99771,0]]}},
+      {"_time":230,"_type":"AssignPathAnimation","_data":{"_track":"note","_duration":0,"_rotation":[[20,-30,0,0],[-5,0,0,0.5]]}},
+      {"_time":230,"_type":"AssignPathAnimation","_data":{"_track":"note","_duration":5,"_position":[[0,0,800,0],[0,0,50,0.458333,"easeInCubic"],[0,0,0,0.5,"easeOutCubic"]],"_rotation":[[20,-30,0,0],[0,0,0,0.5]],"_easing":"easeOutExpo"}},
+      {"_time":235,"_type":"AssignPathAnimation","_data":{"_track":"note","_duration":48.6,"_rotation":[[20,-15,0,0],[0,0,0,0.5]]}},
+      {"_time":289,"_type":"AssignPathAnimation","_data":{"_track":"note","_duration":5,"_rotation":[[0,-15,0,0],[0,0,0,0.5]],"_easing":"easeInExpo"}}
+    ]
+  }
+}

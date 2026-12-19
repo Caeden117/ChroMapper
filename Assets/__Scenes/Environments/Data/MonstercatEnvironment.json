@@ -56,8 +56,16 @@
       "attenuation": 0.002,
       "autoExposureLimit": 1000.0,
       "legacyAutoExposure": false,
-      "instanceId": 388546,
+      "noteSpawnIntensity": 1.0,
       "isEnabled": true
+    },
+    "Physics": {
+      "gravity": [
+        0.0,
+        -9.81,
+        0.0
+      ],
+      "fixedDeltaTime": 0.0199999921
     },
     "sizeData": {
       "floorType": "NoFloor",
@@ -824,7 +832,7 @@
             0.0
           ]
         },
-        "instanceId": 386864
+        "instanceId": 246436
       },
       {
         "hash": "83b7f1bd4781cbfee676211931b5cc1d",
@@ -1518,7 +1526,7 @@
             0.0
           ]
         },
-        "instanceId": 386854
+        "instanceId": 246426
       },
       {
         "hash": "0f9d6b0df1d052f3da179a69bc1e05cd",
@@ -2142,7 +2150,7 @@
             0.0
           ]
         },
-        "instanceId": -268546
+        "instanceId": -222156
       },
       {
         "hash": "097b4b417309fb4026001833e0a60544",
@@ -2619,7 +2627,7 @@
             0.0
           ]
         },
-        "instanceId": -268572
+        "instanceId": -222184
       },
       {
         "hash": "1b33be2be886e7d1ccf93beffd96cce5",
@@ -2661,7 +2669,7 @@
             1.0
           ]
         },
-        "instanceId": 386852
+        "instanceId": 246424
       },
       {
         "hash": "8f132c736327026b1385cea763943557",
@@ -3140,7 +3148,7 @@
             0.0
           ]
         },
-        "instanceId": -268604
+        "instanceId": -222216
       },
       {
         "hash": "0bc019ba4fc4763649bc98e8fe52aa82",
@@ -3617,7 +3625,7 @@
             0.0
           ]
         },
-        "instanceId": -268616
+        "instanceId": -222228
       },
       {
         "hash": "357e6b4d27faa751308265b9e8f1eb9f",
@@ -4364,7 +4372,7 @@
             0.0
           ]
         },
-        "instanceId": 386858
+        "instanceId": 246430
       },
       {
         "hash": "0e586e6289c1d20726928404bc0380d4",
@@ -5686,7 +5694,7 @@
             0.0
           ]
         },
-        "instanceId": -269702
+        "instanceId": -223314
       },
       {
         "hash": "7d3e8dbac30398a8c43800dc938e5333",
@@ -6902,7 +6910,7 @@
             0.0
           ]
         },
-        "instanceId": -269722
+        "instanceId": -223334
       },
       {
         "hash": "1e53fa985b947f42e4b4699cd8682448",
@@ -8073,7 +8081,7 @@
             0.0
           ]
         },
-        "instanceId": 386862
+        "instanceId": 246434
       },
       {
         "hash": "6d8fc78b0a5bc7534ea20bd655c13c2b",
@@ -8150,7 +8158,7 @@
             0.0
           ]
         },
-        "instanceId": 386848
+        "instanceId": 246420
       },
       {
         "hash": "069b770234e805c191582d19af5d0b69",
@@ -8171,7 +8179,7 @@
           "_StencilPass": 2.0,
           "_StencilRefValue": 1.0
         },
-        "instanceId": 386856
+        "instanceId": 246428
       },
       {
         "hash": "91e10b64e3bb24317bc8034dcea049d5",
@@ -8865,7 +8873,7 @@
             0.0
           ]
         },
-        "instanceId": 386860
+        "instanceId": 246432
       },
       {
         "hash": "4ee2ca3e6f06c57f90ff23417129ee8e",
@@ -9559,7 +9567,7 @@
             0.0
           ]
         },
-        "instanceId": 386850
+        "instanceId": 246422
       },
       {
         "hash": "348d9bc713ba3769f85b918b7ca59338",
@@ -10254,7 +10262,7 @@
             0.0
           ]
         },
-        "instanceId": 386846
+        "instanceId": 246418
       }
     ],
     "uniqueMeshes": [
@@ -10286,7 +10294,7 @@
           -0.04999999,
           57.675
         ],
-        "instanceId": 386888
+        "instanceId": 246460
       },
       {
         "name": "ParametricBox",
@@ -10361,7 +10369,7 @@
           0.0,
           0.0
         ],
-        "instanceId": 386898
+        "instanceId": 246470
       },
       {
         "name": "RightNearBuilding",
@@ -10466,7 +10474,7 @@
           0.0,
           123.575
         ],
-        "instanceId": 386884
+        "instanceId": 246456
       },
       {
         "name": "VConstruction",
@@ -10481,7 +10489,7 @@
           -55.0,
           15.0
         ],
-        "instanceId": 386890
+        "instanceId": 246462
       },
       {
         "name": "FarBuildings",
@@ -10496,7 +10504,7 @@
           -44.5,
           66.75
         ],
-        "instanceId": 386886
+        "instanceId": 246458
       },
       {
         "name": "CombinedMesh",
@@ -10511,7 +10519,7 @@
           -70.0,
           -79.0
         ],
-        "instanceId": 386900
+        "instanceId": 246472
       }
     ],
     "uniqueTextures": [
@@ -10573,7 +10581,7 @@
       {
         "name": "SaberBurnMarkArea 2",
         "hash": "b2d1236c286a3c0704224fe4105eca49",
-        "instanceId": -268240
+        "instanceId": -221850
       }
     ]
   },
@@ -10611,12 +10619,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252240
+            "instanceId": -205850
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252242,
+            "instanceId": -205852,
             "isEnabled": true
           }
         ]
@@ -10656,13 +10664,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252246
+            "instanceId": -205856
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252248
+            "instanceId": -205858
           }
         ],
         "MeshRenderer": [
@@ -10670,7 +10678,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252250,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205860,
             "isEnabled": true
           }
         ]
@@ -10709,12 +10724,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252366
+            "instanceId": -205976
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252368,
+            "instanceId": -205978,
             "isEnabled": true
           }
         ]
@@ -10754,13 +10769,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252372
+            "instanceId": -205982
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252374
+            "instanceId": -205984
           }
         ],
         "MeshRenderer": [
@@ -10768,7 +10783,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252376,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205986,
             "isEnabled": true
           }
         ]
@@ -10807,12 +10829,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252380
+            "instanceId": -205990
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252382,
+            "instanceId": -205992,
             "isEnabled": true
           }
         ]
@@ -10852,13 +10874,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252386
+            "instanceId": -205996
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252388
+            "instanceId": -205998
           }
         ],
         "MeshRenderer": [
@@ -10866,7 +10888,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252390,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206000,
             "isEnabled": true
           }
         ]
@@ -10905,12 +10934,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252394
+            "instanceId": -206004
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252396,
+            "instanceId": -206006,
             "isEnabled": true
           }
         ]
@@ -10950,13 +10979,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252400
+            "instanceId": -206010
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252402
+            "instanceId": -206012
           }
         ],
         "MeshRenderer": [
@@ -10964,7 +10993,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252404,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206014,
             "isEnabled": true
           }
         ]
@@ -11003,12 +11039,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252408
+            "instanceId": -206018
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252410,
+            "instanceId": -206020,
             "isEnabled": true
           }
         ]
@@ -11048,13 +11084,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252414
+            "instanceId": -206024
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252416
+            "instanceId": -206026
           }
         ],
         "MeshRenderer": [
@@ -11062,7 +11098,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252418,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206028,
             "isEnabled": true
           }
         ]
@@ -11101,12 +11144,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252422
+            "instanceId": -206032
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252424,
+            "instanceId": -206034,
             "isEnabled": true
           }
         ]
@@ -11146,13 +11189,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252428
+            "instanceId": -206038
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252430
+            "instanceId": -206040
           }
         ],
         "MeshRenderer": [
@@ -11160,7 +11203,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252432,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206042,
             "isEnabled": true
           }
         ]
@@ -11199,12 +11249,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252436
+            "instanceId": -206046
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252438,
+            "instanceId": -206048,
             "isEnabled": true
           }
         ]
@@ -11244,13 +11294,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252442
+            "instanceId": -206052
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252444
+            "instanceId": -206054
           }
         ],
         "MeshRenderer": [
@@ -11258,7 +11308,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252446,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206056,
             "isEnabled": true
           }
         ]
@@ -11297,12 +11354,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252450
+            "instanceId": -206060
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252452,
+            "instanceId": -206062,
             "isEnabled": true
           }
         ]
@@ -11342,13 +11399,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252456
+            "instanceId": -206066
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252458
+            "instanceId": -206068
           }
         ],
         "MeshRenderer": [
@@ -11356,7 +11413,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252460,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206070,
             "isEnabled": true
           }
         ]
@@ -11395,12 +11459,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252464
+            "instanceId": -206074
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252466,
+            "instanceId": -206076,
             "isEnabled": true
           }
         ]
@@ -11440,13 +11504,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252470
+            "instanceId": -206080
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252472
+            "instanceId": -206082
           }
         ],
         "MeshRenderer": [
@@ -11454,7 +11518,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252474,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206084,
             "isEnabled": true
           }
         ]
@@ -11493,12 +11564,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252478
+            "instanceId": -206088
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252480,
+            "instanceId": -206090,
             "isEnabled": true
           }
         ]
@@ -11538,13 +11609,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252484
+            "instanceId": -206094
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252486
+            "instanceId": -206096
           }
         ],
         "MeshRenderer": [
@@ -11552,7 +11623,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252488,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206098,
             "isEnabled": true
           }
         ]
@@ -11591,12 +11669,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252492
+            "instanceId": -206102
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252494,
+            "instanceId": -206104,
             "isEnabled": true
           }
         ]
@@ -11636,13 +11714,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252498
+            "instanceId": -206108
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252500
+            "instanceId": -206110
           }
         ],
         "MeshRenderer": [
@@ -11650,7 +11728,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252502,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206112,
             "isEnabled": true
           }
         ]
@@ -11689,12 +11774,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252254
+            "instanceId": -205864
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252256,
+            "instanceId": -205866,
             "isEnabled": true
           }
         ]
@@ -11734,13 +11819,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252260
+            "instanceId": -205870
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252262
+            "instanceId": -205872
           }
         ],
         "MeshRenderer": [
@@ -11748,7 +11833,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252264,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205874,
             "isEnabled": true
           }
         ]
@@ -11787,12 +11879,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252506
+            "instanceId": -206116
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252508,
+            "instanceId": -206118,
             "isEnabled": true
           }
         ]
@@ -11832,13 +11924,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252512
+            "instanceId": -206122
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252514
+            "instanceId": -206124
           }
         ],
         "MeshRenderer": [
@@ -11846,7 +11938,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252516,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -206126,
             "isEnabled": true
           }
         ]
@@ -11885,12 +11984,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252268
+            "instanceId": -205878
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252270,
+            "instanceId": -205880,
             "isEnabled": true
           }
         ]
@@ -11930,13 +12029,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252274
+            "instanceId": -205884
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252276
+            "instanceId": -205886
           }
         ],
         "MeshRenderer": [
@@ -11944,7 +12043,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252278,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205888,
             "isEnabled": true
           }
         ]
@@ -11983,12 +12089,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252282
+            "instanceId": -205892
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252284,
+            "instanceId": -205894,
             "isEnabled": true
           }
         ]
@@ -12028,13 +12134,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252288
+            "instanceId": -205898
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252290
+            "instanceId": -205900
           }
         ],
         "MeshRenderer": [
@@ -12042,7 +12148,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252292,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205902,
             "isEnabled": true
           }
         ]
@@ -12081,12 +12194,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252296
+            "instanceId": -205906
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252298,
+            "instanceId": -205908,
             "isEnabled": true
           }
         ]
@@ -12126,13 +12239,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252302
+            "instanceId": -205912
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252304
+            "instanceId": -205914
           }
         ],
         "MeshRenderer": [
@@ -12140,7 +12253,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252306,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205916,
             "isEnabled": true
           }
         ]
@@ -12179,12 +12299,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252310
+            "instanceId": -205920
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252312,
+            "instanceId": -205922,
             "isEnabled": true
           }
         ]
@@ -12224,13 +12344,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252316
+            "instanceId": -205926
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252318
+            "instanceId": -205928
           }
         ],
         "MeshRenderer": [
@@ -12238,7 +12358,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252320,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205930,
             "isEnabled": true
           }
         ]
@@ -12277,12 +12404,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252324
+            "instanceId": -205934
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252326,
+            "instanceId": -205936,
             "isEnabled": true
           }
         ]
@@ -12322,13 +12449,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252330
+            "instanceId": -205940
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252332
+            "instanceId": -205942
           }
         ],
         "MeshRenderer": [
@@ -12336,7 +12463,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252334,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205944,
             "isEnabled": true
           }
         ]
@@ -12375,12 +12509,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252338
+            "instanceId": -205948
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252340,
+            "instanceId": -205950,
             "isEnabled": true
           }
         ]
@@ -12420,13 +12554,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252344
+            "instanceId": -205954
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252346
+            "instanceId": -205956
           }
         ],
         "MeshRenderer": [
@@ -12434,7 +12568,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252348,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205958,
             "isEnabled": true
           }
         ]
@@ -12473,12 +12614,12 @@
               1.0,
               1.0
             ],
-            "instanceId": -252352
+            "instanceId": -205962
           }
         ],
         "TrackLaneRing": [
           {
-            "instanceId": -252354,
+            "instanceId": -205964,
             "isEnabled": true
           }
         ]
@@ -12518,13 +12659,13 @@
               1.0,
               1.0
             ],
-            "instanceId": -252358
+            "instanceId": -205968
           }
         ],
         "MeshFilter": [
           {
             "hash": "762f77a16be3a9b5af0a6b71666102078fcca73bb7b000b97488e92ab19c5e58",
-            "instanceId": -252360
+            "instanceId": -205970
           }
         ],
         "MeshRenderer": [
@@ -12532,7 +12673,14 @@
             "materials": [
               "43c978fbf68c2f2982ccb1f9b7a63253"
             ],
-            "instanceId": -252362,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": -205972,
             "isEnabled": true
           }
         ]
@@ -12571,7 +12719,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387516
+            "instanceId": 247088
           }
         ]
       }
@@ -12609,7 +12757,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387454
+            "instanceId": 247026
           }
         ]
       }
@@ -12647,7 +12795,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387496
+            "instanceId": 247068
           }
         ],
         "EnvironmentBrandingManager": [
@@ -12656,7 +12804,7 @@
               "MonstercatLogoR",
               "MonstercatLogoL"
             ],
-            "instanceId": 388520,
+            "instanceId": 248092,
             "isEnabled": true
           }
         ]
@@ -12696,13 +12844,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387492
+            "instanceId": 247064
           }
         ],
         "MeshFilter": [
           {
             "hash": "734b165e6ac60befd5753cbb4697b390a386a194eb3e0712d84dc4459ad43f8a",
-            "instanceId": 388014
+            "instanceId": 247586
           }
         ],
         "MeshRenderer": [
@@ -12710,7 +12858,14 @@
             "materials": [
               "83b7f1bd4781cbfee676211931b5cc1d"
             ],
-            "instanceId": 387830,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247402,
             "isEnabled": true
           }
         ]
@@ -12749,7 +12904,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387626
+            "instanceId": 247198
           }
         ]
       }
@@ -12787,14 +12942,14 @@
               0.02,
               0.02
             ],
-            "instanceId": 388272
+            "instanceId": 247844
           }
         ],
         "Animator": [
           {
             "animatorParameters": [],
             "animatorLayerNames": [],
-            "instanceId": 388138,
+            "instanceId": 247710,
             "isEnabled": true
           }
         ]
@@ -12833,7 +12988,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388288
+            "instanceId": 247860
           }
         ]
       }
@@ -12871,7 +13026,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388354
+            "instanceId": 247926
           }
         ]
       }
@@ -12909,7 +13064,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388258
+            "instanceId": 247830
           }
         ]
       }
@@ -12947,7 +13102,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388274
+            "instanceId": 247846
           }
         ]
       }
@@ -12985,7 +13140,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388308
+            "instanceId": 247880
           }
         ]
       }
@@ -13023,7 +13178,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388304
+            "instanceId": 247876
           }
         ]
       }
@@ -13061,7 +13216,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387718
+            "instanceId": 247290
           }
         ]
       }
@@ -13100,7 +13255,7 @@
               250.0,
               0.0
             ],
-            "instanceId": 387714
+            "instanceId": 247286
           }
         ],
         "MeshRenderer": [
@@ -13108,14 +13263,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387926,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247498,
             "isEnabled": false
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388108
+            "instanceId": 247680
           }
         ],
         "ParametricBoxController": [
@@ -13130,7 +13292,7 @@
             "length": 0.0,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388738,
+            "instanceId": 248310,
             "isEnabled": true
           }
         ]
@@ -13169,7 +13331,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387716
+            "instanceId": 247288
           }
         ],
         "MeshRenderer": [
@@ -13177,13 +13339,20 @@
             "materials": [
               "c2330ea0c3b52d23053261c8a054b3f3"
             ],
-            "instanceId": 387924,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247496,
             "isEnabled": false
           }
         ],
         "MeshFilter": [
           {
-            "instanceId": 388110
+            "instanceId": 247682
           }
         ],
         "Parametric3SliceSpriteController": [
@@ -13198,8 +13367,8 @@
             "center": 0.5,
             "length": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388740,
-            "isEnabled": true
+            "instanceId": 248312,
+            "isEnabled": false
           }
         ]
       }
@@ -13237,7 +13406,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388352
+            "instanceId": 247924
           }
         ]
       }
@@ -13275,7 +13444,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387594
+            "instanceId": 247166
           }
         ]
       }
@@ -13313,7 +13482,7 @@
               60.0,
               1.0
             ],
-            "instanceId": 387558
+            "instanceId": 247130
           }
         ],
         "SpriteRenderer": [
@@ -13327,7 +13496,13 @@
             "materials": [
               "52313614ec8776e59002a5a4b9bc2f75"
             ],
-            "instanceId": 388170,
+            "color": [
+              0.0,
+              0.0,
+              0.0,
+              0.5019608
+            ],
+            "instanceId": 247742,
             "isEnabled": true
           }
         ]
@@ -13366,7 +13541,7 @@
               0.1,
               1.0
             ],
-            "instanceId": 387566
+            "instanceId": 247138
           }
         ],
         "SpriteRenderer": [
@@ -13380,7 +13555,13 @@
             "materials": [
               "52313614ec8776e59002a5a4b9bc2f75"
             ],
-            "instanceId": 388162,
+            "color": [
+              0.0,
+              0.0,
+              0.0,
+              0.5019608
+            ],
+            "instanceId": 247734,
             "isEnabled": true
           }
         ]
@@ -13419,7 +13600,7 @@
               0.01,
               0.01
             ],
-            "instanceId": 388320
+            "instanceId": 247892
           }
         ],
         "Animator": [
@@ -13430,7 +13611,7 @@
             "animatorLayerNames": [
               "Base Layer"
             ],
-            "instanceId": 388136,
+            "instanceId": 247708,
             "isEnabled": true
           }
         ]
@@ -13469,7 +13650,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388290
+            "instanceId": 247862
           }
         ]
       }
@@ -13507,7 +13688,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388262
+            "instanceId": 247834
           }
         ]
       }
@@ -13545,7 +13726,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388270
+            "instanceId": 247842
           }
         ]
       }
@@ -13583,7 +13764,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388348
+            "instanceId": 247920
           }
         ]
       }
@@ -13621,7 +13802,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388316
+            "instanceId": 247888
           }
         ]
       }
@@ -13659,7 +13840,7 @@
               0.02,
               0.02
             ],
-            "instanceId": 388264
+            "instanceId": 247836
           }
         ]
       }
@@ -13697,7 +13878,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388298
+            "instanceId": 247870
           }
         ]
       }
@@ -13735,7 +13916,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388296
+            "instanceId": 247868
           }
         ]
       }
@@ -13773,7 +13954,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388284
+            "instanceId": 247856
           }
         ]
       }
@@ -13811,7 +13992,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387576
+            "instanceId": 247148
           }
         ]
       }
@@ -13849,7 +14030,7 @@
               60.0,
               1.0
             ],
-            "instanceId": 387530
+            "instanceId": 247102
           }
         ],
         "SpriteRenderer": [
@@ -13863,7 +14044,13 @@
             "materials": [
               "52313614ec8776e59002a5a4b9bc2f75"
             ],
-            "instanceId": 388168,
+            "color": [
+              0.0,
+              0.0,
+              0.0,
+              0.5019608
+            ],
+            "instanceId": 247740,
             "isEnabled": true
           }
         ]
@@ -13902,7 +14089,7 @@
               0.1,
               1.0
             ],
-            "instanceId": 387596
+            "instanceId": 247168
           }
         ],
         "SpriteRenderer": [
@@ -13916,7 +14103,13 @@
             "materials": [
               "52313614ec8776e59002a5a4b9bc2f75"
             ],
-            "instanceId": 388164,
+            "color": [
+              0.0,
+              0.0,
+              0.0,
+              0.5019608
+            ],
+            "instanceId": 247736,
             "isEnabled": true
           }
         ]
@@ -13955,7 +14148,7 @@
               0.01,
               0.01
             ],
-            "instanceId": 388292
+            "instanceId": 247864
           }
         ],
         "Animator": [
@@ -13966,7 +14159,7 @@
             "animatorLayerNames": [
               "Base Layer"
             ],
-            "instanceId": 388134,
+            "instanceId": 247706,
             "isEnabled": true
           }
         ]
@@ -14005,7 +14198,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388302
+            "instanceId": 247874
           }
         ]
       }
@@ -14043,7 +14236,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388268
+            "instanceId": 247840
           }
         ]
       }
@@ -14081,7 +14274,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388300
+            "instanceId": 247872
           }
         ]
       }
@@ -14119,7 +14312,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388286
+            "instanceId": 247858
           }
         ]
       }
@@ -14157,7 +14350,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388294
+            "instanceId": 247866
           }
         ]
       }
@@ -14195,7 +14388,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388306
+            "instanceId": 247878
           }
         ]
       }
@@ -14233,7 +14426,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388276
+            "instanceId": 247848
           }
         ]
       }
@@ -14271,7 +14464,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388278
+            "instanceId": 247850
           }
         ]
       }
@@ -14309,7 +14502,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388280
+            "instanceId": 247852
           }
         ]
       }
@@ -14347,7 +14540,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388260
+            "instanceId": 247832
           }
         ]
       }
@@ -14385,7 +14578,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388266
+            "instanceId": 247838
           }
         ]
       }
@@ -14423,7 +14616,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388282
+            "instanceId": 247854
           }
         ]
       }
@@ -14461,7 +14654,7 @@
               0.02,
               0.02
             ],
-            "instanceId": 388336
+            "instanceId": 247908
           }
         ]
       }
@@ -14499,7 +14692,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388332
+            "instanceId": 247904
           }
         ]
       }
@@ -14537,7 +14730,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388340
+            "instanceId": 247912
           }
         ]
       }
@@ -14575,7 +14768,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388326
+            "instanceId": 247898
           }
         ]
       }
@@ -14613,7 +14806,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388338
+            "instanceId": 247910
           }
         ]
       }
@@ -14651,7 +14844,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388344
+            "instanceId": 247916
           }
         ]
       }
@@ -14689,7 +14882,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388346
+            "instanceId": 247918
           }
         ]
       }
@@ -14727,7 +14920,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388310
+            "instanceId": 247882
           }
         ]
       }
@@ -14765,7 +14958,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388342
+            "instanceId": 247914
           }
         ]
       }
@@ -14803,7 +14996,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388324
+            "instanceId": 247896
           }
         ]
       }
@@ -14841,7 +15034,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388330
+            "instanceId": 247902
           }
         ]
       }
@@ -14879,7 +15072,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388312
+            "instanceId": 247884
           }
         ]
       }
@@ -14917,7 +15110,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388350
+            "instanceId": 247922
           }
         ]
       }
@@ -14955,7 +15148,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388328
+            "instanceId": 247900
           }
         ]
       }
@@ -14993,7 +15186,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388356
+            "instanceId": 247928
           }
         ]
       }
@@ -15031,7 +15224,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388334
+            "instanceId": 247906
           }
         ]
       }
@@ -15069,7 +15262,7 @@
               0.01,
               0.01
             ],
-            "instanceId": 388314
+            "instanceId": 247886
           }
         ]
       }
@@ -15107,7 +15300,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388322
+            "instanceId": 247894
           }
         ]
       }
@@ -15145,7 +15338,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 388318
+            "instanceId": 247890
           }
         ]
       }
@@ -15183,7 +15376,7 @@
               4.0,
               1.0
             ],
-            "instanceId": 387430
+            "instanceId": 247002
           }
         ],
         "SpriteRenderer": [
@@ -15197,7 +15390,13 @@
             "materials": [
               "097b4b417309fb4026001833e0a60544"
             ],
-            "instanceId": 388158,
+            "color": [
+              0.244705856,
+              0.877882242,
+              1.3,
+              0.0
+            ],
+            "instanceId": 247730,
             "isEnabled": true
           }
         ],
@@ -15205,8 +15404,8 @@
           {
             "lightId": 5,
             "lightIntensity": 1.3,
-            "spriteRenderer": 388158,
-            "instanceId": 388440,
+            "spriteRenderer": 247730,
+            "instanceId": 248012,
             "isEnabled": true
           }
         ]
@@ -15245,7 +15444,7 @@
               4.0,
               1.0
             ],
-            "instanceId": 387526
+            "instanceId": 247098
           }
         ],
         "SpriteRenderer": [
@@ -15259,7 +15458,13 @@
             "materials": [
               "097b4b417309fb4026001833e0a60544"
             ],
-            "instanceId": 388160,
+            "color": [
+              0.244705856,
+              0.877882242,
+              1.3,
+              0.0
+            ],
+            "instanceId": 247732,
             "isEnabled": true
           }
         ],
@@ -15267,8 +15472,8 @@
           {
             "lightId": 5,
             "lightIntensity": 1.3,
-            "spriteRenderer": 388160,
-            "instanceId": 388556,
+            "spriteRenderer": 247732,
+            "instanceId": 248128,
             "isEnabled": true
           }
         ]
@@ -15307,19 +15512,19 @@
               1.0,
               1.0
             ],
-            "instanceId": 387644
+            "instanceId": 247216
           }
         ],
         "Spectrogram": [
           {
             "setAsGlobal": false,
             "meshRenderers": [
-              387932,
-              387942,
-              387930,
-              387944
+              247504,
+              247514,
+              247502,
+              247516
             ],
-            "instanceId": 388662,
+            "instanceId": 248234,
             "isEnabled": true
           }
         ]
@@ -15358,7 +15563,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387642
+            "instanceId": 247214
           }
         ]
       }
@@ -15397,13 +15602,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387724
+            "instanceId": 247296
           }
         ],
         "MeshFilter": [
           {
             "hash": "0958510a08d17115de93a57bcc44a9ccec3a9938c2044353bb0c5672aadf1be1",
-            "instanceId": 388116
+            "instanceId": 247688
           }
         ],
         "MeshRenderer": [
@@ -15411,7 +15616,14 @@
             "materials": [
               "1b33be2be886e7d1ccf93beffd96cce5"
             ],
-            "instanceId": 387932,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247504,
             "isEnabled": true
           }
         ]
@@ -15451,13 +15663,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387634
+            "instanceId": 247206
           }
         ],
         "MeshFilter": [
           {
             "hash": "8e7409721804f73f4ffb7a2e28e51f34973794faedf142c2bb14b776d022f2f6",
-            "instanceId": 388128
+            "instanceId": 247700
           }
         ],
         "MeshRenderer": [
@@ -15465,7 +15677,14 @@
             "materials": [
               "1b33be2be886e7d1ccf93beffd96cce5"
             ],
-            "instanceId": 387942,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247514,
             "isEnabled": true
           }
         ]
@@ -15504,7 +15723,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387646
+            "instanceId": 247218
           }
         ]
       }
@@ -15543,13 +15762,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387726
+            "instanceId": 247298
           }
         ],
         "MeshFilter": [
           {
             "hash": "0958510a08d17115de93a57bcc44a9ccec3a9938c2044353bb0c5672aadf1be1",
-            "instanceId": 388114
+            "instanceId": 247686
           }
         ],
         "MeshRenderer": [
@@ -15557,7 +15776,14 @@
             "materials": [
               "1b33be2be886e7d1ccf93beffd96cce5"
             ],
-            "instanceId": 387930,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247502,
             "isEnabled": true
           }
         ]
@@ -15597,13 +15823,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387636
+            "instanceId": 247208
           }
         ],
         "MeshFilter": [
           {
             "hash": "8e7409721804f73f4ffb7a2e28e51f34973794faedf142c2bb14b776d022f2f6",
-            "instanceId": 388126
+            "instanceId": 247698
           }
         ],
         "MeshRenderer": [
@@ -15611,7 +15837,14 @@
             "materials": [
               "1b33be2be886e7d1ccf93beffd96cce5"
             ],
-            "instanceId": 387944,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247516,
             "isEnabled": true
           }
         ]
@@ -15650,7 +15883,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387630
+            "instanceId": 247202
           }
         ],
         "TrackLaneRingsManager": [
@@ -15658,52 +15891,52 @@
             "ringPositionZStep": 5.0,
             "spawnAsChildren": false,
             "rings": [
-              -252242,
-              -252256,
-              -252270,
-              -252284,
-              -252298,
-              -252312,
-              -252326,
-              -252340,
-              -252354,
-              -252368,
-              -252382,
-              -252396,
-              -252410,
-              -252424,
-              -252438,
-              -252452,
-              -252466,
-              -252480,
-              -252494,
-              -252508
+              -205852,
+              -205866,
+              -205880,
+              -205894,
+              -205908,
+              -205922,
+              -205936,
+              -205950,
+              -205964,
+              -205978,
+              -205992,
+              -206006,
+              -206020,
+              -206034,
+              -206048,
+              -206062,
+              -206076,
+              -206090,
+              -206104,
+              -206118
             ],
-            "instanceId": 388368,
+            "instanceId": 247940,
             "isEnabled": true
           }
         ],
         "TrackLaneRingsRotationEffect": [
           {
-            "trackLaneRingsManager": 388368,
+            "trackLaneRingsManager": 247940,
             "startupRotationAngle": 45.0,
             "startupRotationStep": 5.0,
             "startupRotationPropagationSpeed": 1,
             "startupRotationFlexySpeed": 10.0,
-            "instanceId": 388366,
+            "instanceId": 247938,
             "isEnabled": true
           }
         ],
         "TrackLaneRingsRotationEffectSpawner": [
           {
             "eventType": "Event8",
-            "trackLaneRingsRotationEffect": 388366,
+            "trackLaneRingsRotationEffect": 247938,
             "rotation": 90.0,
             "rotationStep": 10.0,
             "rotationStepType": "Range",
             "rotationPropagationSpeed": 1,
             "rotationFlexySpeed": 4.0,
-            "instanceId": 388646,
+            "instanceId": 248218,
             "isEnabled": true
           }
         ]
@@ -15742,7 +15975,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387600
+            "instanceId": 247172
           }
         ],
         "ParticleSystem": [
@@ -15957,12 +16190,13 @@
               "motionVectorGenerationMode": "Object",
               "sortingLayerId": 0,
               "reflectionProbeUsage": "Off",
+              "sortingOrder": 1,
               "meshes": [
                 "7a76b51ad7aeced0a3738011dfc171d8658641a6ca22f5a9b1067879bc514902"
               ],
-              "instanceId": 388152
+              "instanceId": 247724
             },
-            "instanceId": 388146,
+            "instanceId": 247718,
             "isEnabled": true
           }
         ]
@@ -16001,7 +16235,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387640
+            "instanceId": 247212
           }
         ],
         "ParticleSystem": [
@@ -16189,9 +16423,10 @@
               "motionVectorGenerationMode": "Object",
               "sortingLayerId": 0,
               "reflectionProbeUsage": "Off",
-              "instanceId": 388154
+              "sortingOrder": 0,
+              "instanceId": 247726
             },
-            "instanceId": 388148,
+            "instanceId": 247720,
             "isEnabled": true
           }
         ]
@@ -16230,7 +16465,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387756
+            "instanceId": 247328
           }
         ]
       }
@@ -16268,12 +16503,12 @@
               1.0,
               1.0
             ],
-            "instanceId": 387758
+            "instanceId": 247330
           }
         ],
         "LightManager": [
           {
-            "instanceId": 388860,
+            "instanceId": 248432,
             "isEnabled": true
           }
         ]
@@ -16312,7 +16547,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387730
+            "instanceId": 247302
           }
         ],
         "LightRotationEventEffect": [
@@ -16329,7 +16564,7 @@
               0.0,
               0.0
             ],
-            "instanceId": 388846,
+            "instanceId": 248418,
             "isEnabled": false
           }
         ]
@@ -16368,7 +16603,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387500
+            "instanceId": 247072
           }
         ],
         "DirectionalLight": [
@@ -16380,13 +16615,13 @@
               214.999985,
               180.0
             ],
-            "instanceId": 388526,
+            "instanceId": 248098,
             "isEnabled": true
           }
         ],
         "DirectionalLightWithIds": [
           {
-            "directionalLight": 388526,
+            "directionalLight": 248098,
             "setIntensityOnly": false,
             "intensity": 1.0,
             "maxIntensity": 1.0,
@@ -16450,7 +16685,7 @@
                 ]
               }
             ],
-            "instanceId": 388528
+            "instanceId": 248100
           }
         ]
       }
@@ -16488,7 +16723,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387748
+            "instanceId": 247320
           }
         ],
         "LightRotationEventEffect": [
@@ -16505,7 +16740,7 @@
               0.0,
               0.0
             ],
-            "instanceId": 388792,
+            "instanceId": 248364,
             "isEnabled": false
           }
         ]
@@ -16544,7 +16779,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387514
+            "instanceId": 247086
           }
         ],
         "DirectionalLight": [
@@ -16556,13 +16791,13 @@
               145.000015,
               180.0
             ],
-            "instanceId": 388544,
+            "instanceId": 248116,
             "isEnabled": true
           }
         ],
         "DirectionalLightWithIds": [
           {
-            "directionalLight": 388544,
+            "directionalLight": 248116,
             "setIntensityOnly": false,
             "intensity": 1.0,
             "maxIntensity": 1.0,
@@ -16626,7 +16861,7 @@
                 ]
               }
             ],
-            "instanceId": 388542
+            "instanceId": 248114
           }
         ]
       }
@@ -16664,7 +16899,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387760
+            "instanceId": 247332
           }
         ],
         "DirectionalLight": [
@@ -16676,13 +16911,13 @@
               180.0,
               180.0
             ],
-            "instanceId": 388776,
+            "instanceId": 248348,
             "isEnabled": true
           }
         ],
         "DirectionalLightWithIds": [
           {
-            "directionalLight": 388776,
+            "directionalLight": 248348,
             "setIntensityOnly": false,
             "intensity": 1.0,
             "maxIntensity": 1.0,
@@ -16746,7 +16981,7 @@
                 ]
               }
             ],
-            "instanceId": 388830
+            "instanceId": 248402
           }
         ]
       }
@@ -16784,7 +17019,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387734
+            "instanceId": 247306
           }
         ],
         "DirectionalLight": [
@@ -16796,13 +17031,13 @@
               180.0,
               180.0
             ],
-            "instanceId": 388784,
+            "instanceId": 248356,
             "isEnabled": true
           }
         ],
         "DirectionalLightWithIds": [
           {
-            "directionalLight": 388784,
+            "directionalLight": 248356,
             "setIntensityOnly": false,
             "intensity": 1.0,
             "maxIntensity": 1.0,
@@ -16866,7 +17101,7 @@
                 ]
               }
             ],
-            "instanceId": 388754
+            "instanceId": 248326
           }
         ]
       }
@@ -16904,7 +17139,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387728
+            "instanceId": 247300
           }
         ],
         "DirectionalLight": [
@@ -16916,13 +17151,13 @@
               0.0,
               0.0
             ],
-            "instanceId": 388834,
+            "instanceId": 248406,
             "isEnabled": true
           }
         ],
         "DirectionalLightWithIds": [
           {
-            "directionalLight": 388834,
+            "directionalLight": 248406,
             "setIntensityOnly": false,
             "intensity": 1.0,
             "maxIntensity": 1.0,
@@ -16986,7 +17221,7 @@
                 ]
               }
             ],
-            "instanceId": 388656
+            "instanceId": 248228
           }
         ]
       }
@@ -17024,7 +17259,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387722
+            "instanceId": 247294
           }
         ],
         "LightWithIdManager": [
@@ -17033,258 +17268,258 @@
               "1": [
                 {
                   "arrayId": 0,
-                  "instanceId": 388830
+                  "instanceId": 248402
                 },
                 {
                   "arrayId": 0,
-                  "instanceId": 388790
+                  "instanceId": 248362
                 },
                 {
                   "arrayId": 0,
-                  "instanceId": 388754
+                  "instanceId": 248326
                 },
                 {
                   "arrayId": 0,
-                  "instanceId": 388656
+                  "instanceId": 248228
                 },
                 {
                   "arrayId": 0,
-                  "instanceId": 388542
+                  "instanceId": 248114
                 },
                 {
-                  "instanceId": 388532
+                  "instanceId": 248104
                 },
                 {
                   "arrayId": 0,
-                  "instanceId": 388528
+                  "instanceId": 248100
                 },
                 {
-                  "instanceId": 388508
+                  "instanceId": 248080
                 },
                 {
-                  "instanceId": 388484
+                  "instanceId": 248056
                 },
                 {
-                  "instanceId": 388458
+                  "instanceId": 248030
                 },
                 {
-                  "instanceId": 388452
+                  "instanceId": 248024
                 },
                 {
-                  "instanceId": 388448
+                  "instanceId": 248020
                 },
                 {
-                  "instanceId": 388386
+                  "instanceId": 247958
                 },
                 {
-                  "instanceId": 388382
+                  "instanceId": 247954
                 }
               ],
               "2": [
                 {
                   "arrayId": 1,
-                  "instanceId": 388830
+                  "instanceId": 248402
                 },
                 {
                   "arrayId": 1,
-                  "instanceId": 388790
+                  "instanceId": 248362
                 },
                 {
                   "arrayId": 1,
-                  "instanceId": 388754
+                  "instanceId": 248326
                 },
                 {
                   "arrayId": 1,
-                  "instanceId": 388656
+                  "instanceId": 248228
                 },
                 {
-                  "instanceId": 388560
+                  "instanceId": 248132
                 },
                 {
-                  "instanceId": 388554
-                },
-                {
-                  "arrayId": 1,
-                  "instanceId": 388542
+                  "instanceId": 248126
                 },
                 {
                   "arrayId": 1,
-                  "instanceId": 388528
+                  "instanceId": 248114
                 },
                 {
-                  "instanceId": 388516
+                  "arrayId": 1,
+                  "instanceId": 248100
                 },
                 {
-                  "instanceId": 388512
+                  "instanceId": 248088
                 },
                 {
-                  "instanceId": 388498
+                  "instanceId": 248084
                 },
                 {
-                  "instanceId": 388488
+                  "instanceId": 248070
                 },
                 {
-                  "instanceId": 388464
+                  "instanceId": 248060
+                },
+                {
+                  "instanceId": 248036
                 }
               ],
               "3": [
                 {
                   "arrayId": 2,
-                  "instanceId": 388830
+                  "instanceId": 248402
                 },
                 {
                   "arrayId": 2,
-                  "instanceId": 388790
+                  "instanceId": 248362
                 },
                 {
-                  "instanceId": 388764
+                  "instanceId": 248336
                 },
                 {
-                  "instanceId": 388762
+                  "instanceId": 248334
                 },
                 {
-                  "instanceId": 388760
+                  "instanceId": 248332
                 },
                 {
-                  "instanceId": 388758
+                  "instanceId": 248330
                 },
                 {
-                  "instanceId": 388756
-                },
-                {
-                  "arrayId": 2,
-                  "instanceId": 388754
+                  "instanceId": 248328
                 },
                 {
                   "arrayId": 2,
-                  "instanceId": 388656
+                  "instanceId": 248326
                 },
                 {
                   "arrayId": 2,
-                  "instanceId": 388542
+                  "instanceId": 248228
                 },
                 {
                   "arrayId": 2,
-                  "instanceId": 388528
+                  "instanceId": 248114
+                },
+                {
+                  "arrayId": 2,
+                  "instanceId": 248100
                 }
               ],
               "4": [
                 {
                   "arrayId": 3,
-                  "instanceId": 388830
+                  "instanceId": 248402
                 },
                 {
                   "arrayId": 3,
-                  "instanceId": 388790
+                  "instanceId": 248362
                 },
                 {
-                  "instanceId": 388774
+                  "instanceId": 248346
                 },
                 {
-                  "instanceId": 388772
+                  "instanceId": 248344
                 },
                 {
-                  "instanceId": 388770
+                  "instanceId": 248342
                 },
                 {
-                  "instanceId": 388768
+                  "instanceId": 248340
                 },
                 {
-                  "instanceId": 388766
-                },
-                {
-                  "arrayId": 3,
-                  "instanceId": 388754
+                  "instanceId": 248338
                 },
                 {
                   "arrayId": 3,
-                  "instanceId": 388656
+                  "instanceId": 248326
                 },
                 {
                   "arrayId": 3,
-                  "instanceId": 388542
+                  "instanceId": 248228
                 },
                 {
                   "arrayId": 3,
-                  "instanceId": 388528
+                  "instanceId": 248114
+                },
+                {
+                  "arrayId": 3,
+                  "instanceId": 248100
                 }
               ],
               "5": [
                 {
-                  "instanceId": 388868
+                  "instanceId": 248440
                 },
                 {
-                  "instanceId": 388866
+                  "instanceId": 248438
                 },
                 {
-                  "instanceId": 388862
+                  "instanceId": 248434
                 },
                 {
-                  "instanceId": 388836
+                  "instanceId": 248408
                 },
                 {
-                  "instanceId": 388832
-                },
-                {
-                  "arrayId": 4,
-                  "instanceId": 388830
-                },
-                {
-                  "instanceId": 388804
+                  "instanceId": 248404
                 },
                 {
                   "arrayId": 4,
-                  "instanceId": 388790
+                  "instanceId": 248402
                 },
                 {
-                  "instanceId": 388782
-                },
-                {
-                  "arrayId": 4,
-                  "instanceId": 388754
-                },
-                {
-                  "instanceId": 388752
-                },
-                {
-                  "instanceId": 388750
-                },
-                {
-                  "instanceId": 388730
+                  "instanceId": 248376
                 },
                 {
                   "arrayId": 4,
-                  "instanceId": 388656
+                  "instanceId": 248362
                 },
                 {
-                  "instanceId": 388556
-                },
-                {
-                  "arrayId": 4,
-                  "instanceId": 388542
+                  "instanceId": 248354
                 },
                 {
                   "arrayId": 4,
-                  "instanceId": 388528
+                  "instanceId": 248326
                 },
                 {
-                  "instanceId": 388440
+                  "instanceId": 248324
                 },
                 {
-                  "instanceId": 388428
+                  "instanceId": 248322
                 },
                 {
-                  "instanceId": 388424
+                  "instanceId": 248302
                 },
                 {
-                  "instanceId": 388414
+                  "arrayId": 4,
+                  "instanceId": 248228
                 },
                 {
-                  "instanceId": 388396
+                  "instanceId": 248128
+                },
+                {
+                  "arrayId": 4,
+                  "instanceId": 248114
+                },
+                {
+                  "arrayId": 4,
+                  "instanceId": 248100
+                },
+                {
+                  "instanceId": 248012
+                },
+                {
+                  "instanceId": 248000
+                },
+                {
+                  "instanceId": 247996
+                },
+                {
+                  "instanceId": 247986
+                },
+                {
+                  "instanceId": 247968
                 }
               ]
             },
-            "instanceId": 388878,
+            "instanceId": 248450,
             "isEnabled": true
           }
         ]
@@ -17323,7 +17558,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387590
+            "instanceId": 247162
           }
         ],
         "LightSwitchEventEffect": [
@@ -17332,7 +17567,71 @@
             "offColorIntensity": 0.0,
             "lightOnStart": false,
             "lightsId": 1,
-            "instanceId": 388652,
+            "lightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.7490196
+              ]
+            },
+            "lightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.7490196
+              ]
+            },
+            "highlightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "lightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.8
+              ]
+            },
+            "lightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.8
+              ]
+            },
+            "highlightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "instanceId": 248224,
             "isEnabled": true
           },
           {
@@ -17340,7 +17639,71 @@
             "offColorIntensity": 0.0,
             "lightOnStart": false,
             "lightsId": 2,
-            "instanceId": 388626,
+            "lightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.7490196
+              ]
+            },
+            "lightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.7490196
+              ]
+            },
+            "highlightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "lightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.8
+              ]
+            },
+            "lightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.8
+              ]
+            },
+            "highlightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "instanceId": 248198,
             "isEnabled": true
           },
           {
@@ -17348,7 +17711,71 @@
             "offColorIntensity": 0.0,
             "lightOnStart": false,
             "lightsId": 3,
-            "instanceId": 388576,
+            "lightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.7490196
+              ]
+            },
+            "lightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.7490196
+              ]
+            },
+            "highlightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "lightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.8
+              ]
+            },
+            "lightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.8
+              ]
+            },
+            "highlightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "instanceId": 248148,
             "isEnabled": true
           },
           {
@@ -17356,7 +17783,71 @@
             "offColorIntensity": 0.0,
             "lightOnStart": false,
             "lightsId": 4,
-            "instanceId": 388620,
+            "lightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.7490196
+              ]
+            },
+            "lightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.7490196
+              ]
+            },
+            "highlightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "lightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.8
+              ]
+            },
+            "lightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.8
+              ]
+            },
+            "highlightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "instanceId": 248192,
             "isEnabled": true
           },
           {
@@ -17364,7 +17855,71 @@
             "offColorIntensity": 0.0,
             "lightOnStart": false,
             "lightsId": 5,
-            "instanceId": 388574,
+            "lightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.7490196
+              ]
+            },
+            "lightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.7490196
+              ]
+            },
+            "highlightColor0": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "lightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                0.8
+              ]
+            },
+            "lightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                0.8
+              ]
+            },
+            "highlightColor0Boost": {
+              "color": [
+                0.188235283,
+                0.675294042,
+                1.0,
+                1.0
+              ]
+            },
+            "highlightColor1Boost": {
+              "color": [
+                0.85,
+                0.08499997,
+                0.08499997,
+                1.0
+              ]
+            },
+            "instanceId": 248146,
             "isEnabled": true
           }
         ]
@@ -17403,7 +17958,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387584
+            "instanceId": 247156
           }
         ]
       }
@@ -17441,7 +17996,7 @@
               1.00000024,
               1.0
             ],
-            "instanceId": 387754
+            "instanceId": 247326
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -17548,14 +18103,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388852,
-              "instanceId": 388850,
+              "parametricBoxController": 248424,
+              "instanceId": 248422,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388804,
+            "instanceId": 248376,
             "isEnabled": true
           }
         ]
@@ -17595,7 +18150,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387752
+            "instanceId": 247324
           }
         ]
       }
@@ -17634,7 +18189,7 @@
               1.25,
               0.1
             ],
-            "instanceId": 387750
+            "instanceId": 247322
           }
         ],
         "MeshRenderer": [
@@ -17642,14 +18197,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387940,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247512,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388124
+            "instanceId": 247696
           }
         ],
         "ParametricBoxController": [
@@ -17664,7 +18226,7 @@
             "length": 0.2,
             "height": 2.5,
             "minAlpha": 0.0,
-            "instanceId": 388852,
+            "instanceId": 248424,
             "isEnabled": true
           }
         ]
@@ -17703,7 +18265,7 @@
               1.00000024,
               1.0
             ],
-            "instanceId": 387744
+            "instanceId": 247316
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -17810,14 +18372,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388842,
-              "instanceId": 388840,
+              "parametricBoxController": 248414,
+              "instanceId": 248412,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388832,
+            "instanceId": 248404,
             "isEnabled": true
           }
         ]
@@ -17857,7 +18419,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387742
+            "instanceId": 247314
           }
         ]
       }
@@ -17896,7 +18458,7 @@
               1.25,
               0.1
             ],
-            "instanceId": 387746
+            "instanceId": 247318
           }
         ],
         "MeshRenderer": [
@@ -17904,14 +18466,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387934,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247506,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388118
+            "instanceId": 247690
           }
         ],
         "ParametricBoxController": [
@@ -17926,7 +18495,7 @@
             "length": 0.2,
             "height": 2.5,
             "minAlpha": 0.0,
-            "instanceId": 388842,
+            "instanceId": 248414,
             "isEnabled": true
           }
         ]
@@ -17965,7 +18534,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387478
+            "instanceId": 247050
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -18072,14 +18641,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388478,
-              "instanceId": 388496,
+              "parametricBoxController": 248050,
+              "instanceId": 248068,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388498,
+            "instanceId": 248070,
             "isEnabled": true
           }
         ]
@@ -18119,7 +18688,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387400
+            "instanceId": 246972
           }
         ]
       }
@@ -18158,7 +18727,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387464
+            "instanceId": 247036
           }
         ],
         "MeshRenderer": [
@@ -18166,14 +18735,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387814,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247386,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387998
+            "instanceId": 247570
           }
         ],
         "ParametricBoxController": [
@@ -18188,7 +18764,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388478,
+            "instanceId": 248050,
             "isEnabled": true
           }
         ]
@@ -18227,7 +18803,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387524
+            "instanceId": 247096
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -18334,14 +18910,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388438,
-              "instanceId": 388552,
+              "parametricBoxController": 248010,
+              "instanceId": 248124,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388554,
+            "instanceId": 248126,
             "isEnabled": true
           }
         ]
@@ -18381,7 +18957,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387422
+            "instanceId": 246994
           }
         ]
       }
@@ -18420,7 +18996,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387428
+            "instanceId": 247000
           }
         ],
         "MeshRenderer": [
@@ -18428,14 +19004,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387790,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247362,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387974
+            "instanceId": 247546
           }
         ],
         "ParametricBoxController": [
@@ -18450,7 +19033,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388438,
+            "instanceId": 248010,
             "isEnabled": true
           }
         ]
@@ -18489,7 +19072,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387450
+            "instanceId": 247022
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -18596,14 +19179,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388538,
-              "instanceId": 388462,
+              "parametricBoxController": 248110,
+              "instanceId": 248034,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388464,
+            "instanceId": 248036,
             "isEnabled": true
           }
         ]
@@ -18643,7 +19226,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387456
+            "instanceId": 247028
           }
         ]
       }
@@ -18682,7 +19265,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387508
+            "instanceId": 247080
           }
         ],
         "MeshRenderer": [
@@ -18690,14 +19273,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387840,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247412,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388024
+            "instanceId": 247596
           }
         ],
         "ParametricBoxController": [
@@ -18712,7 +19302,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388538,
+            "instanceId": 248110,
             "isEnabled": true
           }
         ]
@@ -18751,7 +19341,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387528
+            "instanceId": 247100
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -18858,14 +19448,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388518,
-              "instanceId": 388558,
+              "parametricBoxController": 248090,
+              "instanceId": 248130,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388560,
+            "instanceId": 248132,
             "isEnabled": true
           }
         ]
@@ -18905,7 +19495,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387388
+            "instanceId": 246960
           }
         ]
       }
@@ -18944,7 +19534,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387494
+            "instanceId": 247066
           }
         ],
         "MeshRenderer": [
@@ -18952,14 +19542,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387832,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247404,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388016
+            "instanceId": 247588
           }
         ],
         "ParametricBoxController": [
@@ -18974,7 +19571,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388518,
+            "instanceId": 248090,
             "isEnabled": true
           }
         ]
@@ -19013,7 +19610,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387488
+            "instanceId": 247060
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -19120,14 +19717,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388550,
-              "instanceId": 388510,
+              "parametricBoxController": 248122,
+              "instanceId": 248082,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388512,
+            "instanceId": 248084,
             "isEnabled": true
           }
         ]
@@ -19167,7 +19764,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387390
+            "instanceId": 246962
           }
         ]
       }
@@ -19206,7 +19803,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387522
+            "instanceId": 247094
           }
         ],
         "MeshRenderer": [
@@ -19214,14 +19811,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387848,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247420,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388032
+            "instanceId": 247604
           }
         ],
         "ParametricBoxController": [
@@ -19236,7 +19840,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388550,
+            "instanceId": 248122,
             "isEnabled": true
           }
         ]
@@ -19275,7 +19879,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387490
+            "instanceId": 247062
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -19382,14 +19986,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388418,
-              "instanceId": 388514,
+              "parametricBoxController": 247990,
+              "instanceId": 248086,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388516,
+            "instanceId": 248088,
             "isEnabled": true
           }
         ]
@@ -19429,7 +20033,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387482
+            "instanceId": 247054
           }
         ]
       }
@@ -19468,7 +20072,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387414
+            "instanceId": 246986
           }
         ],
         "MeshRenderer": [
@@ -19476,14 +20080,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387782,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247354,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387966
+            "instanceId": 247538
           }
         ],
         "ParametricBoxController": [
@@ -19498,7 +20109,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388418,
+            "instanceId": 247990,
             "isEnabled": true
           }
         ]
@@ -19537,7 +20148,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387574
+            "instanceId": 247146
           }
         ]
       }
@@ -19576,13 +20187,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387592
+            "instanceId": 247164
           }
         ],
         "MeshFilter": [
           {
             "hash": "68e2b754568174ec653af43b4f2e2478446895c4ff729881d2a6c9b712b4bb21",
-            "instanceId": 388048
+            "instanceId": 247620
           }
         ],
         "MeshRenderer": [
@@ -19590,7 +20201,14 @@
             "materials": [
               "d3080c30156253d1bf31c765f6922cd6"
             ],
-            "instanceId": 387850,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247422,
             "isEnabled": true
           }
         ]
@@ -19629,7 +20247,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387586
+            "instanceId": 247158
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -19736,14 +20354,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388600,
-              "instanceId": 388650,
+              "parametricBoxController": 248172,
+              "instanceId": 248222,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388730,
+            "instanceId": 248302,
             "isEnabled": true
           }
         ]
@@ -19783,7 +20401,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387580
+            "instanceId": 247152
           }
         ]
       }
@@ -19822,7 +20440,7 @@
               10.0,
               0.1
             ],
-            "instanceId": 387564
+            "instanceId": 247136
           }
         ],
         "MeshRenderer": [
@@ -19830,14 +20448,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387858,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247430,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388040
+            "instanceId": 247612
           }
         ],
         "ParametricBoxController": [
@@ -19852,7 +20477,7 @@
             "length": 0.2,
             "height": 20.0,
             "minAlpha": 0.0,
-            "instanceId": 388600,
+            "instanceId": 248172,
             "isEnabled": true
           }
         ]
@@ -19891,7 +20516,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387598
+            "instanceId": 247170
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -19998,14 +20623,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388634,
-              "instanceId": 388590,
+              "parametricBoxController": 248206,
+              "instanceId": 248162,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388752,
+            "instanceId": 248324,
             "isEnabled": true
           }
         ]
@@ -20045,7 +20670,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387572
+            "instanceId": 247144
           }
         ]
       }
@@ -20084,7 +20709,7 @@
               10.0,
               0.1
             ],
-            "instanceId": 387582
+            "instanceId": 247154
           }
         ],
         "MeshRenderer": [
@@ -20092,14 +20717,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387864,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247436,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388044
+            "instanceId": 247616
           }
         ],
         "ParametricBoxController": [
@@ -20114,7 +20746,7 @@
             "length": 0.2,
             "height": 20.0,
             "minAlpha": 0.0,
-            "instanceId": 388634,
+            "instanceId": 248206,
             "isEnabled": true
           }
         ]
@@ -20153,7 +20785,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387622
+            "instanceId": 247194
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -20260,14 +20892,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388642,
-              "instanceId": 388628,
+              "parametricBoxController": 248214,
+              "instanceId": 248200,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388868,
+            "instanceId": 248440,
             "isEnabled": true
           }
         ]
@@ -20307,7 +20939,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387546
+            "instanceId": 247118
           }
         ]
       }
@@ -20346,7 +20978,7 @@
               150.0,
               0.1
             ],
-            "instanceId": 387620
+            "instanceId": 247192
           }
         ],
         "MeshRenderer": [
@@ -20354,14 +20986,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387868,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247440,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388034
+            "instanceId": 247606
           }
         ],
         "ParametricBoxController": [
@@ -20376,7 +21015,7 @@
             "length": 0.2,
             "height": 300.0,
             "minAlpha": 0.0,
-            "instanceId": 388642,
+            "instanceId": 248214,
             "isEnabled": true
           }
         ]
@@ -20415,7 +21054,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387470
+            "instanceId": 247042
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -20522,14 +21161,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388500,
-              "instanceId": 388486,
+              "parametricBoxController": 248072,
+              "instanceId": 248058,
               "isEnabled": true
             },
             "lightId": 2,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388488,
+            "instanceId": 248060,
             "isEnabled": true
           }
         ]
@@ -20569,7 +21208,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387434
+            "instanceId": 247006
           }
         ]
       }
@@ -20608,7 +21247,7 @@
               250.0,
               0.04
             ],
-            "instanceId": 387480
+            "instanceId": 247052
           }
         ],
         "MeshRenderer": [
@@ -20616,14 +21255,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387824,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247396,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388008
+            "instanceId": 247580
           }
         ],
         "ParametricBoxController": [
@@ -20638,7 +21284,7 @@
             "length": 0.08,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388500,
+            "instanceId": 248072,
             "isEnabled": true
           }
         ]
@@ -20677,7 +21323,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387420
+            "instanceId": 246992
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -20784,14 +21430,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388476,
-              "instanceId": 388426,
+              "parametricBoxController": 248048,
+              "instanceId": 247998,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388428,
+            "instanceId": 248000,
             "isEnabled": true
           }
         ]
@@ -20831,7 +21477,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387426
+            "instanceId": 246998
           }
         ]
       }
@@ -20870,7 +21516,7 @@
               250.0,
               0.02
             ],
-            "instanceId": 387462
+            "instanceId": 247034
           }
         ],
         "MeshRenderer": [
@@ -20878,14 +21524,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387812,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247384,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387996
+            "instanceId": 247568
           }
         ],
         "ParametricBoxController": [
@@ -20900,7 +21553,7 @@
             "length": 0.04,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388476,
+            "instanceId": 248048,
             "isEnabled": true
           }
         ]
@@ -20939,7 +21592,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387418
+            "instanceId": 246990
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -21046,14 +21699,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388408,
-              "instanceId": 388422,
+              "parametricBoxController": 247980,
+              "instanceId": 247994,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388424,
+            "instanceId": 247996,
             "isEnabled": true
           }
         ]
@@ -21093,7 +21746,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387416
+            "instanceId": 246988
           }
         ]
       }
@@ -21132,7 +21785,7 @@
               250.0,
               0.02
             ],
-            "instanceId": 387406
+            "instanceId": 246978
           }
         ],
         "MeshRenderer": [
@@ -21140,14 +21793,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387776,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247348,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387960
+            "instanceId": 247532
           }
         ],
         "ParametricBoxController": [
@@ -21162,7 +21822,7 @@
             "length": 0.04,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388408,
+            "instanceId": 247980,
             "isEnabled": true
           }
         ]
@@ -21201,7 +21861,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387410
+            "instanceId": 246982
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -21308,14 +21968,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388392,
-              "instanceId": 388412,
+              "parametricBoxController": 247964,
+              "instanceId": 247984,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388414,
+            "instanceId": 247986,
             "isEnabled": true
           }
         ]
@@ -21355,7 +22015,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387432
+            "instanceId": 247004
           }
         ]
       }
@@ -21394,7 +22054,7 @@
               250.0,
               0.02
             ],
-            "instanceId": 387392
+            "instanceId": 246964
           }
         ],
         "MeshRenderer": [
@@ -21402,14 +22062,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387766,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247338,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387950
+            "instanceId": 247522
           }
         ],
         "ParametricBoxController": [
@@ -21424,7 +22091,7 @@
             "length": 0.04,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388392,
+            "instanceId": 247964,
             "isEnabled": true
           }
         ]
@@ -21463,7 +22130,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387394
+            "instanceId": 246966
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -21570,14 +22237,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388454,
-              "instanceId": 388394,
+              "parametricBoxController": 248026,
+              "instanceId": 247966,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388396,
+            "instanceId": 247968,
             "isEnabled": true
           }
         ]
@@ -21617,7 +22284,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387460
+            "instanceId": 247032
           }
         ]
       }
@@ -21656,7 +22323,7 @@
               250.0,
               0.02
             ],
-            "instanceId": 387444
+            "instanceId": 247016
           }
         ],
         "MeshRenderer": [
@@ -21664,14 +22331,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387800,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247372,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387984
+            "instanceId": 247556
           }
         ],
         "ParametricBoxController": [
@@ -21686,7 +22360,7 @@
             "length": 0.04,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388454,
+            "instanceId": 248026,
             "isEnabled": true
           }
         ]
@@ -21725,7 +22399,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387384
+            "instanceId": 246956
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -21832,14 +22506,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388536,
-              "instanceId": 388384,
+              "parametricBoxController": 248108,
+              "instanceId": 247956,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388386,
+            "instanceId": 247958,
             "isEnabled": true
           }
         ]
@@ -21879,7 +22553,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387398
+            "instanceId": 246970
           }
         ]
       }
@@ -21918,7 +22592,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387506
+            "instanceId": 247078
           }
         ],
         "MeshRenderer": [
@@ -21926,14 +22600,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387838,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247410,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388022
+            "instanceId": 247594
           }
         ],
         "ParametricBoxController": [
@@ -21948,7 +22629,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388536,
+            "instanceId": 248108,
             "isEnabled": true
           }
         ]
@@ -21987,7 +22668,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387486
+            "instanceId": 247058
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -22094,14 +22775,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388472,
-              "instanceId": 388506,
+              "parametricBoxController": 248044,
+              "instanceId": 248078,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388508,
+            "instanceId": 248080,
             "isEnabled": true
           }
         ]
@@ -22141,7 +22822,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387448
+            "instanceId": 247020
           }
         ]
       }
@@ -22180,7 +22861,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387458
+            "instanceId": 247030
           }
         ],
         "MeshRenderer": [
@@ -22188,14 +22869,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387808,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247380,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387992
+            "instanceId": 247564
           }
         ],
         "ParametricBoxController": [
@@ -22210,7 +22898,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388472,
+            "instanceId": 248044,
             "isEnabled": true
           }
         ]
@@ -22249,7 +22937,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387438
+            "instanceId": 247010
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -22356,14 +23044,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388410,
-              "instanceId": 388450,
+              "parametricBoxController": 247982,
+              "instanceId": 248022,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388452,
+            "instanceId": 248024,
             "isEnabled": true
           }
         ]
@@ -22403,7 +23091,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387474
+            "instanceId": 247046
           }
         ]
       }
@@ -22442,7 +23130,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387408
+            "instanceId": 246980
           }
         ],
         "MeshRenderer": [
@@ -22450,14 +23138,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387778,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247350,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 387962
+            "instanceId": 247534
           }
         ],
         "ParametricBoxController": [
@@ -22472,7 +23167,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388410,
+            "instanceId": 247982,
             "isEnabled": true
           }
         ]
@@ -22511,7 +23206,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387468
+            "instanceId": 247040
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -22618,14 +23313,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388480,
-              "instanceId": 388482,
+              "parametricBoxController": 248052,
+              "instanceId": 248054,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388484,
+            "instanceId": 248056,
             "isEnabled": true
           }
         ]
@@ -22665,7 +23360,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387472
+            "instanceId": 247044
           }
         ]
       }
@@ -22704,7 +23399,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387466
+            "instanceId": 247038
           }
         ],
         "MeshRenderer": [
@@ -22712,14 +23407,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387816,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247388,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388000
+            "instanceId": 247572
           }
         ],
         "ParametricBoxController": [
@@ -22734,7 +23436,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388480,
+            "instanceId": 248052,
             "isEnabled": true
           }
         ]
@@ -22773,7 +23475,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387436
+            "instanceId": 247008
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -22880,14 +23582,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388524,
-              "instanceId": 388446,
+              "parametricBoxController": 248096,
+              "instanceId": 248018,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388448,
+            "instanceId": 248020,
             "isEnabled": true
           }
         ]
@@ -22927,7 +23629,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387452
+            "instanceId": 247024
           }
         ]
       }
@@ -22966,7 +23668,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387498
+            "instanceId": 247070
           }
         ],
         "MeshRenderer": [
@@ -22974,14 +23676,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387834,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247406,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388018
+            "instanceId": 247590
           }
         ],
         "ParametricBoxController": [
@@ -22996,7 +23705,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388524,
+            "instanceId": 248096,
             "isEnabled": true
           }
         ]
@@ -23035,7 +23744,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387562
+            "instanceId": 247134
           }
         ]
       }
@@ -23074,13 +23783,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387632
+            "instanceId": 247204
           }
         ],
         "MeshFilter": [
           {
             "hash": "7249a7ed2404d2b73db0f072638f3fa642a63ddec1a60df518674b75ab36729e",
-            "instanceId": 388042
+            "instanceId": 247614
           }
         ],
         "MeshRenderer": [
@@ -23088,7 +23797,14 @@
             "materials": [
               "d3080c30156253d1bf31c765f6922cd6"
             ],
-            "instanceId": 387854,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247426,
             "isEnabled": true
           }
         ]
@@ -23127,7 +23843,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387544
+            "instanceId": 247116
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -23234,14 +23950,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388614,
-              "instanceId": 388592,
+              "parametricBoxController": 248186,
+              "instanceId": 248164,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388866,
+            "instanceId": 248438,
             "isEnabled": true
           }
         ]
@@ -23281,7 +23997,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387542
+            "instanceId": 247114
           }
         ]
       }
@@ -23320,7 +24036,7 @@
               10.0,
               0.1
             ],
-            "instanceId": 387570
+            "instanceId": 247142
           }
         ],
         "MeshRenderer": [
@@ -23328,14 +24044,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387876,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247448,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388050
+            "instanceId": 247622
           }
         ],
         "ParametricBoxController": [
@@ -23350,7 +24073,7 @@
             "length": 0.2,
             "height": 20.0,
             "minAlpha": 0.0,
-            "instanceId": 388614,
+            "instanceId": 248186,
             "isEnabled": true
           }
         ]
@@ -23389,7 +24112,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387618
+            "instanceId": 247190
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -23496,14 +24219,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388598,
-              "instanceId": 388612,
+              "parametricBoxController": 248170,
+              "instanceId": 248184,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388750,
+            "instanceId": 248322,
             "isEnabled": true
           }
         ]
@@ -23543,7 +24266,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387624
+            "instanceId": 247196
           }
         ]
       }
@@ -23582,7 +24305,7 @@
               10.0,
               0.1
             ],
-            "instanceId": 387568
+            "instanceId": 247140
           }
         ],
         "MeshRenderer": [
@@ -23590,14 +24313,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387852,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247424,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388060
+            "instanceId": 247632
           }
         ],
         "ParametricBoxController": [
@@ -23612,7 +24342,7 @@
             "length": 0.2,
             "height": 20.0,
             "minAlpha": 0.0,
-            "instanceId": 388598,
+            "instanceId": 248170,
             "isEnabled": true
           }
         ]
@@ -23651,7 +24381,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387588
+            "instanceId": 247160
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -23758,14 +24488,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388640,
-              "instanceId": 388594,
+              "parametricBoxController": 248212,
+              "instanceId": 248166,
               "isEnabled": true
             },
             "lightId": 5,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388782,
+            "instanceId": 248354,
             "isEnabled": true
           }
         ]
@@ -23805,7 +24535,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387628
+            "instanceId": 247200
           }
         ]
       }
@@ -23844,7 +24574,7 @@
               150.0,
               0.1
             ],
-            "instanceId": 387602
+            "instanceId": 247174
           }
         ],
         "MeshRenderer": [
@@ -23852,14 +24582,21 @@
             "materials": [
               "f9adaace552dd72dd9e0d5ccda8a6e45"
             ],
-            "instanceId": 387878,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247450,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388046
+            "instanceId": 247618
           }
         ],
         "ParametricBoxController": [
@@ -23874,7 +24611,7 @@
             "length": 0.2,
             "height": 300.0,
             "minAlpha": 0.0,
-            "instanceId": 388640,
+            "instanceId": 248212,
             "isEnabled": true
           }
         ]
@@ -23913,7 +24650,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387382
+            "instanceId": 246954
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -24020,14 +24757,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388504,
-              "instanceId": 388380,
+              "parametricBoxController": 248076,
+              "instanceId": 247952,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388382,
+            "instanceId": 247954,
             "isEnabled": true
           }
         ]
@@ -24067,7 +24804,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387510
+            "instanceId": 247082
           }
         ]
       }
@@ -24106,7 +24843,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387484
+            "instanceId": 247056
           }
         ],
         "MeshRenderer": [
@@ -24114,14 +24851,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387828,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247400,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388012
+            "instanceId": 247584
           }
         ],
         "ParametricBoxController": [
@@ -24136,7 +24880,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388504,
+            "instanceId": 248076,
             "isEnabled": true
           }
         ]
@@ -24175,7 +24919,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387502
+            "instanceId": 247074
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -24282,14 +25026,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388534,
-              "instanceId": 388530,
+              "parametricBoxController": 248106,
+              "instanceId": 248102,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388532,
+            "instanceId": 248104,
             "isEnabled": true
           }
         ]
@@ -24329,7 +25073,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387476
+            "instanceId": 247048
           }
         ]
       }
@@ -24368,7 +25112,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387504
+            "instanceId": 247076
           }
         ],
         "MeshRenderer": [
@@ -24376,14 +25120,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387836,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247408,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388020
+            "instanceId": 247592
           }
         ],
         "ParametricBoxController": [
@@ -24398,7 +25149,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388534,
+            "instanceId": 248106,
             "isEnabled": true
           }
         ]
@@ -24437,7 +25188,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387446
+            "instanceId": 247018
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -24544,14 +25295,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388548,
-              "instanceId": 388456,
+              "parametricBoxController": 248120,
+              "instanceId": 248028,
               "isEnabled": true
             },
             "lightId": 1,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388458,
+            "instanceId": 248030,
             "isEnabled": true
           }
         ]
@@ -24591,7 +25342,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387396
+            "instanceId": 246968
           }
         ]
       }
@@ -24630,7 +25381,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387518
+            "instanceId": 247090
           }
         ],
         "MeshRenderer": [
@@ -24638,14 +25389,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387844,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247416,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388028
+            "instanceId": 247600
           }
         ],
         "ParametricBoxController": [
@@ -24660,7 +25418,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388548,
+            "instanceId": 248120,
             "isEnabled": true
           }
         ]
@@ -24699,15 +25457,15 @@
               1.0,
               1.0
             ],
-            "instanceId": 387532
+            "instanceId": 247104
           }
         ],
         "LightPairRotationEventEffect": [
           {
             "eventTypeL": "Event12",
-            "transformL": 387604,
+            "transformL": 247176,
             "eventTypeR": "Event13",
-            "transformR": 387552,
+            "transformR": 247124,
             "switchOverrideRandomValuesEvent": "VoidEvent",
             "rotationVector": [
               0.0,
@@ -24718,7 +25476,7 @@
             "useZPositionForAngleOffset": false,
             "zPositionAngleOffsetScale": 1.0,
             "startRotation": 0.0,
-            "instanceId": 388370,
+            "instanceId": 247942,
             "isEnabled": false
           }
         ]
@@ -24757,7 +25515,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387604
+            "instanceId": 247176
           }
         ]
       }
@@ -24795,7 +25553,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387708
+            "instanceId": 247280
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -24902,14 +25660,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388714,
-              "instanceId": 388704,
+              "parametricBoxController": 248286,
+              "instanceId": 248276,
               "isEnabled": true
             },
             "lightId": 3,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388756,
+            "instanceId": 248328,
             "isEnabled": true
           }
         ]
@@ -24949,7 +25707,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387702
+            "instanceId": 247274
           }
         ]
       }
@@ -24988,7 +25746,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387658
+            "instanceId": 247230
           }
         ],
         "MeshRenderer": [
@@ -24996,14 +25754,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387918,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247490,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388102
+            "instanceId": 247674
           }
         ],
         "ParametricBoxController": [
@@ -25018,7 +25783,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388714,
+            "instanceId": 248286,
             "isEnabled": true
           }
         ]
@@ -25057,7 +25822,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387552
+            "instanceId": 247124
           }
         ]
       }
@@ -25095,7 +25860,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387688
+            "instanceId": 247260
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -25202,14 +25967,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388684,
-              "instanceId": 388674,
+              "parametricBoxController": 248256,
+              "instanceId": 248246,
               "isEnabled": true
             },
             "lightId": 4,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388766,
+            "instanceId": 248338,
             "isEnabled": true
           }
         ]
@@ -25249,7 +26014,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387682
+            "instanceId": 247254
           }
         ]
       }
@@ -25288,7 +26053,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387668
+            "instanceId": 247240
           }
         ],
         "MeshRenderer": [
@@ -25296,14 +26061,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387888,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247460,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388082
+            "instanceId": 247654
           }
         ],
         "ParametricBoxController": [
@@ -25318,7 +26090,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388684,
+            "instanceId": 248256,
             "isEnabled": true
           }
         ]
@@ -25357,15 +26129,15 @@
               1.0,
               1.0
             ],
-            "instanceId": 387536
+            "instanceId": 247108
           }
         ],
         "LightPairRotationEventEffect": [
           {
             "eventTypeL": "Event12",
-            "transformL": 387608,
+            "transformL": 247180,
             "eventTypeR": "Event13",
-            "transformR": 387550,
+            "transformR": 247122,
             "switchOverrideRandomValuesEvent": "VoidEvent",
             "rotationVector": [
               0.0,
@@ -25376,7 +26148,7 @@
             "useZPositionForAngleOffset": false,
             "zPositionAngleOffsetScale": 1.0,
             "startRotation": 0.0,
-            "instanceId": 388372,
+            "instanceId": 247944,
             "isEnabled": false
           }
         ]
@@ -25415,7 +26187,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387608
+            "instanceId": 247180
           }
         ]
       }
@@ -25453,7 +26225,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387706
+            "instanceId": 247278
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -25560,14 +26332,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388712,
-              "instanceId": 388702,
+              "parametricBoxController": 248284,
+              "instanceId": 248274,
               "isEnabled": true
             },
             "lightId": 3,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388758,
+            "instanceId": 248330,
             "isEnabled": true
           }
         ]
@@ -25607,7 +26379,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387698
+            "instanceId": 247270
           }
         ]
       }
@@ -25646,7 +26418,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387660
+            "instanceId": 247232
           }
         ],
         "MeshRenderer": [
@@ -25654,14 +26426,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387916,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247488,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388098
+            "instanceId": 247670
           }
         ],
         "ParametricBoxController": [
@@ -25676,7 +26455,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388712,
+            "instanceId": 248284,
             "isEnabled": true
           }
         ]
@@ -25715,7 +26494,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387550
+            "instanceId": 247122
           }
         ]
       }
@@ -25753,7 +26532,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387684
+            "instanceId": 247256
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -25860,14 +26639,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388680,
-              "instanceId": 388670,
+              "parametricBoxController": 248252,
+              "instanceId": 248242,
               "isEnabled": true
             },
             "lightId": 4,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388770,
+            "instanceId": 248342,
             "isEnabled": true
           }
         ]
@@ -25907,7 +26686,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387680
+            "instanceId": 247252
           }
         ]
       }
@@ -25946,7 +26725,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387672
+            "instanceId": 247244
           }
         ],
         "MeshRenderer": [
@@ -25954,14 +26733,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387884,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247456,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388080
+            "instanceId": 247652
           }
         ],
         "ParametricBoxController": [
@@ -25976,7 +26762,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388680,
+            "instanceId": 248252,
             "isEnabled": true
           }
         ]
@@ -26015,15 +26801,15 @@
               1.0,
               1.0
             ],
-            "instanceId": 387534
+            "instanceId": 247106
           }
         ],
         "LightPairRotationEventEffect": [
           {
             "eventTypeL": "Event12",
-            "transformL": 387606,
+            "transformL": 247178,
             "eventTypeR": "Event13",
-            "transformR": 387548,
+            "transformR": 247120,
             "switchOverrideRandomValuesEvent": "VoidEvent",
             "rotationVector": [
               0.0,
@@ -26034,7 +26820,7 @@
             "useZPositionForAngleOffset": false,
             "zPositionAngleOffsetScale": 1.0,
             "startRotation": 0.0,
-            "instanceId": 388374,
+            "instanceId": 247946,
             "isEnabled": false
           }
         ]
@@ -26073,7 +26859,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387606
+            "instanceId": 247178
           }
         ]
       }
@@ -26111,7 +26897,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387704
+            "instanceId": 247276
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -26218,14 +27004,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388710,
-              "instanceId": 388700,
+              "parametricBoxController": 248282,
+              "instanceId": 248272,
               "isEnabled": true
             },
             "lightId": 3,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388760,
+            "instanceId": 248332,
             "isEnabled": true
           }
         ]
@@ -26265,7 +27051,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387700
+            "instanceId": 247272
           }
         ]
       }
@@ -26304,7 +27090,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387662
+            "instanceId": 247234
           }
         ],
         "MeshRenderer": [
@@ -26312,14 +27098,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387914,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247486,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388100
+            "instanceId": 247672
           }
         ],
         "ParametricBoxController": [
@@ -26334,7 +27127,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388710,
+            "instanceId": 248282,
             "isEnabled": true
           }
         ]
@@ -26373,7 +27166,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387548
+            "instanceId": 247120
           }
         ]
       }
@@ -26411,7 +27204,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387686
+            "instanceId": 247258
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -26518,14 +27311,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388682,
-              "instanceId": 388672,
+              "parametricBoxController": 248254,
+              "instanceId": 248244,
               "isEnabled": true
             },
             "lightId": 4,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388768,
+            "instanceId": 248340,
             "isEnabled": true
           }
         ]
@@ -26565,7 +27358,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387678
+            "instanceId": 247250
           }
         ]
       }
@@ -26604,7 +27397,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387670
+            "instanceId": 247242
           }
         ],
         "MeshRenderer": [
@@ -26612,14 +27405,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387886,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247458,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388078
+            "instanceId": 247650
           }
         ],
         "ParametricBoxController": [
@@ -26634,7 +27434,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388682,
+            "instanceId": 248254,
             "isEnabled": true
           }
         ]
@@ -26673,15 +27473,15 @@
               1.0,
               1.0
             ],
-            "instanceId": 387540
+            "instanceId": 247112
           }
         ],
         "LightPairRotationEventEffect": [
           {
             "eventTypeL": "Event12",
-            "transformL": 387610,
+            "transformL": 247182,
             "eventTypeR": "Event13",
-            "transformR": 387556,
+            "transformR": 247128,
             "switchOverrideRandomValuesEvent": "VoidEvent",
             "rotationVector": [
               0.0,
@@ -26692,7 +27492,7 @@
             "useZPositionForAngleOffset": false,
             "zPositionAngleOffsetScale": 1.0,
             "startRotation": 0.0,
-            "instanceId": 388376,
+            "instanceId": 247948,
             "isEnabled": false
           }
         ]
@@ -26731,7 +27531,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387610
+            "instanceId": 247182
           }
         ]
       }
@@ -26769,7 +27569,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387710
+            "instanceId": 247282
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -26876,14 +27676,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388718,
-              "instanceId": 388708,
+              "parametricBoxController": 248290,
+              "instanceId": 248280,
               "isEnabled": true
             },
             "lightId": 3,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388762,
+            "instanceId": 248334,
             "isEnabled": true
           }
         ]
@@ -26923,7 +27723,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387694
+            "instanceId": 247266
           }
         ]
       }
@@ -26962,7 +27762,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387654
+            "instanceId": 247226
           }
         ],
         "MeshRenderer": [
@@ -26970,14 +27770,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387922,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247494,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388106
+            "instanceId": 247678
           }
         ],
         "ParametricBoxController": [
@@ -26992,7 +27799,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388718,
+            "instanceId": 248290,
             "isEnabled": true
           }
         ]
@@ -27031,7 +27838,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387556
+            "instanceId": 247128
           }
         ]
       }
@@ -27069,7 +27876,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387692
+            "instanceId": 247264
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -27176,14 +27983,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388686,
-              "instanceId": 388676,
+              "parametricBoxController": 248258,
+              "instanceId": 248248,
               "isEnabled": true
             },
             "lightId": 4,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388774,
+            "instanceId": 248346,
             "isEnabled": true
           }
         ]
@@ -27223,7 +28030,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387676
+            "instanceId": 247248
           }
         ]
       }
@@ -27262,7 +28069,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387666
+            "instanceId": 247238
           }
         ],
         "MeshRenderer": [
@@ -27270,14 +28077,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387890,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247462,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388084
+            "instanceId": 247656
           }
         ],
         "ParametricBoxController": [
@@ -27292,7 +28106,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388686,
+            "instanceId": 248258,
             "isEnabled": true
           }
         ]
@@ -27331,15 +28145,15 @@
               1.0,
               1.0
             ],
-            "instanceId": 387538
+            "instanceId": 247110
           }
         ],
         "LightPairRotationEventEffect": [
           {
             "eventTypeL": "Event12",
-            "transformL": 387612,
+            "transformL": 247184,
             "eventTypeR": "Event13",
-            "transformR": 387554,
+            "transformR": 247126,
             "switchOverrideRandomValuesEvent": "VoidEvent",
             "rotationVector": [
               0.0,
@@ -27350,7 +28164,7 @@
             "useZPositionForAngleOffset": false,
             "zPositionAngleOffsetScale": 1.0,
             "startRotation": 0.0,
-            "instanceId": 388378,
+            "instanceId": 247950,
             "isEnabled": false
           }
         ]
@@ -27389,7 +28203,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387612
+            "instanceId": 247184
           }
         ]
       }
@@ -27427,7 +28241,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387712
+            "instanceId": 247284
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -27534,14 +28348,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388716,
-              "instanceId": 388706,
+              "parametricBoxController": 248288,
+              "instanceId": 248278,
               "isEnabled": true
             },
             "lightId": 3,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388764,
+            "instanceId": 248336,
             "isEnabled": true
           }
         ]
@@ -27581,7 +28395,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387696
+            "instanceId": 247268
           }
         ]
       }
@@ -27620,7 +28434,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387656
+            "instanceId": 247228
           }
         ],
         "MeshRenderer": [
@@ -27628,14 +28442,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387920,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247492,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388104
+            "instanceId": 247676
           }
         ],
         "ParametricBoxController": [
@@ -27650,7 +28471,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388716,
+            "instanceId": 248288,
             "isEnabled": true
           }
         ]
@@ -27689,7 +28510,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387554
+            "instanceId": 247126
           }
         ]
       }
@@ -27727,7 +28548,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387690
+            "instanceId": 247262
           }
         ],
         "TubeBloomPrePassLightWithId": [
@@ -27834,14 +28655,14 @@
                 "material": "357e6b4d27faa751308265b9e8f1eb9f",
                 "renderingPriority": 0
               },
-              "parametricBoxController": 388688,
-              "instanceId": 388678,
+              "parametricBoxController": 248260,
+              "instanceId": 248250,
               "isEnabled": true
             },
             "lightId": 4,
             "setOnlyOnce": false,
             "setColorOnly": false,
-            "instanceId": 388772,
+            "instanceId": 248344,
             "isEnabled": true
           }
         ]
@@ -27881,7 +28702,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387674
+            "instanceId": 247246
           }
         ]
       }
@@ -27920,7 +28741,7 @@
               250.0,
               0.05
             ],
-            "instanceId": 387664
+            "instanceId": 247236
           }
         ],
         "MeshRenderer": [
@@ -27928,14 +28749,21 @@
             "materials": [
               "0f9d6b0df1d052f3da179a69bc1e05cd"
             ],
-            "instanceId": 387892,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247464,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "c082d9b05d4c04ba982b0d156a857c3bcfc38d23daed700d62c22259aaefa110",
-            "instanceId": 388086
+            "instanceId": 247658
           }
         ],
         "ParametricBoxController": [
@@ -27950,7 +28778,7 @@
             "length": 0.1,
             "height": 500.0,
             "minAlpha": 0.0,
-            "instanceId": 388688,
+            "instanceId": 248260,
             "isEnabled": true
           }
         ]
@@ -27989,7 +28817,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387424
+            "instanceId": 246996
           }
         ],
         "BloomPrePassBackgroundColorsGradient": [
@@ -28067,13 +28895,13 @@
                 "exp": 1.0
               }
             ],
-            "instanceId": 388434,
+            "instanceId": 248006,
             "isEnabled": true
           }
         ],
         "BloomPrePassBackgroundColorsGradientFromColorSchemeColors": [
           {
-            "bloomPrePassBackgroundColorsGradient": 388434,
+            "bloomPrePassBackgroundColorsGradient": 248006,
             "elements": [
               {
                 "loadFromColorScheme": true,
@@ -28153,7 +28981,7 @@
                 ]
               }
             ],
-            "instanceId": 388432,
+            "instanceId": 248004,
             "isEnabled": true
           }
         ]
@@ -28192,7 +29020,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387736
+            "instanceId": 247308
           }
         ],
         "BakedReflectionProbe": [
@@ -28214,7 +29042,7 @@
             ],
             "resolutionBeforeDownsample": 1024,
             "downsampleByHalfCount": 1,
-            "instanceId": 388800,
+            "instanceId": 248372,
             "isEnabled": true
           }
         ]
@@ -28253,7 +29081,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387616
+            "instanceId": 247188
           }
         ],
         "BoxCollider": [
@@ -28268,7 +29096,7 @@
               4.0,
               2.0
             ],
-            "instanceId": 388130
+            "instanceId": 247702
           }
         ]
       }
@@ -28307,13 +29135,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387614
+            "instanceId": 247186
           }
         ],
         "MeshFilter": [
           {
             "hash": "53cf1acdff5ab941eec4fff8d993fcd07593df6dd3388ae127ccea6f18e24743",
-            "instanceId": 388036
+            "instanceId": 247608
           }
         ],
         "MeshRenderer": [
@@ -28321,7 +29149,14 @@
             "materials": [
               "bc96ce176bd52815f123096c883b5fe6"
             ],
-            "instanceId": 387880,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247452,
             "isEnabled": true
           }
         ],
@@ -28329,7 +29164,7 @@
           {
             "mirrorMaterial": "c8c30aa453da898602cb6f20d6d43de8",
             "noMirrorMaterial": "bc96ce176bd52815f123096c883b5fe6",
-            "reflectionPlaneTransform": 387402,
+            "reflectionPlaneTransform": 246974,
             "mirrorRenderer": {
               "reflectLayers": [
                 "UI",
@@ -28352,8 +29187,8 @@
               "clearDepthShader": "Custom/ClearDepth",
               "instanceId": 25050
             },
-            "renderer": 387880,
-            "instanceId": 388596,
+            "renderer": 247452,
+            "instanceId": 248168,
             "isEnabled": true
           }
         ]
@@ -28392,7 +29227,7 @@
               1.00000048,
               1.00000048
             ],
-            "instanceId": 387578
+            "instanceId": 247150
           }
         ],
         "SpriteRenderer": [
@@ -28406,7 +29241,13 @@
             "materials": [
               "41c710e947dfa928c8ef6d46d7deaa8f"
             ],
-            "instanceId": 388166,
+            "color": [
+              0.09411764,
+              0.337647021,
+              0.5,
+              0.25
+            ],
+            "instanceId": 247738,
             "isEnabled": true
           }
         ],
@@ -28414,8 +29255,8 @@
           {
             "lightId": 5,
             "lightIntensity": 0.5,
-            "spriteRenderer": 388166,
-            "instanceId": 388862,
+            "spriteRenderer": 247738,
+            "instanceId": 248434,
             "isEnabled": true
           }
         ]
@@ -28455,13 +29296,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387560
+            "instanceId": 247132
           }
         ],
         "MeshFilter": [
           {
             "hash": "9360d648147f3ded6c86e8567c0313119d394f05459d4946b7a1aac9f6c4c8fe",
-            "instanceId": 388058
+            "instanceId": 247630
           }
         ],
         "MeshRenderer": [
@@ -28469,7 +29310,14 @@
             "materials": [
               "7d3e8dbac30398a8c43800dc938e5333"
             ],
-            "instanceId": 387856,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247428,
             "isEnabled": true
           }
         ]
@@ -28509,7 +29357,7 @@
               0.995,
               1.0
             ],
-            "instanceId": 387720
+            "instanceId": 247292
           }
         ],
         "MeshRenderer": [
@@ -28517,22 +29365,29 @@
             "materials": [
               "6a57238a079a4d360b12e9d3a777e1b0"
             ],
-            "instanceId": 387928,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247500,
             "isEnabled": true
           }
         ],
         "MeshFilter": [
           {
             "hash": "d83658ffd293194b1e241aea01e1bd13689d991494e7c41c1493205e38914b4d",
-            "instanceId": 388112
+            "instanceId": 247684
           }
         ],
         "MaterialPropertyBlockController": [
           {
             "renderers": [
-              387928
+              247500
             ],
-            "instanceId": 388744,
+            "instanceId": 248316,
             "isEnabled": true
           }
         ],
@@ -28543,7 +29398,7 @@
               1.99
             ],
             "edgeSize": 0.3,
-            "instanceId": 388748,
+            "instanceId": 248320,
             "isEnabled": true
           }
         ],
@@ -28552,7 +29407,7 @@
             "lightId": 5,
             "minAlpha": 1.0,
             "alphaMultiplier": 1.0,
-            "instanceId": 388836,
+            "instanceId": 248408,
             "isEnabled": true
           }
         ]
@@ -28591,7 +29446,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387648
+            "instanceId": 247220
           }
         ]
       }
@@ -28629,7 +29484,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387652
+            "instanceId": 247224
           }
         ],
         "ParticleSystem": [
@@ -28851,9 +29706,10 @@
               "motionVectorGenerationMode": "ForceNoMotion",
               "sortingLayerId": 0,
               "reflectionProbeUsage": "Off",
-              "instanceId": 388156
+              "sortingOrder": 10,
+              "instanceId": 247728
             },
-            "instanceId": 388150,
+            "instanceId": 247722,
             "isEnabled": true
           }
         ]
@@ -28893,13 +29749,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387650
+            "instanceId": 247222
           }
         ],
         "MeshFilter": [
           {
             "hash": "e80d45a551968ee7acc64ddb6378fc484e4cdd96c625748614197c97e40b38a0",
-            "instanceId": 388066
+            "instanceId": 247638
           }
         ],
         "MeshRenderer": [
@@ -28907,7 +29763,14 @@
             "materials": [
               "1e53fa985b947f42e4b4699cd8682448"
             ],
-            "instanceId": 387882,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247454,
             "isEnabled": true
           }
         ]
@@ -28946,7 +29809,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387740
+            "instanceId": 247312
           }
         ],
         "BoxCollider": [
@@ -28961,7 +29824,7 @@
               0.2,
               2.0
             ],
-            "instanceId": 388132
+            "instanceId": 247704
           }
         ]
       }
@@ -28999,7 +29862,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387732
+            "instanceId": 247304
           }
         ],
         "LightmapLightsWithIds": [
@@ -29032,7 +29895,7 @@
                 "weight": 0.1
               }
             ],
-            "instanceId": 388790,
+            "instanceId": 248362,
             "isEnabled": true
           }
         ]
@@ -29071,7 +29934,23 @@
               1.0,
               1.0
             ],
-            "instanceId": 387738
+            "instanceId": 247310
+          }
+        ],
+        "FakeMirrorSettings": [
+          {
+            "fakeMirrorTransparency": 0.15,
+            "useVertexDistortion": false,
+            "vertexDistortionNoiseScale": 1.5,
+            "vertexDistortionStrength": 0.08,
+            "vertexDistortionDirectionality": [
+              1.0,
+              0.0,
+              0.5
+            ],
+            "vertexDistortionZposMultiplier": 0.1,
+            "instanceId": 248400,
+            "isEnabled": true
           }
         ]
       }
@@ -29109,7 +29988,7 @@
               1.0,
               1.0
             ],
-            "instanceId": 387638
+            "instanceId": 247210
           }
         ]
       }
@@ -29148,13 +30027,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387402
+            "instanceId": 246974
           }
         ],
         "MeshFilter": [
           {
             "hash": "2d7437069975621388f51507ec3d120ea2256666d8bb4441d73ec797a4934ec5",
-            "instanceId": 387958
+            "instanceId": 247530
           }
         ],
         "MeshRenderer": [
@@ -29162,7 +30041,14 @@
             "materials": [
               "970f4fa38dcb9f498a0eece2c51df3eb"
             ],
-            "instanceId": 387774,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247346,
             "isEnabled": true
           }
         ],
@@ -29170,7 +30056,7 @@
           {
             "mirrorMaterial": "6d8fc78b0a5bc7534ea20bd655c13c2b",
             "noMirrorMaterial": "970f4fa38dcb9f498a0eece2c51df3eb",
-            "reflectionPlaneTransform": 387402,
+            "reflectionPlaneTransform": 246974,
             "mirrorRenderer": {
               "reflectLayers": [
                 "UI",
@@ -29193,8 +30079,8 @@
               "clearDepthShader": "Custom/ClearDepth",
               "instanceId": 25050
             },
-            "renderer": 387774,
-            "instanceId": 388404,
+            "renderer": 247346,
+            "instanceId": 247976,
             "isEnabled": true
           }
         ]
@@ -29234,13 +30120,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387412
+            "instanceId": 246984
           }
         ],
         "MeshFilter": [
           {
             "hash": "2d7437069975621388f51507ec3d120ea2256666d8bb4441d73ec797a4934ec5",
-            "instanceId": 387964
+            "instanceId": 247536
           }
         ],
         "MeshRenderer": [
@@ -29248,7 +30134,21 @@
             "materials": [
               "069b770234e805c191582d19af5d0b69"
             ],
-            "instanceId": 387780,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247352,
+            "isEnabled": true
+          }
+        ],
+        "DisableWhenMirrorIsEnabled": [
+          {
+            "mirrorObjectId": "MonstercatEnvironment.[0]Environment.[6]TrackMirror",
+            "instanceId": 247988,
             "isEnabled": true
           }
         ]
@@ -29288,13 +30188,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387442
+            "instanceId": 247014
           }
         ],
         "MeshFilter": [
           {
             "hash": "1df813ea40a54bee5a2fba850780a7992495790347c18b0c386e1b944ca56117",
-            "instanceId": 387982
+            "instanceId": 247554
           }
         ],
         "MeshRenderer": [
@@ -29302,7 +30202,14 @@
             "materials": [
               "91e10b64e3bb24317bc8034dcea049d5"
             ],
-            "instanceId": 387798,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247370,
             "isEnabled": true
           }
         ]
@@ -29342,13 +30249,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387520
+            "instanceId": 247092
           }
         ],
         "MeshFilter": [
           {
             "hash": "e51dcf2038649ef96881cc1428463934ab8eb4372b58fce65152999091b8c3fc",
-            "instanceId": 388030
+            "instanceId": 247602
           }
         ],
         "MeshRenderer": [
@@ -29356,7 +30263,14 @@
             "materials": [
               "4ee2ca3e6f06c57f90ff23417129ee8e"
             ],
-            "instanceId": 387846,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247418,
             "isEnabled": true
           }
         ]
@@ -29396,13 +30310,13 @@
               1.0,
               1.0
             ],
-            "instanceId": 387440
+            "instanceId": 247012
           }
         ],
         "MeshFilter": [
           {
             "hash": "7dbd166374568079fd2070468dc57ceb24af54b2a3ff9c458b454e13a8a2a586",
-            "instanceId": 387980
+            "instanceId": 247552
           }
         ],
         "MeshRenderer": [
@@ -29410,7 +30324,14 @@
             "materials": [
               "348d9bc713ba3769f85b918b7ca59338"
             ],
-            "instanceId": 387796,
+            "lightmapIndex": -1,
+            "lightmapScaleOffset": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "instanceId": 247368,
             "isEnabled": true
           }
         ]

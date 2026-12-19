@@ -48,6 +48,49 @@ public class TrackLaneRingsPositionEffect : BasicMovementEffect<TrackLaneRingsPo
         base.Initialize();
     }
 
+    internal bool TrySampleRingWorldPositionZ(int ringIndex, float songSeconds, out float worldPositionZ)
+    {
+        worldPositionZ = 0f;
+        if (ringManager == null
+            || ringIndex < 0
+            || ringIndex >= ringManager.Rings.Count
+            || !TryResolveStateAt(Atsc.GetBeatFromSeconds(songSeconds), out var state)
+            || state.RingPositions == null
+            || ringIndex >= state.RingPositions.Length)
+        {
+            return false;
+        }
+
+        TrackLaneRingsRotationEffect.GetPreviewRenderState(
+            songSeconds,
+            TrackLaneRingsRotationEffect.EmulatedFixedDeltaTime,
+            out _,
+            out var fixedFrame,
+            out var interpolation);
+        var ring = ringManager.Rings[ringIndex];
+        var previousPosition = state.PreviousRingPositions[ringIndex];
+        var currentPosition = state.RingPositions[ringIndex];
+        if (fixedFrame > state.SnapshotFrame)
+        {
+            AdvanceDiscretePair(
+                state,
+                ringIndex,
+                ring.PositionOffset.z,
+                state.SnapshotFrame,
+                fixedFrame,
+                ref previousPosition,
+                ref currentPosition);
+        }
+
+        var localZ = previousPosition + ((currentPosition - previousPosition) * interpolation);
+        var ringTransform = ring.CachedTransform != null ? ring.CachedTransform : ring.transform;
+        var localPosition = new Vector3(ring.PositionOffset.x, ring.PositionOffset.y, localZ);
+        worldPositionZ = ringTransform.parent != null
+            ? ringTransform.parent.TransformPoint(localPosition).z
+            : localPosition.z;
+        return true;
+    }
+
     public override void UpdateTime(bool isPlaying, float currentTime)
     {
         this.isPlaying = isPlaying;

@@ -38,9 +38,29 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
     private const int RightButtonMask = 1 << (int)MouseButton.Right;
 
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-    private const uint NoLegacyMouseMessages = 0x30;
+    internal const uint NoLegacyMouseMessages = 0x30;
     private const int SwapButtonMetric = 23;
     private static readonly int DeviceSize = Marshal.SizeOf<RawInputDevice>();
+    private static readonly RawInputDevice DefaultMouseRegistration = new() { UsagePage = 0x01, Usage = 0x02 };
+
+    internal interface IPlatform
+    {
+        bool IsApplicationFocused { get; }
+        FullScreenMode FullScreenMode { get; }
+        Vector2Int ScreenSize { get; }
+        CursorLockMode CursorLockState { get; }
+        IntPtr ReaderWindow { get; }
+        IntPtr GetActiveWindow();
+        IntPtr GetForegroundWindow();
+        bool IsWindowMinimized(IntPtr window);
+        bool TryGetRegisteredMouseDevice(out IntPtr targetWindow, out uint flags);
+        bool RegisterMouseDevice(IntPtr targetWindow, uint flags, out int error);
+        bool TryGetClientCursor(IntPtr window, out Vector2Int position, out Vector2Int clientSize);
+        int ReadPhysicalButtons();
+        bool AreButtonsSwapped();
+        void TakeRawMouse(out int x, out int y, out int wheelX, out int wheelY);
+        void ResetArrowCursor();
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct RawInputDevice
@@ -67,15 +87,113 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
         public int Bottom;
     }
 
+    private sealed class NativePlatform : IPlatform
+    {
+        private readonly WindowsRawMouseReader rawMouse;
+        private readonly IntPtr arrowCursor;
+        private readonly RawInputDevice[] devices = new RawInputDevice[1];
+
+        public NativePlatform(WindowsRawMouseReader rawMouse, IntPtr arrowCursor)
+        {
+            this.rawMouse = rawMouse;
+            this.arrowCursor = arrowCursor;
+        }
+
+        public bool IsApplicationFocused => Application.isFocused;
+        public FullScreenMode FullScreenMode => Screen.fullScreenMode;
+        public Vector2Int ScreenSize => new(Screen.width, Screen.height);
+        public CursorLockMode CursorLockState => Cursor.lockState;
+        public IntPtr ReaderWindow => rawMouse.Window;
+        public IntPtr GetActiveWindow() => WindowsHighPollingRateWorkaround.GetActiveWindow();
+        public IntPtr GetForegroundWindow() => WindowsHighPollingRateWorkaround.GetForegroundWindow();
+        public bool IsWindowMinimized(IntPtr window) => IsIconic(window);
+
+        public bool TryGetRegisteredMouseDevice(out IntPtr targetWindow, out uint flags)
+        {
+            targetWindow = IntPtr.Zero;
+            flags = 0;
+            uint count = 0;
+            if (GetRegisteredRawInputDevices(null, ref count, DeviceSize) == uint.MaxValue)
+                return false;
+
+            var registered = new RawInputDevice[count];
+            if (GetRegisteredRawInputDevices(registered, ref count, DeviceSize) == uint.MaxValue)
+                return false;
+
+            foreach (var device in registered)
+            {
+                if (device.UsagePage == DefaultMouseRegistration.UsagePage && device.Usage == DefaultMouseRegistration.Usage)
+                {
+                    targetWindow = device.TargetWindow;
+                    flags = device.Flags;
+                    break;
+                }
+            }
+
+            return true;
+        }
+
+        public bool RegisterMouseDevice(IntPtr targetWindow, uint flags, out int error)
+        {
+            devices[0] = new RawInputDevice
+            {
+                UsagePage = DefaultMouseRegistration.UsagePage,
+                Usage = DefaultMouseRegistration.Usage,
+                Flags = flags,
+                TargetWindow = targetWindow
+            };
+            if (RegisterRawInputDevices(devices, 1, DeviceSize))
+            {
+                error = 0;
+                return true;
+            }
+
+            error = Marshal.GetLastWin32Error();
+            return false;
+        }
+
+        public bool TryGetClientCursor(IntPtr window, out Vector2Int position, out Vector2Int clientSize)
+        {
+            position = Vector2Int.zero;
+            clientSize = Vector2Int.zero;
+            if (!GetCursorPos(out var point)
+                || !ScreenToClient(window, ref point)
+                || !GetClientRect(window, out var clientRect)
+                || clientRect.Right <= 0 || clientRect.Bottom <= 0)
+            {
+                return false;
+            }
+
+            position = new Vector2Int(point.X, point.Y);
+            clientSize = new Vector2Int(clientRect.Right, clientRect.Bottom);
+            return true;
+        }
+
+        public int ReadPhysicalButtons() => (IsPressed(0x01) ? LeftButtonMask : 0)
+            | (IsPressed(0x02) ? RightButtonMask : 0)
+            | (IsPressed(0x04) ? 4 : 0)
+            | (IsPressed(0x06) ? 8 : 0)
+            | (IsPressed(0x05) ? 16 : 0);
+
+        public bool AreButtonsSwapped() => GetSystemMetrics(SwapButtonMetric) != 0;
+
+        public void TakeRawMouse(out int x, out int y, out int wheelX, out int wheelY) =>
+            rawMouse.Take(out x, out y, out wheelX, out wheelY);
+
+        public void ResetArrowCursor() => SetCursor(arrowCursor);
+    }
+
     private IntPtr playerWindow;
+    private FullScreenMode windowMode;
     private bool suppressingLegacy;
     private bool swapButtons;
     private WindowsRawMouseReader rawMouse;
     private float wheelScale;
-    private RawInputDevice normalRegistration = new RawInputDevice { UsagePage = 0x01, Usage = 0x02 };
-    private IntPtr arrowCursor;
+    private RawInputDevice normalRegistration = DefaultMouseRegistration;
     private CursorLockMode previousCursorLock;
-    private readonly RawInputDevice[] devices = new RawInputDevice[1];
+    private IPlatform platform;
+
+    internal bool IsSuppressingLegacy => suppressingLegacy;
 
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -88,7 +206,6 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
-        CaptureNormalRegistration();
         rawMouse = new WindowsRawMouseReader();
         try
         {
@@ -102,130 +219,161 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
             return;
         }
 
-        arrowCursor = LoadCursor(IntPtr.Zero, new IntPtr(32512));
+        platform = new NativePlatform(rawMouse, LoadCursor(IntPtr.Zero, new IntPtr(32512)));
         wheelScale = InputSystem.settings.scrollDeltaBehavior == InputSettings.ScrollDeltaBehavior.UniformAcrossAllPlatforms
             ? 1f / 120f
             : 1f;
-        OnApplicationFocus(Application.isFocused);
+        HandleFocusChanged(platform.IsApplicationFocused);
     }
 
-    private void OnApplicationFocus(bool hasFocus)
+    private void OnApplicationFocus(bool hasFocus) => HandleFocusChanged(hasFocus);
+
+    private void OnDestroy()
+    {
+        TearDown();
+        rawMouse?.Dispose();
+    }
+#endif
+
+    internal void InitializeForTest(IPlatform testPlatform, float testWheelScale = 1f)
+    {
+        platform = testPlatform;
+        wheelScale = testWheelScale;
+        HandleFocusChanged(platform.IsApplicationFocused);
+    }
+
+    internal void HandleFocusChanged(bool hasFocus)
     {
         InputSystem.onBeforeUpdate -= InjectMouseState;
         InputSystem.onEvent -= IgnoreNativeMouseState;
-        if (rawMouse == null)
+        if (platform == null)
             return;
 
         if (!hasFocus)
         {
+            playerWindow = IntPtr.Zero;
             RestoreRegistration("focus lost");
             return;
         }
 
-        playerWindow = GetActiveWindow();
-        if (playerWindow == IntPtr.Zero)
-        {
-            Debug.LogWarning("[WindowsMousePolling] No active player window. Mouse repair not enabled.");
-            return;
-        }
+        RefreshPlayerWindow(platform.FullScreenMode);
 
         // Leave the activation click in normal Windows input until its release is delivered.
         InputSystem.onBeforeUpdate += InjectMouseState;
         InputSystem.onEvent += IgnoreNativeMouseState;
     }
 
-    private void OnDestroy()
+    internal void TearDown()
     {
         InputSystem.onBeforeUpdate -= InjectMouseState;
         InputSystem.onEvent -= IgnoreNativeMouseState;
+        playerWindow = IntPtr.Zero;
         RestoreRegistration("shutdown");
-        rawMouse?.Dispose();
     }
-#endif
 
-    private void CaptureNormalRegistration()
+    private bool RefreshPlayerWindow(FullScreenMode currentMode) => RefreshPlayerWindow(
+        currentMode,
+        platform.GetForegroundWindow());
+
+    private bool RefreshPlayerWindow(FullScreenMode currentMode, IntPtr foregroundWindow)
     {
-        uint count = 0;
-        if (GetRegisteredRawInputDevices(null, ref count, DeviceSize) == uint.MaxValue)
-            return;
-
-        var registered = new RawInputDevice[count];
-        if (GetRegisteredRawInputDevices(registered, ref count, DeviceSize) == uint.MaxValue)
-            return;
-
-        foreach (var device in registered)
+        var activeWindow = platform.GetActiveWindow();
+        if (activeWindow == IntPtr.Zero
+            || activeWindow != foregroundWindow
+            || platform.IsWindowMinimized(activeWindow))
         {
-            if (device.UsagePage == 0x01 && device.Usage == 0x02)
-            {
-                normalRegistration = device;
-                return;
-            }
+            playerWindow = IntPtr.Zero;
+            RestoreRegistration("window not foreground");
+            return false;
         }
+
+        playerWindow = activeWindow;
+        windowMode = currentMode;
+        RefreshMouseRegistration();
+        return true;
+    }
+
+    private void RefreshMouseRegistration()
+    {
+        if (!platform.TryGetRegisteredMouseDevice(out var targetWindow, out var flags))
+            return;
+
+        ReconcileMouseRegistration(platform.ReaderWindow, targetWindow, flags);
+    }
+
+    internal void ReconcileMouseRegistration(IntPtr readerWindow, IntPtr targetWindow, uint flags)
+    {
+        suppressingLegacy = targetWindow == readerWindow && flags == NoLegacyMouseMessages;
+        if (suppressingLegacy)
+            return;
+
+        normalRegistration.TargetWindow = targetWindow;
+        normalRegistration.Flags = flags;
     }
 
     private void RestoreRegistration(string reason)
     {
-        if (!suppressingLegacy)
+        if (!suppressingLegacy || platform == null)
             return;
 
-        devices[0] = normalRegistration;
-        if (RegisterRawInputDevices(devices, 1, DeviceSize))
+        if (platform.RegisterMouseDevice(normalRegistration.TargetWindow, normalRegistration.Flags, out var error))
         {
             suppressingLegacy = false;
         }
         else
         {
-            Debug.LogWarning($"[WindowsMousePolling] Could not restore mouse registration: reason={reason}, error={Marshal.GetLastWin32Error()}.");
+            Debug.LogWarning($"[WindowsMousePolling] Could not restore mouse registration: reason={reason}, error={error}.");
         }
     }
 
     private bool ApplyRegistration(string reason)
     {
-        devices[0] = new RawInputDevice
+        if (!platform.RegisterMouseDevice(platform.ReaderWindow, NoLegacyMouseMessages, out var error))
         {
-            UsagePage = 0x01,
-            Usage = 0x02,
-            Flags = NoLegacyMouseMessages,
-            TargetWindow = rawMouse.Window
-        };
-        if (!RegisterRawInputDevices(devices, 1, DeviceSize))
-        {
-            var error = Marshal.GetLastWin32Error();
             Debug.LogWarning($"[WindowsMousePolling] RIDEV_NOLEGACY registration failed: reason={reason}, error={error}.");
             return false;
         }
 
         // GetAsyncKeyState reports physical buttons. Refresh Windows' mapping each time suppression starts.
-        swapButtons = GetSystemMetrics(SwapButtonMetric) != 0;
+        swapButtons = platform.AreButtonsSwapped();
         suppressingLegacy = true;
-        rawMouse.Take(out _, out _, out _, out _);
-        SetCursor(arrowCursor);
-        previousCursorLock = Cursor.lockState;
+        platform.TakeRawMouse(out _, out _, out _, out _);
+        platform.ResetArrowCursor();
+        previousCursorLock = platform.CursorLockState;
         return true;
     }
 
     private void InjectMouseState()
     {
-        if (InputState.currentUpdateType != InputUpdateType.Dynamic)
+        if (InputState.currentUpdateType != InputUpdateType.Dynamic || platform == null)
             return;
 
-        var mouse = Mouse.current;
-        if (mouse == null
-            || !GetCursorPos(out var point)
-            || !ScreenToClient(playerWindow, ref point)
-            || !GetClientRect(playerWindow, out var clientRect)
-            || clientRect.Right == 0 || clientRect.Bottom == 0)
+        if (!platform.IsApplicationFocused)
         {
+            playerWindow = IntPtr.Zero;
+            RestoreRegistration("focus lost");
             return;
         }
 
-        var clientSize = new Vector2Int(clientRect.Right, clientRect.Bottom);
-        var physicalButtons = (IsPressed(0x01) ? LeftButtonMask : 0)
-            | (IsPressed(0x02) ? RightButtonMask : 0)
-            | (IsPressed(0x04) ? 4 : 0)
-            | (IsPressed(0x06) ? 8 : 0)
-            | (IsPressed(0x05) ? 16 : 0);
-        var insideClient = point.X >= 0 && point.Y >= 0 && point.X < clientSize.x && point.Y < clientSize.y;
+        // Unity can replace its window and raw-input target when it applies a fullscreen switch,
+        // and startup focus loss can leave Application.isFocused true while another app is foreground.
+        var currentMode = platform.FullScreenMode;
+        var foregroundWindow = platform.GetForegroundWindow();
+        if (playerWindow == IntPtr.Zero
+            || currentMode != windowMode
+            || foregroundWindow != playerWindow
+            || platform.IsWindowMinimized(playerWindow))
+        {
+            if (!RefreshPlayerWindow(currentMode, foregroundWindow))
+                return;
+        }
+
+        var mouse = Mouse.current;
+        if (mouse == null || !platform.TryGetClientCursor(playerWindow, out var point, out var clientSize))
+            return;
+
+        var physicalButtons = platform.ReadPhysicalButtons();
+        var insideClient = point.x >= 0 && point.y >= 0 && point.x < clientSize.x && point.y < clientSize.y;
         // Changing registration while a button is held can swallow the legacy release and leave
         // Windows' activation/drag state stuck. Switch only between complete clicks.
         if (physicalButtons == 0)
@@ -239,20 +387,21 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
         if (!suppressingLegacy)
             return;
 
-        if (previousCursorLock != Cursor.lockState)
+        var cursorLock = platform.CursorLockState;
+        if (previousCursorLock != cursorLock)
         {
-            previousCursorLock = Cursor.lockState;
+            previousCursorLock = cursorLock;
             if (previousCursorLock == CursorLockMode.None)
-                SetCursor(arrowCursor);
+                platform.ResetArrowCursor();
         }
 
-        var screenSize = new Vector2Int(Screen.width, Screen.height);
+        var screenSize = platform.ScreenSize;
         var position = MapClientPosition(
-            new Vector2Int(point.X, point.Y),
+            point,
             clientSize,
             screenSize,
-            clientSize != screenSize && Screen.fullScreenMode == FullScreenMode.FullScreenWindow);
-        rawMouse.Take(out var x, out var y, out var wheelX, out var wheelY);
+            clientSize != screenSize && currentMode == FullScreenMode.FullScreenWindow);
+        platform.TakeRawMouse(out var x, out var y, out var wheelX, out var wheelY);
         ApplyMouseState(
             mouse,
             position,
@@ -264,7 +413,13 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
 
     private static bool IsPressed(int virtualKey) => (GetAsyncKeyState(virtualKey) & 0x8000) != 0;
 
-    private void IgnoreNativeMouseState(InputEventPtr eventPointer, InputDevice device)
+    internal static Vector2? GetDesktopCursorPosition() => GetCursorPos(out var point)
+        ? new Vector2(point.X, point.Y)
+        : null;
+
+    internal static void WarpDesktopCursor(Vector2 position) => SetCursorPos((int)position.x, (int)position.y);
+
+    internal void IgnoreNativeMouseState(InputEventPtr eventPointer, InputDevice device)
     {
         // With suppression active this reader owns the mouse state. Unity's incomplete native
         // snapshots can otherwise release a held button between our updates and cancel UI drags.
@@ -289,8 +444,19 @@ public sealed class WindowsHighPollingRateWorkaround : MonoBehaviour
     private static extern IntPtr GetActiveWindow();
 
     [DllImport("user32.dll", ExactSpelling = true)]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool IsIconic(IntPtr window);
+
+    [DllImport("user32.dll", ExactSpelling = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GetCursorPos(out Point point);
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetCursorPos(int x, int y);
 
     [DllImport("user32.dll", ExactSpelling = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

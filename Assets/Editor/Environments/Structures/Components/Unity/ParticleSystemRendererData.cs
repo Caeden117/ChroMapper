@@ -8,5 +8,8 @@ public class ParticleSystemRendererData : EnvironmentComponentData<ParticleSyste
         visibility.enabled = true;
         visibility.Renderer = comp;
         visibility.IsSmoke = WorldParticleVisibility.IsSmokeMaterial(comp);
+        // Smoke sorted above the default layer order must also follow the displacement cores drawn by CM's command buffer.
+        if (visibility.IsSmoke && comp.sortingOrder > 0)
+            self.GetOrAddComponent<ScreenDisplacementRenderer>().ConfigureAfterDisplacement();
     }
 }

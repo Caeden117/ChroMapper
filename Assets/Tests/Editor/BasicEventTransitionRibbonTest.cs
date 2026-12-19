@@ -243,6 +243,28 @@ namespace Tests.Editor
                 "a zero-brightness Transition event");
         }
 
+        [Test]
+        public void EmptyLightSelectionDoesNotInterruptLightZero()
+        {
+            PrepareLightIdRibbonAppearance();
+            var source = PlaceLightIdEvent(2f, LightValue.RedOn, 0);
+            var emptySelection = PlaceLightIdEvent(3f, LightValue.RedOn);
+            var transition = PlaceLightIdEvent(4f, LightValue.BlueTransition, 0);
+            var events = GetEventsContainer();
+
+            Assert.That(source.Next, Is.SameAs(transition), "Placing the empty selection interrupted light ID 0.");
+            Assert.That(events.GetEffectiveNextLightEvent(source), Is.SameAs(transition));
+            Assert.That(emptySelection.Prev, Is.Null);
+            Assert.That(emptySelection.Next, Is.Null);
+
+            events.LinkAllLightEvents();
+
+            Assert.That(source.Next, Is.SameAs(transition), "Bulk relinking interrupted light ID 0.");
+            Assert.That(events.GetEffectiveNextLightEvent(source), Is.SameAs(transition));
+            Assert.That(emptySelection.Prev, Is.Null);
+            Assert.That(emptySelection.Next, Is.Null);
+        }
+
         [UnityTest]
         public IEnumerator LightIdTransitionRibbonStopsAtAllLightsNonTransitionInterrupt()
         {

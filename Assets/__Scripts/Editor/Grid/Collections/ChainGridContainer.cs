@@ -51,7 +51,7 @@ public class ChainGridContainer : BeatmapObjectContainerCollection<BaseChain>
         if (UIMode.AnimationMode && obj.CustomTrack != null && chain.Animator.enabled)
         {
             tracksManager.PushHeldValuesToChild(obj.CustomTrack, chain.Animator);
-            chain.Animator.LateUpdate();
+            chain.Animator.ApplyAnimation();
         }
     }
 
@@ -70,8 +70,6 @@ public class ChainGridContainer : BeatmapObjectContainerCollection<BaseChain>
         UIMode.OnPreviewModeSwitched += OnUIPreviewModeSwitch;
 
         Settings.NotifyBySettingName(nameof(Settings.NoteColorMultiplier), AppearanceChanged);
-        Settings.NotifyBySettingName(nameof(Settings.ArrowColorMultiplier), AppearanceChanged);
-        Settings.NotifyBySettingName(nameof(Settings.ArrowColorWhiteBlend), AppearanceChanged);
         Settings.NotifyBySettingName(nameof(Settings.AccurateNoteSize), AppearanceChanged);
     }
 
@@ -84,8 +82,6 @@ public class ChainGridContainer : BeatmapObjectContainerCollection<BaseChain>
         UIMode.OnPreviewModeSwitched -= OnUIPreviewModeSwitch;
 
         Settings.ClearSettingNotifications(nameof(Settings.NoteColorMultiplier));
-        Settings.ClearSettingNotifications(nameof(Settings.ArrowColorMultiplier));
-        Settings.ClearSettingNotifications(nameof(Settings.ArrowColorWhiteBlend));
         Settings.ClearSettingNotifications(nameof(Settings.AccurateNoteSize));
     }
 

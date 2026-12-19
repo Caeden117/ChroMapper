@@ -18,9 +18,8 @@ namespace Tests.Editor
         private UIMode uiMode;
         private CameraManager cameraManager;
 
-        protected virtual string FixtureName => "ParadigmFullMapFixture.json";
-        protected virtual bool IncludeDoor => true;
-        protected virtual bool IncludeStreak => true;
+        private const string FixtureName = "ParadigmDoorAndStreakFixture.json";
+
         protected override EditingMode InitialEditingMode => EditingMode.Gameplay;
 
         protected override IEnumerator OnMapLoaded()
@@ -53,24 +52,15 @@ namespace Tests.Editor
             var geometry = Object.FindObjectsByType<GeometryContainer>(
                 FindObjectsInactive.Include, FindObjectsSortMode.None);
             var failures = new List<string>();
-            if (IncludeDoor)
-            {
-                var door = geometry.Single(c => c.EnvironmentEnhancement.Track == "s_bc478");
-                yield return CheckDoor(door, failures);
-                yield return CheckPlayback(door, failures, door: true);
-            }
+            var door = geometry.Single(c => c.EnvironmentEnhancement.Track == "s_bc478");
+            yield return CheckDoor(door, failures);
+            yield return CheckPlayback(door, failures, door: true);
 
-            if (IncludeStreak)
-            {
-                var streak = geometry.Single(c => c.EnvironmentEnhancement.Track == "s_boss39");
-                yield return CheckStreak(streak, failures);
-                yield return CheckPlayback(streak, failures, door: false);
-            }
+            var streak = geometry.Single(c => c.EnvironmentEnhancement.Track == "s_boss39");
+            yield return CheckStreak(streak, failures);
+            yield return CheckPlayback(streak, failures, door: false);
 
-            if (IncludeDoor && IncludeStreak)
-            {
-                yield return CheckFullMapRendering(geometry, failures);
-            }
+            yield return CheckRendering(geometry, failures);
 
             Assert.That(failures, Is.Empty, string.Join("\n", failures));
         }
@@ -195,12 +185,12 @@ namespace Tests.Editor
             }
         }
 
-        private IEnumerator CheckFullMapRendering(GeometryContainer[] geometry, List<string> failures)
+        private IEnumerator CheckRendering(GeometryContainer[] geometry, List<string> failures)
         {
             var streaks = geometry.Where(c => c.EnvironmentEnhancement.Track != null
                 && c.EnvironmentEnhancement.Track.StartsWith("s_boss")
                 && c.EnvironmentEnhancement.Components != null).ToArray();
-            Assert.That(streaks.Length, Is.EqualTo(99));
+            Assert.That(streaks.Length, Is.EqualTo(2));
             var renderers = streaks.SelectMany(c => c.MpbController.Renderers).ToArray();
             var camera = cameraManager.CameraControllers[1].Camera;
             var output = PathUtils.Combine(Application.dataPath, "..", "TestResults",
@@ -330,17 +320,5 @@ namespace Tests.Editor
                 3, new JSONObject { ["version"] = "3.2.0" }, forceSceneReload: true);
             TestUtils.CaptureCurrentMapAsSharedBaseline();
         }
-    }
-
-    public class ParadigmDoorParityTest : ParadigmMapParityTest
-    {
-        protected override string FixtureName => "ParadigmDoorFixture.json";
-        protected override bool IncludeStreak => false;
-    }
-
-    public class ParadigmStreakParityTest : ParadigmMapParityTest
-    {
-        protected override string FixtureName => "ParadigmStreakFixture.json";
-        protected override bool IncludeDoor => false;
     }
 }

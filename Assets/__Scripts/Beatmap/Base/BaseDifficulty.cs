@@ -23,20 +23,20 @@ namespace Beatmap.Base
     {
         public string DirectoryAndFile { get; set; }
 
-        public string Version { get; set; }
+        private string version;
+        private int majorVersion = -1;
 
-        public int MajorVersion
+        public string Version
         {
-            get
+            get => version;
+            set
             {
-                if (string.IsNullOrEmpty(Version))
-                {
-                    return -1;
-                }
-
-                return (int)char.GetNumericValue(Version[0]);
+                version = value;
+                majorVersion = string.IsNullOrEmpty(value) ? -1 : (int)char.GetNumericValue(value[0]);
             }
         }
+
+        public int MajorVersion => majorVersion;
 
         public List<BaseBpmEvent> BpmEvents { get; set; } = new();
         public List<BaseNote> Notes { get; set; } = new();
@@ -204,13 +204,18 @@ namespace Beatmap.Base
 
         public BaseBpmEvent FindLastBpmEventByJsonTime(float jsonTime, bool inclusive = false)
         {
-            for (var index = BpmEvents.Count - 1; index >= 0; index--)
-            {
-                var evt = BpmEvents[index];
-                if (inclusive ? evt.JsonTime <= jsonTime : evt.JsonTime < jsonTime) return evt;
-            }
+            var events = BpmEvents.AsSpan();
+            if (events.IsEmpty)
+                return null;
 
-            return null;
+            var last = events[^1];
+            if (inclusive ? last.JsonTime <= jsonTime : last.JsonTime < jsonTime)
+                return last;
+
+            var end = inclusive
+                ? events.UpperBoundBy(jsonTime, static evt => evt.JsonTime)
+                : events.LowerBoundBy(jsonTime, static evt => evt.JsonTime);
+            return end > 0 ? events[end - 1] : null;
         }
 
         public BaseBpmEvent FindLastBpmEventBySongBpmTime(float songBpmTime, bool inclusive = false)
@@ -392,6 +397,7 @@ namespace Beatmap.Base
             CustomData[BookmarksUseOfficialBpmEventsKey] = true;
 
             BpmChanges.Clear();
+            BootstrapBpmEvents(songBpm);
         }
 
         public void ConvertCustomDataVersion(int fromVersion, int toVersion)

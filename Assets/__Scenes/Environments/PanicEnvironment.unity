@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[3]DirectionalLight
+  NativeTransformInstanceId: 258008
 --- !u!114 &1567482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -338,6 +339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242544
 --- !u!4 &3022096
 Transform:
   m_ObjectHideFlags: 0
@@ -461,6 +463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241096
 --- !u!114 &10810440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -535,6 +538,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[3]BackColumns.[1]BackColumnNeon
+  NativeTransformInstanceId: 257818
 --- !u!114 &19374436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -793,6 +797,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242340
 --- !u!1 &29721619
 GameObject:
   m_ObjectHideFlags: 0
@@ -965,6 +970,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242068
 --- !u!114 &29721624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1100,6 +1106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[24]ConstructionGlowLine (15).[0]BoxLight
+  NativeTransformInstanceId: 257766
 --- !u!114 &30386352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1172,6 +1179,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[1]BaseR
+  NativeTransformInstanceId: 257966
 --- !u!1 &50557164
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,6 +1311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242524
 --- !u!1 &51801537
 GameObject:
   m_ObjectHideFlags: 0
@@ -1352,6 +1361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -240794
 --- !u!114 &51801541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1417,6 +1427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241004
 --- !u!114 &53275474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1481,6 +1492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257844
 --- !u!114 &53390275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1739,6 +1751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241710
 --- !u!1 &86172273
 GameObject:
   m_ObjectHideFlags: 0
@@ -1911,6 +1924,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242236
 --- !u!114 &86172278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2046,6 +2060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241376
 --- !u!114 &109116964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2177,6 +2192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257888
 --- !u!114 &111813523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2307,6 +2323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242760
 --- !u!1 &119097613
 GameObject:
   m_ObjectHideFlags: 0
@@ -2479,6 +2496,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242656
 --- !u!114 &119097618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2557,6 +2575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241648
 --- !u!114 &127906814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2883,6 +2902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242278
 --- !u!114 &129190085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2959,6 +2979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[0]BaseL
+  NativeTransformInstanceId: 257940
 --- !u!1 &137526797
 GameObject:
   m_ObjectHideFlags: 0
@@ -3090,6 +3111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242706
 --- !u!1 &144093464
 GameObject:
   m_ObjectHideFlags: 0
@@ -3195,6 +3217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257876
 --- !u!114 &144093470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3270,6 +3293,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241704
 --- !u!114 &153428096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3334,6 +3358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[21]ConstructionGlowLine (6)
+  NativeTransformInstanceId: 257730
 --- !u!114 &165293157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3523,6 +3548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[15]Panels4TrackLaneRings
+  NativeTransformInstanceId: 257778
 --- !u!4 &165987938
 Transform:
   m_ObjectHideFlags: 0
@@ -3785,6 +3811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242454
 --- !u!1 &182301504
 GameObject:
   m_ObjectHideFlags: 0
@@ -3833,6 +3860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257872
 --- !u!114 &182301510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4092,6 +4120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241726
 --- !u!114 &182312987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4223,6 +4252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241054
 --- !u!114 &186810559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4353,6 +4383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -240800
 --- !u!1 &197188928
 GameObject:
   m_ObjectHideFlags: 0
@@ -4401,6 +4432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241886
 --- !u!114 &197188933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4660,6 +4692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[19]ConstructionGlowLine (4).[0]BoxLight
+  NativeTransformInstanceId: 257728
 --- !u!114 &209059626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4737,6 +4770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting
+  NativeTransformInstanceId: 258004
 --- !u!1 &232956765
 GameObject:
   m_ObjectHideFlags: 0
@@ -4789,6 +4823,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[1]LightWrapper0.[0]DirectionalLight
+  NativeTransformInstanceId: 257752
 --- !u!114 &232956774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4957,6 +4992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241396
 --- !u!114 &238133005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5216,6 +5252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241586
 --- !u!114 &249044009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5242,51 +5279,6 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
---- !u!1 &253191250
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 253191251}
-  - component: {fileID: 253191252}
-  m_Layer: 0
-  m_Name: LightRotationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &253191251
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 253191250}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1492918463}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &253191252
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 253191250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
-  effectEntries: []
 --- !u!1 &264302814
 GameObject:
   m_ObjectHideFlags: 0
@@ -5392,6 +5384,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241334
 --- !u!114 &264302820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5523,6 +5516,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -240956
 --- !u!114 &269017345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5597,6 +5591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241606
 --- !u!114 &276166680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5799,6 +5794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[23]ConstructionGlowLine (8)
+  NativeTransformInstanceId: 257750
 --- !u!114 &297213376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6002,6 +5998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2)
+  NativeTransformInstanceId: 257946
 --- !u!114 &310282371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6088,6 +6085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -240948
 --- !u!114 &327554970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6291,6 +6289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241424
 --- !u!114 &333483073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6354,6 +6353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242824
 --- !u!4 &339110385
 Transform:
   m_ObjectHideFlags: 0
@@ -6420,6 +6420,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[1]LightWrapper0
+  NativeTransformInstanceId: 257978
 --- !u!114 &353684231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6500,6 +6501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241816
 --- !u!114 &365011846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6759,6 +6761,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241446
 --- !u!114 &372337850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6817,6 +6820,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[37]GradientBackground
+  NativeTransformInstanceId: 257742
 --- !u!114 &382829564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6959,6 +6963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241186
 --- !u!114 &394132004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7244,6 +7249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241964
 --- !u!1 &407522544
 GameObject:
   m_ObjectHideFlags: 0
@@ -7375,6 +7381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242244
 --- !u!1 &408732795
 GameObject:
   m_ObjectHideFlags: 0
@@ -7506,6 +7513,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242636
 --- !u!1 &428469939
 GameObject:
   m_ObjectHideFlags: 0
@@ -7610,6 +7618,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242270
 --- !u!1 &433153621
 GameObject:
   m_ObjectHideFlags: 0
@@ -7658,6 +7667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241536
 --- !u!114 &433153626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7861,6 +7871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1)
+  NativeTransformInstanceId: 257956
 --- !u!114 &459810344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8003,6 +8014,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242550
 --- !u!1 &472928040
 GameObject:
   m_ObjectHideFlags: 0
@@ -8050,6 +8062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242054
 --- !u!4 &472928043
 Transform:
   m_ObjectHideFlags: 0
@@ -8173,6 +8186,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[21]ConstructionGlowLine (6).[0]BoxLight
+  NativeTransformInstanceId: 257734
 --- !u!114 &474112535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8247,6 +8261,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241718
 --- !u!114 &480912582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8447,6 +8462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[1]BaseR
+  NativeTransformInstanceId: 257964
 --- !u!1 &499681942
 GameObject:
   m_ObjectHideFlags: 0
@@ -8551,6 +8567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242130
 --- !u!1 &503913227
 GameObject:
   m_ObjectHideFlags: 0
@@ -8655,6 +8672,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241920
 --- !u!1 &510158620
 GameObject:
   m_ObjectHideFlags: 0
@@ -8760,6 +8778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241166
 --- !u!114 &510158626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8958,6 +8977,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242558
 --- !u!114 &510400491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8988,51 +9008,6 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
---- !u!1 &511483693
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 511483694}
-  - component: {fileID: 511483695}
-  m_Layer: 0
-  m_Name: FloatFxGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &511483694
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 511483693}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1492918463}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &511483695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 511483693}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
-  effectEntries: []
 --- !u!1 &513466971
 GameObject:
   m_ObjectHideFlags: 0
@@ -9079,6 +9054,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[1]BaseR
+  NativeTransformInstanceId: 257780
+--- !u!1 &514889110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 514889111}
+  - component: {fileID: 514889112}
+  m_Layer: 0
+  m_Name: LightRotationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &514889111
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514889110}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1492918463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &514889112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 514889110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
+  effectEntries: []
 --- !u!1 &520412069
 GameObject:
   m_ObjectHideFlags: 0
@@ -9125,6 +9146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[0]BaseL
+  NativeTransformInstanceId: 257936
 --- !u!1 &521327062
 GameObject:
   m_ObjectHideFlags: 0
@@ -9256,6 +9278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242076
 --- !u!1 &527448711
 GameObject:
   m_ObjectHideFlags: 0
@@ -9387,6 +9410,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242314
 --- !u!1 &529939332
 GameObject:
   m_ObjectHideFlags: 0
@@ -9435,6 +9459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241088
 --- !u!114 &529939338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9761,6 +9786,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242768
 --- !u!114 &554227162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9838,6 +9864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242684
 --- !u!4 &557863918
 Transform:
   m_ObjectHideFlags: 0
@@ -9902,6 +9929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[1]BaseR
+  NativeTransformInstanceId: 257958
 --- !u!1 &594452706
 GameObject:
   m_ObjectHideFlags: 0
@@ -9951,6 +9979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -240864
 --- !u!114 &594452710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9967,51 +9996,6 @@ MonoBehaviour:
   ParentManager: {fileID: 165987942}
   PositionZ: 11
   CachedTransform: {fileID: 594452707}
---- !u!1 &594970806
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 594970807}
-  - component: {fileID: 594970808}
-  m_Layer: 0
-  m_Name: LightColorGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &594970807
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 594970806}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1492918463}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &594970808
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 594970806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
-  effectEntries: []
 --- !u!1 &610154539
 GameObject:
   m_ObjectHideFlags: 0
@@ -10044,6 +10028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[5]Window
+  NativeTransformInstanceId: 257722
 --- !u!4 &610154543
 Transform:
   m_ObjectHideFlags: 0
@@ -10109,7 +10094,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1d6da6887572461c9f03029a525f1f40, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.24470586, g: 0.87788224, b: 1.3, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -10274,6 +10259,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242384
 --- !u!1 &625397826
 GameObject:
   m_ObjectHideFlags: 0
@@ -10379,6 +10365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241026
 --- !u!114 &625397832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10577,6 +10564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242628
 --- !u!114 &630026198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10712,6 +10700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241894
 --- !u!114 &632339734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10910,6 +10899,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242166
 --- !u!114 &637857709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10987,6 +10977,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242404
 --- !u!4 &640118533
 Transform:
   m_ObjectHideFlags: 0
@@ -11053,6 +11044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241676
 --- !u!114 &654141937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11312,6 +11304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241264
 --- !u!114 &657108821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11386,6 +11379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257862
 --- !u!114 &667971391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11646,6 +11640,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[3]BackColumns
+  NativeTransformInstanceId: 257804
 --- !u!1 &693154443
 GameObject:
   m_ObjectHideFlags: 0
@@ -11750,6 +11745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242060
 --- !u!1 &696290284
 GameObject:
   m_ObjectHideFlags: 0
@@ -11796,6 +11792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[0]BaseL
+  NativeTransformInstanceId: 257808
 --- !u!1 &700145474
 GameObject:
   m_ObjectHideFlags: 0
@@ -11901,6 +11898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257894
 --- !u!114 &700145480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12058,6 +12056,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242104
 --- !u!1 &725138698
 GameObject:
   m_ObjectHideFlags: 0
@@ -12162,6 +12161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241850
 --- !u!1 &726580203
 GameObject:
   m_ObjectHideFlags: 0
@@ -12334,6 +12334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242698
 --- !u!114 &726580208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12468,6 +12469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[4]PlayersPlace.[2]Construction
+  NativeTransformInstanceId: 257784
 --- !u!1 &731735855
 GameObject:
   m_ObjectHideFlags: 0
@@ -12516,6 +12518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[3]BackColumns.[0]BackColumnNeon
+  NativeTransformInstanceId: 257788
 --- !u!114 &731735860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12774,6 +12777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -240870
 --- !u!1 &741133216
 GameObject:
   m_ObjectHideFlags: 0
@@ -12820,6 +12824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[0]BaseL
+  NativeTransformInstanceId: 257942
 --- !u!1 &746813327
 GameObject:
   m_ObjectHideFlags: 0
@@ -12868,6 +12873,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241116
 --- !u!114 &746813332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13068,6 +13074,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[0]BaseL
+  NativeTransformInstanceId: 257938
 --- !u!1 &752878449
 GameObject:
   m_ObjectHideFlags: 0
@@ -13172,6 +13179,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241220
 --- !u!1 &757968897
 GameObject:
   m_ObjectHideFlags: 0
@@ -13218,6 +13226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[0]BaseL
+  NativeTransformInstanceId: 257934
 --- !u!1 &760836871
 GameObject:
   m_ObjectHideFlags: 0
@@ -13265,6 +13274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242124
 --- !u!4 &760836874
 Transform:
   m_ObjectHideFlags: 0
@@ -13315,6 +13325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[4]PlayersPlace.[1]Feet
+  NativeTransformInstanceId: 257792
 --- !u!114 &772331972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13390,7 +13401,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4ed05fcb0e254124fb311dee1f7d099e, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.09411764, g: 0.33764702, b: 0.5, a: 0.25}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -13519,6 +13530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241754
 --- !u!114 &775913275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13717,6 +13729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242138
 --- !u!114 &776489586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13794,6 +13807,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms.[1]Spectrogram.[0]Spectrogram0
+  NativeTransformInstanceId: 257972
 --- !u!23 &794749570
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14023,6 +14037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242866
 --- !u!114 &797318949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14157,6 +14172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242480
 --- !u!1 &805369932
 GameObject:
   m_ObjectHideFlags: 0
@@ -14169,13 +14185,14 @@ GameObject:
   - component: {fileID: 805369935}
   - component: {fileID: 805369934}
   - component: {fileID: 805369933}
+  - component: {fileID: 805369937}
   m_Layer: 4
   m_Name: TrackMirrorSetDepth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &805369933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14189,6 +14206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[9]TrackMirror.[0]TrackMirrorSetDepth
+  NativeTransformInstanceId: 257718
 --- !u!23 &805369934
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14261,6 +14279,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1664449612}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &805369937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805369932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847db27c0e6c4db7832272d080429147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::DisableWhenMirrorIsEnabled
+  Mirror: {fileID: 1664449616}
+  hiddenByMirror: 0
 --- !u!1 &814904716
 GameObject:
   m_ObjectHideFlags: 0
@@ -14433,6 +14465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242586
 --- !u!114 &814904721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14567,6 +14600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241780
 --- !u!1 &842994731
 GameObject:
   m_ObjectHideFlags: 0
@@ -14615,6 +14649,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241158
 --- !u!114 &842994737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14818,6 +14853,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3)
+  NativeTransformInstanceId: 257950
 --- !u!114 &848003226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14905,6 +14941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241074
 --- !u!114 &856848723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15026,6 +15063,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241824
 --- !u!114 &862120057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15101,6 +15139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241494
 --- !u!114 &862350577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15221,6 +15260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241640
 --- !u!1 &879541712
 GameObject:
   m_ObjectHideFlags: 0
@@ -15269,6 +15309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241326
 --- !u!114 &879541717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15554,6 +15595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242734
 --- !u!1 &885317490
 GameObject:
   m_ObjectHideFlags: 0
@@ -15659,6 +15701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241684
 --- !u!114 &885317496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15790,6 +15833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[4]PlayersPlace.[0]Mirror
+  NativeTransformInstanceId: 257810
 --- !u!114 &888249740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15856,6 +15900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair
+  NativeTransformInstanceId: 257776
 --- !u!114 &908353907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16066,6 +16111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242488
 --- !u!114 &926849105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16268,6 +16314,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241998
 --- !u!114 &927583993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16347,6 +16394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241774
 --- !u!114 &936014982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16411,6 +16459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -240976
 --- !u!114 &950592354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16612,6 +16661,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242474
 --- !u!4 &950597312
 Transform:
   m_ObjectHideFlags: 0
@@ -16734,6 +16784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242690
 --- !u!1 &980045677
 GameObject:
   m_ObjectHideFlags: 0
@@ -16782,6 +16833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257870
 --- !u!114 &980045683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16984,6 +17036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241578
 --- !u!114 &986079338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17187,6 +17240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -240934
 --- !u!114 &996819264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17239,6 +17293,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[39]BSBakedLightingLightWithIds
+  NativeTransformInstanceId: 257980
 --- !u!114 &997294495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17468,6 +17523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257892
 --- !u!114 &1004573088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17598,6 +17654,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241290
 --- !u!1 &1013126315
 GameObject:
   m_ObjectHideFlags: 0
@@ -17646,6 +17703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241788
 --- !u!114 &1013126321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17905,6 +17963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241474
 --- !u!114 &1014258702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18103,6 +18162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242796
 --- !u!114 &1023630324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18264,6 +18324,72 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242174
+--- !u!1 &1051117399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1051117400}
+  - component: {fileID: 1051117402}
+  - component: {fileID: 1051117401}
+  m_Layer: 0
+  m_Name: FakeMirrorSettings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1051117400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051117399}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1492918463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1051117401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051117399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bbeb995dd14fcf8748f6e0e511b59f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FakeMirrorSettings
+  Transparency: 0.15
+  UseVertexDistortion: 0
+  VertexDistortionNoiseScale: 1.5
+  VertexDistortionStrength: 0.08
+  VertexDistortionDirectionality: {x: 1, y: 0, z: 0.5}
+  VertexDistortionZposMultiplier: 0.1
+--- !u!114 &1051117402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051117399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ChromaIDMarker
+  ChromaID: PanicEnvironment.[0]Environment.[40]FakeMirrorSettings
+  NativeTransformInstanceId: 257998
 --- !u!1 &1055518080
 GameObject:
   m_ObjectHideFlags: 0
@@ -18312,6 +18438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241298
 --- !u!114 &1055518086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18512,6 +18639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[0]BaseL
+  NativeTransformInstanceId: 257944
 --- !u!1 &1064428034
 GameObject:
   m_ObjectHideFlags: 0
@@ -18617,6 +18745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257874
 --- !u!114 &1064428040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18747,6 +18876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242200
 --- !u!1 &1079382888
 GameObject:
   m_ObjectHideFlags: 0
@@ -18781,6 +18911,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[16]DustPS
+  NativeTransformInstanceId: 257900
 --- !u!114 &1079382890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23672,6 +23803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242614
 --- !u!4 &1108339816
 Transform:
   m_ObjectHideFlags: 0
@@ -23738,6 +23870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257846
 --- !u!114 &1109981012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24023,6 +24156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242776
 --- !u!1 &1129738985
 GameObject:
   m_ObjectHideFlags: 0
@@ -24128,6 +24262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -240844
 --- !u!114 &1129738991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24202,6 +24337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257864
 --- !u!114 &1144485043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24404,6 +24540,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms
+  NativeTransformInstanceId: 257904
 --- !u!114 &1149349587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24472,6 +24609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[35]NeonTube
+  NativeTransformInstanceId: 257988
 --- !u!114 &1152852054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24659,6 +24797,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257890
 --- !u!23 &1153727075
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -24862,6 +25001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241404
 --- !u!114 &1155582616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24936,6 +25076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -240906
 --- !u!114 &1168370285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25262,6 +25403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242096
 --- !u!114 &1180139445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25396,6 +25538,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241430
 --- !u!1 &1208077290
 GameObject:
   m_ObjectHideFlags: 0
@@ -25568,6 +25711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242838
 --- !u!114 &1208077295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25646,6 +25790,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[22]ConstructionGlowLine (7)
+  NativeTransformInstanceId: 257724
 --- !u!114 &1213396658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25931,6 +26076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242496
 --- !u!1 &1223678268
 GameObject:
   m_ObjectHideFlags: 0
@@ -26062,6 +26208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242146
 --- !u!1 &1225405129
 GameObject:
   m_ObjectHideFlags: 0
@@ -26111,6 +26258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241144
 --- !u!114 &1225405133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26232,6 +26380,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241306
 --- !u!114 &1226529241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26258,6 +26407,441 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
+--- !u!1 &1230486004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1230486005}
+  - component: {fileID: 1230486012}
+  - component: {fileID: 1230486011}
+  - component: {fileID: 1230486010}
+  - component: {fileID: 1230486009}
+  - component: {fileID: 1230486008}
+  - component: {fileID: 1230486007}
+  - component: {fileID: 1230486006}
+  m_Layer: 0
+  m_Name: BasicEventEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1230486005
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1492918463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1230486006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 4
+  ColorBoostEffect: {fileID: 1230486011}
+  ColorSchemeProvider: {fileID: 1492918466}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 15}
+  - {x: 2, y: 11}
+  - {x: 3, y: 1}
+  - {x: 4, y: 2}
+  - {x: 5, y: 13}
+  - {x: 6, y: 16}
+  - {x: 7, y: 6}
+  - {x: 8, y: 8}
+  lightEntries:
+  - {fileID: 772331972}
+  - {fileID: 1152852054}
+  - {fileID: 1362343363}
+  - {fileID: 2124070441}
+  - {fileID: 1567484}
+  - {fileID: 997294497}
+  - {fileID: 19374436}
+  - {fileID: 1603626355}
+  - {fileID: 731735860}
+  - {fileID: 1509564524}
+  - {fileID: 2041069366}
+  - {fileID: 1816250066}
+  - {fileID: 232956776}
+  - {fileID: 297213376}
+  - {fileID: 1696531943}
+  - {fileID: 610154545}
+  - {fileID: 1274282749}
+--- !u!114 &1230486007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 3
+  ColorBoostEffect: {fileID: 1230486011}
+  ColorSchemeProvider: {fileID: 1492918466}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 3}
+  - {x: 2, y: 2}
+  - {x: 3, y: 5}
+  - {x: 4, y: 4}
+  - {x: 5, y: 6}
+  - {x: 6, y: 7}
+  - {x: 7, y: 8}
+  lightEntries:
+  - {fileID: 1567485}
+  - {fileID: 997294498}
+  - {fileID: 53390275}
+  - {fileID: 1109981012}
+  - {fileID: 1710944660}
+  - {fileID: 1548705211}
+  - {fileID: 1775650758}
+  - {fileID: 1603281347}
+  - {fileID: 1457117018}
+  - {fileID: 1603626356}
+  - {fileID: 1509564525}
+  - {fileID: 2041069367}
+  - {fileID: 232956777}
+--- !u!114 &1230486008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 2
+  ColorBoostEffect: {fileID: 1230486011}
+  ColorSchemeProvider: {fileID: 1492918466}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 2}
+  - {x: 2, y: 3}
+  - {x: 3, y: 5}
+  - {x: 4, y: 4}
+  - {x: 5, y: 6}
+  - {x: 6, y: 7}
+  - {x: 7, y: 8}
+  lightEntries:
+  - {fileID: 1567486}
+  - {fileID: 997294499}
+  - {fileID: 1365558402}
+  - {fileID: 980045683}
+  - {fileID: 182301510}
+  - {fileID: 1144485043}
+  - {fileID: 1945035289}
+  - {fileID: 667971391}
+  - {fileID: 1776565734}
+  - {fileID: 1603626357}
+  - {fileID: 1509564526}
+  - {fileID: 2041069368}
+  - {fileID: 232956778}
+--- !u!114 &1230486009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 1
+  ColorBoostEffect: {fileID: 1230486011}
+  ColorSchemeProvider: {fileID: 1492918466}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 8}
+  - {x: 2, y: 9}
+  - {x: 3, y: 10}
+  - {x: 4, y: 11}
+  - {x: 5, y: 12}
+  - {x: 6, y: 13}
+  - {x: 7, y: 14}
+  - {x: 8, y: 15}
+  - {x: 9, y: 16}
+  - {x: 10, y: 17}
+  - {x: 11, y: 18}
+  - {x: 12, y: 19}
+  - {x: 13, y: 20}
+  - {x: 14, y: 21}
+  - {x: 15, y: 22}
+  - {x: 16, y: 23}
+  - {x: 17, y: 24}
+  - {x: 18, y: 25}
+  - {x: 19, y: 26}
+  - {x: 20, y: 27}
+  - {x: 21, y: 28}
+  - {x: 22, y: 29}
+  - {x: 23, y: 30}
+  - {x: 24, y: 31}
+  - {x: 25, y: 32}
+  - {x: 26, y: 33}
+  - {x: 27, y: 34}
+  - {x: 28, y: 35}
+  - {x: 29, y: 36}
+  - {x: 30, y: 37}
+  - {x: 31, y: 38}
+  - {x: 32, y: 39}
+  - {x: 33, y: 40}
+  - {x: 34, y: 41}
+  - {x: 35, y: 42}
+  - {x: 36, y: 43}
+  - {x: 37, y: 44}
+  - {x: 38, y: 45}
+  - {x: 39, y: 46}
+  - {x: 40, y: 47}
+  - {x: 41, y: 48}
+  - {x: 42, y: 49}
+  - {x: 43, y: 50}
+  - {x: 44, y: 51}
+  - {x: 45, y: 52}
+  - {x: 46, y: 53}
+  - {x: 47, y: 54}
+  - {x: 48, y: 55}
+  - {x: 49, y: 56}
+  - {x: 50, y: 57}
+  - {x: 51, y: 58}
+  - {x: 52, y: 59}
+  - {x: 53, y: 60}
+  - {x: 54, y: 61}
+  - {x: 55, y: 62}
+  - {x: 56, y: 63}
+  - {x: 57, y: 64}
+  - {x: 58, y: 65}
+  - {x: 59, y: 66}
+  - {x: 60, y: 67}
+  - {x: 61, y: 6}
+  - {x: 62, y: 7}
+  lightEntries:
+  - {fileID: 1567487}
+  - {fileID: 997294500}
+  - {fileID: 1603626358}
+  - {fileID: 1509564527}
+  - {fileID: 2041069369}
+  - {fileID: 232956779}
+  - {fileID: 2062599764}
+  - {fileID: 1542539065}
+  - {fileID: 1368411252}
+  - {fileID: 2064381503}
+  - {fileID: 1407925197}
+  - {fileID: 1168370285}
+  - {fileID: 327554970}
+  - {fileID: 950592354}
+  - {fileID: 1589998436}
+  - {fileID: 1987394275}
+  - {fileID: 529939338}
+  - {fileID: 746813332}
+  - {fileID: 842994737}
+  - {fileID: 394132004}
+  - {fileID: 2100536128}
+  - {fileID: 1581420922}
+  - {fileID: 1055518086}
+  - {fileID: 879541717}
+  - {fileID: 1597191622}
+  - {fileID: 238133005}
+  - {fileID: 1439890980}
+  - {fileID: 1504266724}
+  - {fileID: 1856538864}
+  - {fileID: 433153626}
+  - {fileID: 986079338}
+  - {fileID: 276166680}
+  - {fileID: 127906814}
+  - {fileID: 654141937}
+  - {fileID: 480912582}
+  - {fileID: 1367101445}
+  - {fileID: 1013126321}
+  - {fileID: 365011846}
+  - {fileID: 1460067105}
+  - {fileID: 197188933}
+  - {fileID: 2020012821}
+  - {fileID: 1861842073}
+  - {fileID: 927583991}
+  - {fileID: 1885009767}
+  - {fileID: 29721622}
+  - {fileID: 1180139443}
+  - {fileID: 776489584}
+  - {fileID: 637857707}
+  - {fileID: 1973276799}
+  - {fileID: 86172276}
+  - {fileID: 129190083}
+  - {fileID: 1325497955}
+  - {fileID: 1683398386}
+  - {fileID: 1549977881}
+  - {fileID: 1811046928}
+  - {fileID: 1241483135}
+  - {fileID: 926849103}
+  - {fileID: 2108589136}
+  - {fileID: 510400489}
+  - {fileID: 814904719}
+  - {fileID: 630026196}
+  - {fileID: 119097616}
+  - {fileID: 726580206}
+  - {fileID: 1395983530}
+  - {fileID: 554227160}
+  - {fileID: 1023630322}
+  - {fileID: 1208077293}
+  - {fileID: 797318947}
+--- !u!114 &1230486010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 0
+  ColorBoostEffect: {fileID: 1230486011}
+  ColorSchemeProvider: {fileID: 1492918466}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 6}
+  - {x: 2, y: 7}
+  lightEntries:
+  - {fileID: 1567488}
+  - {fileID: 997294501}
+  - {fileID: 1603626359}
+  - {fileID: 1509564528}
+  - {fileID: 2041069370}
+  - {fileID: 232956780}
+  - {fileID: 165293157}
+  - {fileID: 1213396658}
+--- !u!114 &1230486011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ColorBoostEffect
+  Atsc: {fileID: 0}
+  ID: 5
+  ColorSchemeProvider: {fileID: 1492918466}
+  Boost: 0
+--- !u!114 &1230486012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230486004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicEventEffectManager
+  effectEntries:
+  - Type: 5
+    Manager: {fileID: 1230486011}
+  - Type: 0
+    Manager: {fileID: 1230486010}
+  - Type: 1
+    Manager: {fileID: 1230486009}
+  - Type: 2
+    Manager: {fileID: 1230486008}
+  - Type: 3
+    Manager: {fileID: 1230486007}
+  - Type: 4
+    Manager: {fileID: 1230486006}
+  - Type: 9
+    Manager: {fileID: 165987943}
+  - Type: 8
+    Manager: {fileID: 165987940}
+  - Type: 12
+    Manager: {fileID: 353684232}
+  - Type: 13
+    Manager: {fileID: 1307924470}
+  - Type: 12
+    Manager: {fileID: 908353908}
+  - Type: 13
+    Manager: {fileID: 908353908}
+  - Type: 12
+    Manager: {fileID: 459810345}
+  - Type: 13
+    Manager: {fileID: 459810345}
+  - Type: 12
+    Manager: {fileID: 310282372}
+  - Type: 13
+    Manager: {fileID: 310282372}
+  - Type: 12
+    Manager: {fileID: 848003227}
+  - Type: 13
+    Manager: {fileID: 848003227}
+  - Type: 12
+    Manager: {fileID: 1815529037}
+  - Type: 13
+    Manager: {fileID: 1815529037}
+  - Type: 12
+    Manager: {fileID: 1599032298}
+  - Type: 13
+    Manager: {fileID: 1599032298}
+  - Type: 12
+    Manager: {fileID: 1264362308}
+  - Type: 13
+    Manager: {fileID: 1264362308}
 --- !u!1 &1240030279
 GameObject:
   m_ObjectHideFlags: 0
@@ -26363,6 +26947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -240816
 --- !u!114 &1240030285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26561,6 +27146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242446
 --- !u!114 &1241483137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26696,6 +27282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241124
 --- !u!114 &1248870257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26771,6 +27358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6)
+  NativeTransformInstanceId: 257952
 --- !u!114 &1264362307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26856,6 +27444,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242264
 --- !u!4 &1267192048
 Transform:
   m_ObjectHideFlags: 0
@@ -26922,6 +27511,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[24]ConstructionGlowLine (15)
+  NativeTransformInstanceId: 257716
 --- !u!114 &1274282749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27180,6 +27770,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241360
+--- !u!1 &1279979926
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1279979927}
+  - component: {fileID: 1279979928}
+  m_Layer: 0
+  m_Name: FloatFxGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1279979927
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279979926}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1492918463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1279979928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279979926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
+  effectEntries: []
 --- !u!1 &1290355526
 GameObject:
   m_ObjectHideFlags: 0
@@ -27285,6 +27921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -240886
 --- !u!114 &1290355532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27415,6 +28052,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -240940
 --- !u!1 &1295152263
 GameObject:
   m_ObjectHideFlags: 0
@@ -27519,6 +28157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242620
 --- !u!1 &1307924465
 GameObject:
   m_ObjectHideFlags: 0
@@ -27551,6 +28190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[2]LightWrapper1
+  NativeTransformInstanceId: 258002
 --- !u!4 &1307924468
 Transform:
   m_ObjectHideFlags: 0
@@ -27771,6 +28411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242306
 --- !u!114 &1325497957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27848,6 +28489,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms.[0]Spectrogram.[0]Spectrogram0
+  NativeTransformInstanceId: 257974
 --- !u!23 &1325900348
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27937,6 +28579,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[10]TrackConstruction
+  NativeTransformInstanceId: 257772
 --- !u!23 &1334573186
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28114,6 +28757,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257882
 --- !u!114 &1340082048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28187,6 +28831,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242334
 --- !u!4 &1348048594
 Transform:
   m_ObjectHideFlags: 0
@@ -28253,6 +28898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[36]NeonTube (1)
+  NativeTransformInstanceId: 257986
 --- !u!114 &1362343363
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28538,6 +29184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241936
 --- !u!1 &1365558396
 GameObject:
   m_ObjectHideFlags: 0
@@ -28586,6 +29233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257868
 --- !u!114 &1365558402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28788,6 +29436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241746
 --- !u!114 &1367101445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28990,6 +29639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -240808
 --- !u!114 &1368411252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29248,6 +29898,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241500
+--- !u!1 &1376400482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376400483}
+  - component: {fileID: 1376400484}
+  m_Layer: 0
+  m_Name: LightColorGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1376400483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376400482}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1492918463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1376400484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376400482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
+  effectEntries: []
 --- !u!1 &1381839623
 GameObject:
   m_ObjectHideFlags: 0
@@ -29353,6 +30049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241796
 --- !u!114 &1381839629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29510,6 +30207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242216
 --- !u!1 &1395983527
 GameObject:
   m_ObjectHideFlags: 0
@@ -29682,6 +30380,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242726
 --- !u!114 &1395983532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29763,6 +30462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[4]PlayersPlace
+  NativeTransformInstanceId: 257812
 --- !u!65 &1400888945
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29832,6 +30532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -240878
 --- !u!114 &1407925197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30033,6 +30734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241984
 --- !u!4 &1409807089
 Transform:
   m_ObjectHideFlags: 0
@@ -30099,6 +30801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241438
 --- !u!114 &1439890980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30301,6 +31004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257920
 --- !u!114 &1457117018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30560,6 +31264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241236
 --- !u!114 &1457443789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30634,6 +31339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241858
 --- !u!114 &1460067105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30893,6 +31599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241516
 --- !u!114 &1473137124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30968,6 +31675,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241564
 --- !u!114 &1475116282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31018,6 +31726,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment
+  NativeTransformInstanceId: 257762
 --- !u!4 &1492918463
 Transform:
   m_ObjectHideFlags: 0
@@ -31063,12 +31772,12 @@ Transform:
   - {fileID: 382829566}
   - {fileID: 1499469226}
   - {fileID: 997294496}
-  - {fileID: 1669451574}
-  - {fileID: 594970807}
-  - {fileID: 1493823822}
-  - {fileID: 253191251}
-  - {fileID: 1498623114}
-  - {fileID: 511483694}
+  - {fileID: 1051117400}
+  - {fileID: 1230486005}
+  - {fileID: 1376400483}
+  - {fileID: 514889111}
+  - {fileID: 2056754313}
+  - {fileID: 1279979927}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1492918464
@@ -31084,13 +31793,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::EnvironmentDescriptor
   ID: PanicEnvironment
-  BasicEventEffectManager: {fileID: 1669451581}
-  LightColorGroupEffectManager: {fileID: 594970808}
-  LightRotationGroupEffectManager: {fileID: 253191252}
-  LightTranslationGroupEffectManager: {fileID: 1498623115}
-  FloatFxGroupEffectManager: {fileID: 511483695}
+  BasicEventEffectManager: {fileID: 1230486012}
+  LightColorGroupEffectManager: {fileID: 1376400484}
+  LightRotationGroupEffectManager: {fileID: 514889112}
+  LightTranslationGroupEffectManager: {fileID: 2056754314}
+  FloatFxGroupEffectManager: {fileID: 1279979928}
   ColorSchemeProvider: {fileID: 1492918466}
   SpectrogramDataProvider: {fileID: 1492918465}
+  FakeMirrorSettings: {fileID: 1051117401}
   SizeData:
     FloorType: 0
     CeilingType: 0
@@ -31101,6 +31811,7 @@ MonoBehaviour:
     StartY: -300
     Attenuation: 0.002
     AutoExposureLimit: 1000
+    NoteSpawnIntensity: 1
     LegacyAutoExposure: 0
     defaultsCaptured: 1
     defaultOffset: 0
@@ -31108,6 +31819,7 @@ MonoBehaviour:
     defaultStartY: -300
     defaultAttenuation: 0.002
     defaultAutoExposureLimit: 1000
+    defaultNoteSpawnIntensity: 1
     defaultLegacyAutoExposure: 0
   ChromaIDMarkers:
   - {fileID: 51801540}
@@ -31313,6 +32025,7 @@ MonoBehaviour:
   - {fileID: 382829563}
   - {fileID: 1499469224}
   - {fileID: 997294489}
+  - {fileID: 1051117402}
   - {fileID: 1568575743}
   - {fileID: 503913231}
   - {fileID: 2020012822}
@@ -31397,6 +32110,344 @@ MonoBehaviour:
   - {fileID: 1868543739}
   - {fileID: 797318948}
   - {fileID: 2025377993}
+  NativeSiblingCounts:
+  - ParentId: GameCore.
+    ChildCount: 31
+  - ParentId: GameCore.[10]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[10]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[10]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[11]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[11]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[11]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[12]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[12]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[12]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[13]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[13]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[13]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[14]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[14]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[14]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[15]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[15]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[15]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[16]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[16]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[16]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[17]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[17]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[17]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[18]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[18]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[18]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[19]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[19]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[19]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[1]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[1]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[1]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[20]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[20]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[20]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[21]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[21]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[21]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[22]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[22]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[22]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[23]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[23]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[23]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[24]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[24]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[24]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[25]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[25]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[25]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[26]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[26]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[26]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[27]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[27]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[27]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[28]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[28]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[28]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[29]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[29]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[29]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[2]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[2]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[2]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[30]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[30]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[30]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[3]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[3]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[3]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[4]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[4]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[4]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[5]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[5]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[5]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[6]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[6]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[6]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[7]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[7]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[7]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[8]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[8]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[8]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[9]Panels4TrackLaneRing(Clone).
+    ChildCount: 3
+  - ParentId: GameCore.[9]Panels4TrackLaneRing(Clone).[1]GlowLine.
+    ChildCount: 2
+  - ParentId: GameCore.[9]Panels4TrackLaneRing(Clone).[2]GlowLine.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.
+    ChildCount: 42
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.
+    ChildCount: 3
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[0]EnergyPanel.
+    ChildCount: 7
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[0]EnergyPanel.[4]EnergyBarWrapper.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[0]EnergyPanel.[5]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[1]LeftPanel.
+    ChildCount: 4
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[1]LeftPanel.[2]ComboPanel.
+    ChildCount: 4
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[1]LeftPanel.[2]ComboPanel.[1]ComboCanvas.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[1]LeftPanel.[3]ScoreCanvas.
+    ChildCount: 3
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.
+    ChildCount: 5
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.
+    ChildCount: 6
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[3]TextOverlayPanelOutline1.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[4]TextOverlayPanelOutline0.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[5]TextPanel.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.
+    ChildCount: 3
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[1]Slider.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[1]Slider.[1]Handle
+      Slide Area.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.
+    ChildCount: 3
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.[0]Progress.
+    ChildCount: 3
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.[2]Duration.
+    ChildCount: 3
+  - ParentId: PanicEnvironment.[0]Environment.[12]BasicGameHUD.[2]RightPanel.[4]RecordingPanel.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[13]Spectrograms.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[13]Spectrograms.[0]Spectrogram.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[13]Spectrograms.[1]Spectrogram.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[18]CoreLighting.
+    ChildCount: 6
+  - ParentId: PanicEnvironment.[0]Environment.[18]CoreLighting.[1]LightWrapper0.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[18]CoreLighting.[2]LightWrapper1.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[19]ConstructionGlowLine (4).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[20]ConstructionGlowLine (5).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[21]ConstructionGlowLine (6).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[22]ConstructionGlowLine (7).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[23]ConstructionGlowLine (8).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[24]ConstructionGlowLine (15).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[0]BaseL.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[1]BaseR.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[34]RotatingLasersPair (6).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[35]NeonTube.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[36]NeonTube (1).
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[3]BackColumns.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[3]BackColumns.[0]BackColumnNeon.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[3]BackColumns.[1]BackColumnNeon.
+    ChildCount: 2
+  - ParentId: PanicEnvironment.[0]Environment.[4]PlayersPlace.
+    ChildCount: 7
+  - ParentId: PanicEnvironment.[0]Environment.[4]PlayersPlace.[4]SaberBurnMarksParticles.
+    ChildCount: 1
+  - ParentId: PanicEnvironment.[0]Environment.[9]TrackMirror.
+    ChildCount: 1
 --- !u!114 &1492918465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31436,98 +32487,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::BakedLightDataLoader
   LightmapData: {fileID: 0}
---- !u!1 &1493823821
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1493823822}
-  - component: {fileID: 1493823823}
-  m_Layer: 0
-  m_Name: Sink Object
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1493823822
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1493823821}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1492918463}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1493823823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1493823821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a583847fb4c4821ac7375dc8b59c4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightSink
-  Kind: 0
-  Type: 4
-  ID: 3
---- !u!1 &1498623113
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1498623114}
-  - component: {fileID: 1498623115}
-  m_Layer: 0
-  m_Name: LightTranslationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1498623114
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498623113}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1492918463}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1498623115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1498623113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
-  effectEntries: []
 --- !u!1 &1499469223
 GameObject:
   m_ObjectHideFlags: 0
@@ -31559,6 +32518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[38]BakedReflectionProbe
+  NativeTransformInstanceId: 257984
 --- !u!114 &1499469225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31575,7 +32535,8 @@ MonoBehaviour:
   DownsampleByHalfCount: 1
   Size: {x: 200, y: 200, z: 200}
   Offset: {x: 0, y: 0, z: 0}
-  ReflectionProbeData: {fileID: 0}
+  ReflectionProbeData: {fileID: 11400000, guid: 067d40e3bcd6407fb350bbaf7d02cc22,
+    type: 2}
 --- !u!4 &1499469226
 Transform:
   m_ObjectHideFlags: 0
@@ -31639,6 +32600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241466
 --- !u!114 &1504266724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31924,6 +32886,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242664
 --- !u!1 &1509564514
 GameObject:
   m_ObjectHideFlags: 0
@@ -31961,6 +32924,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[5]DirectionalLight
+  NativeTransformInstanceId: 257976
 --- !u!4 &1509564517
 Transform:
   m_ObjectHideFlags: 0
@@ -32145,6 +33109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241634
 --- !u!114 &1519678975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32193,6 +33158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[7]BottomCones
+  NativeTransformInstanceId: 257732
 --- !u!4 &1538561904
 Transform:
   m_ObjectHideFlags: 0
@@ -32313,6 +33279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[20]ConstructionGlowLine (5)
+  NativeTransformInstanceId: 257710
 --- !u!114 &1542539065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32515,6 +33482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257840
 --- !u!114 &1548705211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32841,6 +33809,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242376
 --- !u!114 &1549977883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33002,6 +33971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242006
 --- !u!1 &1557691511
 GameObject:
   m_ObjectHideFlags: 0
@@ -33107,6 +34077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257916
 --- !u!114 &1557691517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33180,6 +34151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms.[1]Spectrogram
+  NativeTransformInstanceId: 257902
 --- !u!1 &1568575741
 GameObject:
   m_ObjectHideFlags: 0
@@ -33227,6 +34199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241914
 --- !u!4 &1568575744
 Transform:
   m_ObjectHideFlags: 0
@@ -33376,6 +34349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242034
 --- !u!1 &1572261975
 GameObject:
   m_ObjectHideFlags: 0
@@ -33423,6 +34397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms.[0]Spectrogram.[1]Spectrogram1
+  NativeTransformInstanceId: 257824
 --- !u!23 &1572261978
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -33527,6 +34502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242194
 --- !u!4 &1572827551
 Transform:
   m_ObjectHideFlags: 0
@@ -33650,6 +34626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241544
 --- !u!114 &1577240384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33725,6 +34702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241214
 --- !u!114 &1578949719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33790,6 +34768,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241284
 --- !u!114 &1579012733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33854,6 +34833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241256
 --- !u!114 &1581420922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34056,6 +35036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241018
 --- !u!114 &1589998436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34258,6 +35239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241368
 --- !u!114 &1597191622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34461,6 +35443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5)
+  NativeTransformInstanceId: 257954
 --- !u!114 &1599032297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34547,6 +35530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257838
 --- !u!114 &1603281347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34753,6 +35737,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[4]DirectionalLight
+  NativeTransformInstanceId: 257982
 --- !u!114 &1603626353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34978,6 +35963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257914
 --- !u!114 &1623788521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35051,6 +36037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms.[0]Spectrogram
+  NativeTransformInstanceId: 257906
 --- !u!1 &1642318276
 GameObject:
   m_ObjectHideFlags: 0
@@ -35156,6 +36143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257880
 --- !u!114 &1642318282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35214,6 +36202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[8]TopCones
+  NativeTransformInstanceId: 257720
 --- !u!4 &1660203598
 Transform:
   m_ObjectHideFlags: 0
@@ -35392,6 +36381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[9]TrackMirror
+  NativeTransformInstanceId: 257754
 --- !u!114 &1664449616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35440,6 +36430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[4]PlayersPlace.[6]Collider
+  NativeTransformInstanceId: 258000
 --- !u!4 &1669306433
 Transform:
   m_ObjectHideFlags: 0
@@ -35476,431 +36467,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3, y: 0.2, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1669451573
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1669451574}
-  - component: {fileID: 1669451581}
-  - component: {fileID: 1669451580}
-  - component: {fileID: 1669451579}
-  - component: {fileID: 1669451578}
-  - component: {fileID: 1669451577}
-  - component: {fileID: 1669451576}
-  - component: {fileID: 1669451575}
-  m_Layer: 0
-  m_Name: BasicEventEffectController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1669451574
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1492918463}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1669451575
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 4
-  ColorBoostEffect: {fileID: 1669451580}
-  ColorSchemeProvider: {fileID: 1492918466}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 15}
-  - {x: 2, y: 11}
-  - {x: 3, y: 1}
-  - {x: 4, y: 2}
-  - {x: 5, y: 13}
-  - {x: 6, y: 16}
-  - {x: 7, y: 6}
-  - {x: 8, y: 8}
-  lightEntries:
-  - {fileID: 772331972}
-  - {fileID: 1152852054}
-  - {fileID: 1362343363}
-  - {fileID: 1493823823}
-  - {fileID: 1567484}
-  - {fileID: 997294497}
-  - {fileID: 19374436}
-  - {fileID: 1603626355}
-  - {fileID: 731735860}
-  - {fileID: 1509564524}
-  - {fileID: 2041069366}
-  - {fileID: 1816250066}
-  - {fileID: 232956776}
-  - {fileID: 297213376}
-  - {fileID: 1696531943}
-  - {fileID: 610154545}
-  - {fileID: 1274282749}
---- !u!114 &1669451576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 3
-  ColorBoostEffect: {fileID: 1669451580}
-  ColorSchemeProvider: {fileID: 1492918466}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 3}
-  - {x: 2, y: 2}
-  - {x: 3, y: 5}
-  - {x: 4, y: 4}
-  - {x: 5, y: 6}
-  - {x: 6, y: 7}
-  - {x: 7, y: 8}
-  lightEntries:
-  - {fileID: 1567485}
-  - {fileID: 997294498}
-  - {fileID: 53390275}
-  - {fileID: 1109981012}
-  - {fileID: 1710944660}
-  - {fileID: 1548705211}
-  - {fileID: 1775650758}
-  - {fileID: 1603281347}
-  - {fileID: 1457117018}
-  - {fileID: 1603626356}
-  - {fileID: 1509564525}
-  - {fileID: 2041069367}
-  - {fileID: 232956777}
---- !u!114 &1669451577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 2
-  ColorBoostEffect: {fileID: 1669451580}
-  ColorSchemeProvider: {fileID: 1492918466}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 2}
-  - {x: 2, y: 3}
-  - {x: 3, y: 5}
-  - {x: 4, y: 4}
-  - {x: 5, y: 6}
-  - {x: 6, y: 7}
-  - {x: 7, y: 8}
-  lightEntries:
-  - {fileID: 1567486}
-  - {fileID: 997294499}
-  - {fileID: 1365558402}
-  - {fileID: 980045683}
-  - {fileID: 182301510}
-  - {fileID: 1144485043}
-  - {fileID: 1945035289}
-  - {fileID: 667971391}
-  - {fileID: 1776565734}
-  - {fileID: 1603626357}
-  - {fileID: 1509564526}
-  - {fileID: 2041069368}
-  - {fileID: 232956778}
---- !u!114 &1669451578
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 1
-  ColorBoostEffect: {fileID: 1669451580}
-  ColorSchemeProvider: {fileID: 1492918466}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 8}
-  - {x: 2, y: 9}
-  - {x: 3, y: 10}
-  - {x: 4, y: 11}
-  - {x: 5, y: 12}
-  - {x: 6, y: 13}
-  - {x: 7, y: 14}
-  - {x: 8, y: 15}
-  - {x: 9, y: 16}
-  - {x: 10, y: 17}
-  - {x: 11, y: 18}
-  - {x: 12, y: 19}
-  - {x: 13, y: 20}
-  - {x: 14, y: 21}
-  - {x: 15, y: 22}
-  - {x: 16, y: 23}
-  - {x: 17, y: 24}
-  - {x: 18, y: 25}
-  - {x: 19, y: 26}
-  - {x: 20, y: 27}
-  - {x: 21, y: 28}
-  - {x: 22, y: 29}
-  - {x: 23, y: 30}
-  - {x: 24, y: 31}
-  - {x: 25, y: 32}
-  - {x: 26, y: 33}
-  - {x: 27, y: 34}
-  - {x: 28, y: 35}
-  - {x: 29, y: 36}
-  - {x: 30, y: 37}
-  - {x: 31, y: 38}
-  - {x: 32, y: 39}
-  - {x: 33, y: 40}
-  - {x: 34, y: 41}
-  - {x: 35, y: 42}
-  - {x: 36, y: 43}
-  - {x: 37, y: 44}
-  - {x: 38, y: 45}
-  - {x: 39, y: 46}
-  - {x: 40, y: 47}
-  - {x: 41, y: 48}
-  - {x: 42, y: 49}
-  - {x: 43, y: 50}
-  - {x: 44, y: 51}
-  - {x: 45, y: 52}
-  - {x: 46, y: 53}
-  - {x: 47, y: 54}
-  - {x: 48, y: 55}
-  - {x: 49, y: 56}
-  - {x: 50, y: 57}
-  - {x: 51, y: 58}
-  - {x: 52, y: 59}
-  - {x: 53, y: 60}
-  - {x: 54, y: 61}
-  - {x: 55, y: 62}
-  - {x: 56, y: 63}
-  - {x: 57, y: 64}
-  - {x: 58, y: 65}
-  - {x: 59, y: 66}
-  - {x: 60, y: 67}
-  - {x: 61, y: 6}
-  - {x: 62, y: 7}
-  lightEntries:
-  - {fileID: 1567487}
-  - {fileID: 997294500}
-  - {fileID: 1603626358}
-  - {fileID: 1509564527}
-  - {fileID: 2041069369}
-  - {fileID: 232956779}
-  - {fileID: 2062599764}
-  - {fileID: 1542539065}
-  - {fileID: 1368411252}
-  - {fileID: 2064381503}
-  - {fileID: 1407925197}
-  - {fileID: 1168370285}
-  - {fileID: 327554970}
-  - {fileID: 950592354}
-  - {fileID: 1589998436}
-  - {fileID: 1987394275}
-  - {fileID: 529939338}
-  - {fileID: 746813332}
-  - {fileID: 842994737}
-  - {fileID: 394132004}
-  - {fileID: 2100536128}
-  - {fileID: 1581420922}
-  - {fileID: 1055518086}
-  - {fileID: 879541717}
-  - {fileID: 1597191622}
-  - {fileID: 238133005}
-  - {fileID: 1439890980}
-  - {fileID: 1504266724}
-  - {fileID: 1856538864}
-  - {fileID: 433153626}
-  - {fileID: 986079338}
-  - {fileID: 276166680}
-  - {fileID: 127906814}
-  - {fileID: 654141937}
-  - {fileID: 480912582}
-  - {fileID: 1367101445}
-  - {fileID: 1013126321}
-  - {fileID: 365011846}
-  - {fileID: 1460067105}
-  - {fileID: 197188933}
-  - {fileID: 2020012821}
-  - {fileID: 1861842073}
-  - {fileID: 927583991}
-  - {fileID: 1885009767}
-  - {fileID: 29721622}
-  - {fileID: 1180139443}
-  - {fileID: 776489584}
-  - {fileID: 637857707}
-  - {fileID: 1973276799}
-  - {fileID: 86172276}
-  - {fileID: 129190083}
-  - {fileID: 1325497955}
-  - {fileID: 1683398386}
-  - {fileID: 1549977881}
-  - {fileID: 1811046928}
-  - {fileID: 1241483135}
-  - {fileID: 926849103}
-  - {fileID: 2108589136}
-  - {fileID: 510400489}
-  - {fileID: 814904719}
-  - {fileID: 630026196}
-  - {fileID: 119097616}
-  - {fileID: 726580206}
-  - {fileID: 1395983530}
-  - {fileID: 554227160}
-  - {fileID: 1023630322}
-  - {fileID: 1208077293}
-  - {fileID: 797318947}
---- !u!114 &1669451579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 0
-  ColorBoostEffect: {fileID: 1669451580}
-  ColorSchemeProvider: {fileID: 1492918466}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 6}
-  - {x: 2, y: 7}
-  lightEntries:
-  - {fileID: 1567488}
-  - {fileID: 997294501}
-  - {fileID: 1603626359}
-  - {fileID: 1509564528}
-  - {fileID: 2041069370}
-  - {fileID: 232956780}
-  - {fileID: 165293157}
-  - {fileID: 1213396658}
---- !u!114 &1669451580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ColorBoostEffect
-  Atsc: {fileID: 0}
-  ID: 5
-  ColorSchemeProvider: {fileID: 1492918466}
-  Boost: 0
---- !u!114 &1669451581
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669451573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicEventEffectManager
-  effectEntries:
-  - Type: 5
-    Manager: {fileID: 1669451580}
-  - Type: 0
-    Manager: {fileID: 1669451579}
-  - Type: 1
-    Manager: {fileID: 1669451578}
-  - Type: 2
-    Manager: {fileID: 1669451577}
-  - Type: 3
-    Manager: {fileID: 1669451576}
-  - Type: 4
-    Manager: {fileID: 1669451575}
-  - Type: 9
-    Manager: {fileID: 165987943}
-  - Type: 8
-    Manager: {fileID: 165987940}
-  - Type: 12
-    Manager: {fileID: 353684232}
-  - Type: 13
-    Manager: {fileID: 1307924470}
-  - Type: 12
-    Manager: {fileID: 908353908}
-  - Type: 13
-    Manager: {fileID: 908353908}
-  - Type: 12
-    Manager: {fileID: 459810345}
-  - Type: 13
-    Manager: {fileID: 459810345}
-  - Type: 12
-    Manager: {fileID: 310282372}
-  - Type: 13
-    Manager: {fileID: 310282372}
-  - Type: 12
-    Manager: {fileID: 848003227}
-  - Type: 13
-    Manager: {fileID: 848003227}
-  - Type: 12
-    Manager: {fileID: 1815529037}
-  - Type: 13
-    Manager: {fileID: 1815529037}
-  - Type: 12
-    Manager: {fileID: 1599032298}
-  - Type: 13
-    Manager: {fileID: 1599032298}
-  - Type: 12
-    Manager: {fileID: 1264362308}
-  - Type: 13
-    Manager: {fileID: 1264362308}
 --- !u!1 &1683398383
 GameObject:
   m_ObjectHideFlags: 0
@@ -36073,6 +36639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242348
 --- !u!114 &1683398388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36150,6 +36717,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[27]Light (5)
+  NativeTransformInstanceId: 257748
 --- !u!114 &1696531943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36409,6 +36977,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257886
 --- !u!114 &1697606767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36540,6 +37109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -240984
 --- !u!114 &1705128088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36670,6 +37240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242410
 --- !u!1 &1710944655
 GameObject:
   m_ObjectHideFlags: 0
@@ -36718,6 +37289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[31]RotatingLasersPair (3).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257848
 --- !u!114 &1710944660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36976,6 +37548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241080
 --- !u!1 &1737626631
 GameObject:
   m_ObjectHideFlags: 0
@@ -37081,6 +37654,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[3]BackColumns.[1]BackColumnNeon.[0]BoxLight
+  NativeTransformInstanceId: 257814
 --- !u!114 &1737626637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37156,6 +37730,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241844
 --- !u!114 &1749854012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37277,6 +37852,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257878
 --- !u!114 &1758170372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37407,6 +37983,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241010
 --- !u!1 &1767993905
 GameObject:
   m_ObjectHideFlags: 0
@@ -37454,6 +38031,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -242754
 --- !u!4 &1767993908
 Transform:
   m_ObjectHideFlags: 0
@@ -37505,6 +38083,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[35]NeonTube.[1]BoxLight
+  NativeTransformInstanceId: 257994
 --- !u!23 &1771440060
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37651,6 +38230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 257842
 --- !u!114 &1775650758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37853,6 +38433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[28]RotatingLasersPair.[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257924
 --- !u!114 &1776565734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38056,6 +38637,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]Panels4TrackLaneRing(Clone)
+  NativeTransformInstanceId: -241354
 --- !u!114 &1789003803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38118,6 +38700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[33]RotatingLasersPair (5).[1]BaseR
+  NativeTransformInstanceId: 257962
 --- !u!1 &1811046925
 GameObject:
   m_ObjectHideFlags: 0
@@ -38290,6 +38873,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242418
 --- !u!114 &1811046930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38369,6 +38953,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[32]RotatingLasersPair (4)
+  NativeTransformInstanceId: 257948
 --- !u!114 &1815529036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38439,6 +39024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[6]Window
+  NativeTransformInstanceId: 257756
 --- !u!4 &1816250064
 Transform:
   m_ObjectHideFlags: 0
@@ -38504,7 +39090,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1d6da6887572461c9f03029a525f1f40, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.24470586, g: 0.87788224, b: 1.3, a: 0}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -38584,6 +39170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[1]BaseR
+  NativeTransformInstanceId: 257960
 --- !u!1 &1841394257
 GameObject:
   m_ObjectHideFlags: 0
@@ -38689,6 +39276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[23]ConstructionGlowLine (8).[0]BoxLight
+  NativeTransformInstanceId: 257744
 --- !u!114 &1841394263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38747,6 +39335,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[13]Spectrograms.[1]Spectrogram.[1]Spectrogram1
+  NativeTransformInstanceId: 257822
 --- !u!4 &1850298960
 Transform:
   m_ObjectHideFlags: 0
@@ -38950,6 +39539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242566
 --- !u!1 &1855045770
 GameObject:
   m_ObjectHideFlags: 0
@@ -39055,6 +39645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257884
 --- !u!114 &1855045776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39129,6 +39720,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241508
 --- !u!114 &1856538864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39455,6 +40047,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241956
 --- !u!114 &1861842075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39616,6 +40209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242846
 --- !u!1 &1869665163
 GameObject:
   m_ObjectHideFlags: 0
@@ -39721,6 +40315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -240914
 --- !u!114 &1869665169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39919,6 +40514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242026
 --- !u!114 &1885009769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39995,6 +40591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[0]LightManager
+  NativeTransformInstanceId: 258006
 --- !u!114 &1901721689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40138,6 +40735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242286
 --- !u!1 &1945035283
 GameObject:
   m_ObjectHideFlags: 0
@@ -40186,6 +40784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[30]RotatingLasersPair (2).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 257866
 --- !u!114 &1945035289
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40445,6 +41044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241614
 --- !u!114 &1948410162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40576,6 +41176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241866
 --- !u!114 &1957271163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40774,6 +41375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -242208
 --- !u!114 &1973276801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40935,6 +41537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242426
 --- !u!1 &1987394270
 GameObject:
   m_ObjectHideFlags: 0
@@ -40983,6 +41586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -241046
 --- !u!114 &1987394275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41241,6 +41845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -242830
 --- !u!1 &2000280793
 GameObject:
   m_ObjectHideFlags: 0
@@ -41345,6 +41950,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241570
 --- !u!1 &2006722491
 GameObject:
   m_ObjectHideFlags: 0
@@ -41378,6 +41984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[14]BigSmokePS
+  NativeTransformInstanceId: 257806
 --- !u!199 &2006722493
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -46341,6 +46948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242356
 --- !u!1 &2020012818
 GameObject:
   m_ObjectHideFlags: 0
@@ -46513,6 +47121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241928
 --- !u!114 &2020012823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46674,6 +47283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242874
 --- !u!1 &2025648672
 GameObject:
   m_ObjectHideFlags: 0
@@ -46778,6 +47388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241150
 --- !u!1 &2025789831
 GameObject:
   m_ObjectHideFlags: 0
@@ -46811,6 +47422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[36]NeonTube (1).[1]BoxLight
+  NativeTransformInstanceId: 257996
 --- !u!23 &2025789834
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -47014,6 +47626,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]Panels4TrackLaneRing(Clone).[1]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241656
 --- !u!114 &2030395668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47092,6 +47705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[18]CoreLighting.[2]LightWrapper1.[0]DirectionalLight
+  NativeTransformInstanceId: 257760
 --- !u!114 &2041069364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47317,6 +47931,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[22]ConstructionGlowLine (7).[0]BoxLight
+  NativeTransformInstanceId: 257740
 --- !u!114 &2045621873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47447,6 +48062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]Panels4TrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -241990
 --- !u!1 &2050965175
 GameObject:
   m_ObjectHideFlags: 0
@@ -47552,6 +48168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[3]BackColumns.[0]BackColumnNeon.[0]BoxLight
+  NativeTransformInstanceId: 257802
 --- !u!114 &2050965181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47578,6 +48195,51 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
+--- !u!1 &2056754312
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2056754313}
+  - component: {fileID: 2056754314}
+  m_Layer: 0
+  m_Name: LightTranslationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2056754313
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056754312}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1492918463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2056754314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056754312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
+  effectEntries: []
 --- !u!1 &2062599759
 GameObject:
   m_ObjectHideFlags: 0
@@ -47626,6 +48288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[19]ConstructionGlowLine (4)
+  NativeTransformInstanceId: 257746
 --- !u!114 &2062599764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47828,6 +48491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -240836
 --- !u!114 &2064381503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48113,6 +48777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242804
 --- !u!1 &2073894995
 GameObject:
   m_ObjectHideFlags: 0
@@ -48159,6 +48824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[1]BaseR
+  NativeTransformInstanceId: 257968
 --- !u!1 &2074864009
 GameObject:
   m_ObjectHideFlags: 0
@@ -48264,6 +48930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[29]RotatingLasersPair (1).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 257896
 --- !u!114 &2074864015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48338,6 +49005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]Panels4TrackLaneRing(Clone).[1]GlowLine
+  NativeTransformInstanceId: -241228
 --- !u!114 &2100536128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48664,6 +49332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]Panels4TrackLaneRing(Clone).[2]GlowLine
+  NativeTransformInstanceId: -242516
 --- !u!114 &2108589138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48799,6 +49468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -241194
 --- !u!114 &2116170135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48931,6 +49601,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[4]PlayersPlace.[3]RectangleFakeGlow
+  NativeTransformInstanceId: 257932
 --- !u!114 &2124070441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48944,10 +49615,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::RectangleFakeGlowLightController
   Kind: 0
-  Type: 0
-  ID: 0
-  MpbController: {fileID: 0}
-  MinAlpha: 0
+  Type: 4
+  ID: 3
+  MpbController: {fileID: 2124070442}
+  MinAlpha: 1
   AlphaMultiplier: 1
   Size: {x: 2.99, y: 1.99}
   EdgeSize: 0.3
@@ -49096,6 +49767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]Panels4TrackLaneRing(Clone).[2]GlowLine.[0]BoxLight
+  NativeTransformInstanceId: -242594
 --- !u!1 &2126789482
 GameObject:
   m_ObjectHideFlags: 0
@@ -49201,6 +49873,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: PanicEnvironment.[0]Environment.[20]ConstructionGlowLine (5).[0]BoxLight
+  NativeTransformInstanceId: 257738
 --- !u!114 &2126789488
 MonoBehaviour:
   m_ObjectHideFlags: 0

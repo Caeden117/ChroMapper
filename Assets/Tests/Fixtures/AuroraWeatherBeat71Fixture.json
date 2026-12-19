@@ -1,0 +1,94 @@
+{
+  "_version": "2.2.0",
+  "_notes": [],
+  "_obstacles": [
+    {
+      "_time": 0,
+      "_lineIndex": 0,
+      "_type": 0,
+      "_duration": 5000,
+      "_width": 0,
+      "_customData": {
+        "_noteJumpStartBeatOffset": 15,
+        "_noteJumpMovementSpeed": 8,
+        "_interactable": false,
+        "_position": [
+          0,
+          0
+        ],
+        "_scale": [
+          600,
+          0.4,
+          1600
+        ],
+        "_animation": {
+          "_definitePosition": [
+            [
+              -300,
+              -1,
+              -300,
+              0
+            ],
+            [
+              -300,
+              -1,
+              -300,
+              1
+            ]
+          ]
+        },
+        "_color": [
+          0,
+          0,
+          0.4,
+          10
+        ],
+        "_disableNoteGravity": false
+      }
+    }
+  ],
+  "_events": [
+    {
+      "_time": 70.266,
+      "_type": 10,
+      "_value": 5,
+      "_floatValue": 1,
+      "_customData": {
+        "_color": [
+          0.886,
+          0.137,
+          0.29,
+          3
+        ]
+      }
+    },
+    {
+      "_time": 70.266,
+      "_type": 11,
+      "_value": 5,
+      "_floatValue": 1,
+      "_customData": {
+        "_color": [
+          0.886,
+          0.137,
+          0.29,
+          3
+        ]
+      }
+    }
+  ],
+  "_customData": {
+    "_environment": [
+      {
+        "_id": "^.*\\[\\d\\].*Clouds.*$",
+        "_lookupMethod": "Regex",
+        "_position": [
+          0,
+          -40,
+          0
+        ]
+      }
+    ],
+    "_customEvents": []
+  }
+}

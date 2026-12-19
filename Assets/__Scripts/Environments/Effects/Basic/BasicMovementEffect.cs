@@ -15,6 +15,8 @@ public interface IBpmTimingEffect
 // us resume from the last unaffected node after any edit.
 public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IBpmTimingEffect where TState : BasicMovementStateData
 {
+    internal event Action<float> InvalidatedFrom;
+
     protected BasicEventStateChunksContainer<TState> container;
     private TState startSentinel;
     private TState endSentinel;
@@ -49,6 +51,45 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
         dirty = true;
         appliedState = null;
         appliedNextState = null;
+        InvalidatedFrom?.Invoke(time);
+    }
+
+    private void EnsureSnapshotsUpTo(float targetTime)
+    {
+        if (container == null)
+            return;
+
+        if (dirty || targetTime > computedUpToTime)
+        {
+            var start = dirty ? dirtyFromTime : computedUpToTime;
+            RecomputeTo(start, targetTime);
+        }
+    }
+
+    protected bool TryResolveStateAt(float beat, out TState state)
+    {
+        state = null;
+        if (container == null)
+            return false;
+
+        EnsureSnapshotsUpTo(beat);
+        state = GetNonEndStateAt(beat);
+        if (state != null && !state.SnapshotValid)
+        {
+            RecomputeTo(startSentinel.StartTime, beat);
+            state = GetNonEndStateAt(beat);
+        }
+
+        return state != null;
+    }
+
+    private TState GetNonEndStateAt(float beat)
+    {
+        var (_, _, state) = container.GetStateAt(beat);
+        if (state != null && ReferenceEquals(state, endSentinel))
+            state = container.GetPreviousStateFrom(state);
+
+        return state;
     }
 
     public override void Initialize()
@@ -74,6 +115,7 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
         appliedState = null;
         appliedNextState = null;
         appliedTime = float.MinValue;
+        InvalidatedFrom?.Invoke(float.MinValue);
     }
 
     public override void Refresh()
@@ -121,14 +163,7 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
 
         // Recompute the chain forward from the last dirty point, or continue
         // forward from the last computed node if the playhead has moved past it.
-        if (dirty || currentTime > computedUpToTime)
-        {
-            // Continue from the last computed node during ordinary forward playback.
-            // Restarting at the sentinel made each newly crossed event replay and resize
-            // every earlier snapshot, producing the allocation spikes seen in profiling.
-            var start = dirty ? dirtyFromTime : computedUpToTime;
-            RecomputeTo(start, currentTime);
-        }
+        EnsureSnapshotsUpTo(currentTime);
 
         // Most playback frames remain inside the same event interval. Reuse the resolved
         // nodes instead of performing bucket lookup and successor traversal for every
@@ -223,6 +258,10 @@ public abstract class BasicMovementEffect<TState> : BasicEventEffect<TState>, IB
 
     private void RecomputeTo(float start, float target)
     {
+        // float.MinValue invalidates the entire timeline, while bucket lookup still needs the first real state.
+        if (start < startSentinel.StartTime)
+            start = startSentinel.StartTime;
+
         container.SetStateAt(start);
         var prev = container.CurrentState;
         // If the state at the starting beat has not had its snapshot built yet,

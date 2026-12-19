@@ -1525,6 +1525,26 @@ MonoBehaviour:
     m_Key: map.clipboardjsonsync.tooltip
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Key: graphics.hidenotespawneffect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Key: graphics.hidenotespawneffect.tooltip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Key: map.splitcustomeventsbytrack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Key: map.splitcustomeventsbytrack.tooltip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Key: graphics.applyeventmodelstocustomevents
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

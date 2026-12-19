@@ -292,6 +292,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150912
 --- !u!114 &13238784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371,6 +372,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149138
 --- !u!23 &27637132
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -558,6 +560,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150596
+--- !u!1 &47420710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47420711}
+  - component: {fileID: 47420712}
+  m_Layer: 0
+  m_Name: LightRotationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47420711
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47420710}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508243569}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &47420712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47420710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
+  effectEntries: []
 --- !u!1 &54253319
 GameObject:
   m_ObjectHideFlags: 0
@@ -589,6 +637,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149078
 --- !u!4 &54253322
 Transform:
   m_ObjectHideFlags: 0
@@ -756,6 +805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149488
 --- !u!1 &67762446
 GameObject:
   m_ObjectHideFlags: 0
@@ -862,6 +912,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[3]PlayersPlace.[3]RectangleFakeGlow
+  NativeTransformInstanceId: 227904
 --- !u!114 &67762452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -875,10 +926,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::RectangleFakeGlowLightController
   Kind: 0
-  Type: 0
-  ID: 0
-  MpbController: {fileID: 0}
-  MinAlpha: 0
+  Type: 4
+  ID: 1
+  MpbController: {fileID: 67762453}
+  MinAlpha: 1
   AlphaMultiplier: 1
   Size: {x: 2.99, y: 1.99}
   EdgeSize: 0.3
@@ -1001,6 +1052,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227856
 --- !u!114 &83014176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1200,6 +1252,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149904
 --- !u!114 &88408493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1362,6 +1415,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149894
 --- !u!1 &101884773
 GameObject:
   m_ObjectHideFlags: 0
@@ -1408,6 +1462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[1]BaseR
+  NativeTransformInstanceId: 227770
 --- !u!1 &145106395
 GameObject:
   m_ObjectHideFlags: 0
@@ -1512,6 +1567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[3]PlayersPlace.[2]Construction
+  NativeTransformInstanceId: 227782
 --- !u!1 &151304782
 GameObject:
   m_ObjectHideFlags: 0
@@ -1644,6 +1700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149796
 --- !u!1 &153665808
 GameObject:
   m_ObjectHideFlags: 0
@@ -1675,6 +1732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148686
 --- !u!4 &153665811
 Transform:
   m_ObjectHideFlags: 0
@@ -1754,6 +1812,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms.[1]Spectrogram
+  NativeTransformInstanceId: 227826
 --- !u!1 &161692042
 GameObject:
   m_ObjectHideFlags: 0
@@ -1859,6 +1918,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227850
 --- !u!114 &161692048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1916,6 +1976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148868
 --- !u!4 &170849483
 Transform:
   m_ObjectHideFlags: 0
@@ -1999,6 +2060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting
+  NativeTransformInstanceId: 227944
 --- !u!1 &180262759
 GameObject:
   m_ObjectHideFlags: 0
@@ -2046,6 +2108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148966
 --- !u!4 &180262762
 Transform:
   m_ObjectHideFlags: 0
@@ -2109,6 +2172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148980
 --- !u!4 &185072044
 Transform:
   m_ObjectHideFlags: 0
@@ -2172,6 +2236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150086
 --- !u!4 &185647894
 Transform:
   m_ObjectHideFlags: 0
@@ -2240,6 +2305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[23]FrontLights.[1]NeonTube (1)
+  NativeTransformInstanceId: 227930
 --- !u!114 &189721021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2443,6 +2509,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149148
 --- !u!114 &202165638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2643,6 +2710,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[0]BaseL
+  NativeTransformInstanceId: 227808
 --- !u!1 &205270615
 GameObject:
   m_ObjectHideFlags: 0
@@ -2816,6 +2884,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150128
 --- !u!114 &205270620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2897,6 +2966,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[3]PlayersPlace
+  NativeTransformInstanceId: 227814
 --- !u!65 &218933524
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3091,6 +3161,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150310
 --- !u!114 &219653997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3294,6 +3365,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150660
 --- !u!114 &222633355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3496,6 +3568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150352
 --- !u!114 &223693681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3573,6 +3646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148720
 --- !u!23 &227011367
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3677,6 +3751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148952
 --- !u!4 &238712159
 Transform:
   m_ObjectHideFlags: 0
@@ -3825,6 +3900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149292
 --- !u!1 &241470491
 GameObject:
   m_ObjectHideFlags: 0
@@ -3862,6 +3938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[3]DirectionalLight
+  NativeTransformInstanceId: 227946
 --- !u!4 &241470500
 Transform:
   m_ObjectHideFlags: 0
@@ -4011,6 +4088,7 @@ GameObject:
   - component: {fileID: 255283905}
   - component: {fileID: 255283904}
   - component: {fileID: 255283908}
+  - component: {fileID: 255283909}
   m_Layer: 0
   m_Name: DragonsSidePSR
   m_TagString: Untagged
@@ -4031,6 +4109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[18]DragonsSidePSR
+  NativeTransformInstanceId: 227706
 --- !u!114 &255283904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4043,7 +4122,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94c6431782de42b6aaec79b4f20a122c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::ParticleSystemEffect
-  Effect: {fileID: 1425381929}
   ColorSchemeProvider: {fileID: 508243572}
   LightOnStart: 0
   ParticleSystem: {fileID: 255283906}
@@ -4203,7 +4281,7 @@ ParticleSystem:
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 0
-  randomSeed: 673349093
+  randomSeed: 1034272984
   InitialModule:
     serializedVersion: 3
     enabled: 1
@@ -8879,6 +8957,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::WorldParticleVisibility
   Renderer: {fileID: 255283905}
   IsSmoke: 0
+--- !u!114 &255283909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255283902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b95fef3ef334174baa944887c8628f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ParticleLightTimeline
+  Atsc: {fileID: 0}
+  ID: 3
+  Visual: {fileID: 255283904}
 --- !u!1 &256799713
 GameObject:
   m_ObjectHideFlags: 0
@@ -9011,6 +9104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150146
 --- !u!1 &257413317
 GameObject:
   m_ObjectHideFlags: 0
@@ -9143,6 +9237,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150426
 --- !u!1 &262734085
 GameObject:
   m_ObjectHideFlags: 0
@@ -9316,6 +9411,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149526
 --- !u!114 &262734090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9392,6 +9488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[1]BaseR
+  NativeTransformInstanceId: 227778
 --- !u!1 &269637185
 GameObject:
   m_ObjectHideFlags: 0
@@ -9523,6 +9620,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149236
 --- !u!1 &274025133
 GameObject:
   m_ObjectHideFlags: 0
@@ -9555,6 +9653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[2]LightWrapper1
+  NativeTransformInstanceId: 227934
 --- !u!4 &274025136
 Transform:
   m_ObjectHideFlags: 0
@@ -9652,6 +9751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1)
+  NativeTransformInstanceId: 227762
 --- !u!114 &283669034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9722,6 +9822,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms.[1]Spectrogram.[1]Spectrogram1
+  NativeTransformInstanceId: 227818
 --- !u!4 &288319508
 Transform:
   m_ObjectHideFlags: 0
@@ -9841,6 +9942,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148706
 --- !u!23 &289444504
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9930,6 +10032,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[5]TrackConstruction
+  NativeTransformInstanceId: 227710
 --- !u!4 &290353989
 Transform:
   m_ObjectHideFlags: 0
@@ -10050,6 +10153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 227888
 --- !u!114 &290977465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10377,6 +10481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150282
 --- !u!114 &304368440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10455,6 +10560,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[27]ConstructionGlowLine (5)
+  NativeTransformInstanceId: 227696
 --- !u!114 &314712189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10782,6 +10888,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149498
 --- !u!114 &329007012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10944,6 +11051,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149446
+--- !u!1 &343176841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 343176842}
+  - component: {fileID: 343176843}
+  m_Layer: 0
+  m_Name: FloatFxGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &343176842
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343176841}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508243569}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &343176843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343176841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
+  effectEntries: []
 --- !u!1 &350986758
 GameObject:
   m_ObjectHideFlags: 0
@@ -11048,6 +11201,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149714
 --- !u!1 &364605023
 GameObject:
   m_ObjectHideFlags: 0
@@ -11079,6 +11233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[4]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148700
 --- !u!4 &364605026
 Transform:
   m_ObjectHideFlags: 0
@@ -11283,6 +11438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149344
 --- !u!114 &365900774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11486,6 +11642,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150814
 --- !u!114 &367559163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11689,6 +11846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149680
 --- !u!114 &379295854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11823,6 +11981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150848
 --- !u!1 &397474465
 GameObject:
   m_ObjectHideFlags: 0
@@ -11955,6 +12114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149544
 --- !u!1 &399162727
 GameObject:
   m_ObjectHideFlags: 0
@@ -12087,6 +12247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149320
 --- !u!1 &403279043
 GameObject:
   m_ObjectHideFlags: 0
@@ -12219,6 +12380,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150930
 --- !u!1 &407242354
 GameObject:
   m_ObjectHideFlags: 0
@@ -12351,6 +12513,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149922
 --- !u!1 &410106166
 GameObject:
   m_ObjectHideFlags: 0
@@ -12399,6 +12562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[23]FrontLights.[0]NeonTube
+  NativeTransformInstanceId: 227940
 --- !u!114 &410106171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12657,6 +12821,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149000
 --- !u!1 &421409391
 GameObject:
   m_ObjectHideFlags: 0
@@ -12688,6 +12853,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148826
 --- !u!4 &421409394
 Transform:
   m_ObjectHideFlags: 0
@@ -12751,6 +12917,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148798
 --- !u!4 &427969596
 Transform:
   m_ObjectHideFlags: 0
@@ -12956,6 +13123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149806
 --- !u!114 &430113874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13023,6 +13191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[5]DirectionalLight
+  NativeTransformInstanceId: 227912
 --- !u!4 &446123341
 Transform:
   m_ObjectHideFlags: 0
@@ -13262,6 +13431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150344
 --- !u!1 &449937487
 GameObject:
   m_ObjectHideFlags: 0
@@ -13309,6 +13479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms.[0]Spectrogram
+  NativeTransformInstanceId: 227830
 --- !u!1 &459669012
 GameObject:
   m_ObjectHideFlags: 0
@@ -13341,6 +13512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[6]HallConstruction
+  NativeTransformInstanceId: 227716
 --- !u!4 &459669014
 Transform:
   m_ObjectHideFlags: 0
@@ -13545,6 +13717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149950
 --- !u!1 &473467945
 GameObject:
   m_ObjectHideFlags: 0
@@ -13677,6 +13850,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150902
 --- !u!1 &474747169
 GameObject:
   m_ObjectHideFlags: 0
@@ -13724,6 +13898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149204
 --- !u!4 &474747172
 Transform:
   m_ObjectHideFlags: 0
@@ -13876,6 +14051,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150832
 --- !u!1 &482741579
 GameObject:
   m_ObjectHideFlags: 0
@@ -13923,6 +14099,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms.[0]Spectrogram.[0]Spectrogram0
+  NativeTransformInstanceId: 227910
 --- !u!23 &482741582
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14027,6 +14204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149708
 --- !u!4 &484285436
 Transform:
   m_ObjectHideFlags: 0
@@ -14094,6 +14272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149008
 --- !u!4 &495044117
 Transform:
   m_ObjectHideFlags: 0
@@ -14144,6 +14323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[16]DustPS
+  NativeTransformInstanceId: 227824
 --- !u!114 &503052782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19092,6 +19272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148902
 --- !u!1 &505795812
 GameObject:
   m_ObjectHideFlags: 0
@@ -19129,6 +19310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[2]LightWrapper1.[0]DirectionalLight
+  NativeTransformInstanceId: 227724
 --- !u!4 &505795821
 Transform:
   m_ObjectHideFlags: 0
@@ -19298,6 +19480,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment
+  NativeTransformInstanceId: 227746
 --- !u!4 &508243569
 Transform:
   m_ObjectHideFlags: 0
@@ -19339,12 +19522,12 @@ Transform:
   - {fileID: 1876707756}
   - {fileID: 2098041514}
   - {fileID: 576926434}
-  - {fileID: 1425381928}
-  - {fileID: 2097289603}
-  - {fileID: 1048276813}
-  - {fileID: 1572741343}
-  - {fileID: 1778936536}
-  - {fileID: 1138760523}
+  - {fileID: 1652777573}
+  - {fileID: 1156339385}
+  - {fileID: 1939584637}
+  - {fileID: 47420711}
+  - {fileID: 1751983974}
+  - {fileID: 343176842}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &508243570
@@ -19360,13 +19543,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::EnvironmentDescriptor
   ID: DragonsEnvironment
-  BasicEventEffectManager: {fileID: 1425381937}
-  LightColorGroupEffectManager: {fileID: 2097289604}
-  LightRotationGroupEffectManager: {fileID: 1572741344}
-  LightTranslationGroupEffectManager: {fileID: 1778936537}
-  FloatFxGroupEffectManager: {fileID: 1138760524}
+  BasicEventEffectManager: {fileID: 1156339392}
+  LightColorGroupEffectManager: {fileID: 1939584638}
+  LightRotationGroupEffectManager: {fileID: 47420712}
+  LightTranslationGroupEffectManager: {fileID: 1751983975}
+  FloatFxGroupEffectManager: {fileID: 343176843}
   ColorSchemeProvider: {fileID: 508243572}
   SpectrogramDataProvider: {fileID: 508243571}
+  FakeMirrorSettings: {fileID: 1652777574}
   SizeData:
     FloorType: 0
     CeilingType: 1
@@ -19377,6 +19561,7 @@ MonoBehaviour:
     StartY: -300
     Attenuation: 0.002
     AutoExposureLimit: 1000
+    NoteSpawnIntensity: 1
     LegacyAutoExposure: 0
     defaultsCaptured: 1
     defaultOffset: 0
@@ -19384,6 +19569,7 @@ MonoBehaviour:
     defaultStartY: -300
     defaultAttenuation: 0.002
     defaultAutoExposureLimit: 1000
+    defaultNoteSpawnIntensity: 1
     defaultLegacyAutoExposure: 0
   ChromaIDMarkers:
   - {fileID: 508243568}
@@ -19475,6 +19661,7 @@ MonoBehaviour:
   - {fileID: 1876707753}
   - {fileID: 2098041512}
   - {fileID: 576926427}
+  - {fileID: 1652777575}
   - {fileID: 795672623}
   - {fileID: 840596001}
   - {fileID: 1975749997}
@@ -19685,6 +19872,395 @@ MonoBehaviour:
   - {fileID: 403279048}
   - {fileID: 1915005875}
   - {fileID: 636957501}
+  NativeSiblingCounts:
+  - ParentId: DragonsEnvironment.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.
+    ChildCount: 38
+  - ParentId: DragonsEnvironment.[0]Environment.[10]GlowLineL.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.
+    ChildCount: 3
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[0]EnergyPanel.
+    ChildCount: 7
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[0]EnergyPanel.[4]EnergyBarWrapper.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[0]EnergyPanel.[5]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[1]LeftPanel.
+    ChildCount: 4
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[1]LeftPanel.[2]ComboPanel.
+    ChildCount: 4
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[1]LeftPanel.[2]ComboPanel.[1]ComboCanvas.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[1]LeftPanel.[3]ScoreCanvas.
+    ChildCount: 3
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.
+    ChildCount: 5
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.
+    ChildCount: 6
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[3]TextOverlayPanelOutline1.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[4]TextOverlayPanelOutline0.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[5]TextPanel.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.
+    ChildCount: 3
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[1]Slider.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[1]Slider.[1]Handle
+      Slide Area.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.
+    ChildCount: 3
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.[0]Progress.
+    ChildCount: 3
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.[2]Duration.
+    ChildCount: 3
+  - ParentId: DragonsEnvironment.[0]Environment.[11]BasicGameHUD.[2]RightPanel.[4]RecordingPanel.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[12]Spectrograms.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[12]Spectrograms.[0]Spectrogram.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[12]Spectrograms.[1]Spectrogram.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[19]GlowLineR.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[20]CoreLighting.
+    ChildCount: 6
+  - ParentId: DragonsEnvironment.[0]Environment.[20]CoreLighting.[1]LightWrapper0.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[20]CoreLighting.[2]LightWrapper1.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[23]FrontLights.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[23]FrontLights.[0]NeonTube.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[23]FrontLights.[1]NeonTube (1).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[24]ConstructionGlowLine (1).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[25]ConstructionGlowLine (6).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[26]ConstructionGlowLine (4).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[27]ConstructionGlowLine (5).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[0]BaseL.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[1]BaseR.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[0]BaseL.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[1]BaseR.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[0]BaseL.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[1]BaseR.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[0]BaseL.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[1]BaseR.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[0]BaseL.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[0]BaseL.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[1]BaseR.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[1]BaseR.[0]Laser.
+    ChildCount: 2
+  - ParentId: DragonsEnvironment.[0]Environment.[3]PlayersPlace.
+    ChildCount: 7
+  - ParentId: DragonsEnvironment.[0]Environment.[3]PlayersPlace.[4]SaberBurnMarksParticles.
+    ChildCount: 1
+  - ParentId: DragonsEnvironment.[0]Environment.[4]TrackMirror.
+    ChildCount: 1
+  - ParentId: GameCore.
+    ChildCount: 46
+  - ParentId: GameCore.[10]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[11]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[12]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[13]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[14]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[15]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[16]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[17]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[18]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[19]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[1]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[20]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[21]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[22]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[23]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[24]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[25]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[26]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[27]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[28]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[29]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[2]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[30]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[31]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[31]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[31]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[31]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[31]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[32]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[32]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[32]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[32]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[32]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[33]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[33]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[33]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[33]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[33]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[34]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[34]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[34]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[34]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[34]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[35]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[35]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[35]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[35]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[35]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[36]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[36]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[36]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[36]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[36]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[37]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[37]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[37]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[37]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[37]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[38]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[38]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[38]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[38]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[38]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[39]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[39]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[39]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[39]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[39]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[3]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[40]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[40]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[40]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[40]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[40]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[41]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[41]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[41]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[41]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[41]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[42]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[42]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[42]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[42]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[42]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[43]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[43]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[43]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[43]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[43]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[44]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[44]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[44]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[44]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[44]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[45]BigTrackLaneRing(Clone).
+    ChildCount: 5
+  - ParentId: GameCore.[45]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.
+    ChildCount: 2
+  - ParentId: GameCore.[45]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
+      (1).
+    ChildCount: 2
+  - ParentId: GameCore.[45]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
+      (2).
+    ChildCount: 2
+  - ParentId: GameCore.[45]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
+      (3).
+    ChildCount: 2
+  - ParentId: GameCore.[4]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[5]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[6]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[7]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[8]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
+  - ParentId: GameCore.[9]PanelsTrackLaneRing(Clone).
+    ChildCount: 1
 --- !u!114 &508243571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19855,6 +20431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150874
 --- !u!1 &533219989
 GameObject:
   m_ObjectHideFlags: 0
@@ -20028,6 +20605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150436
 --- !u!114 &533219994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20105,6 +20683,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148762
 --- !u!23 &545555044
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -20335,6 +20914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150506
 --- !u!114 &574899777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20401,6 +20981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[35]BSBakedLightingLightWithIds
+  NativeTransformInstanceId: 227916
 --- !u!114 &576926433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20571,6 +21152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[0]BaseL
+  NativeTransformInstanceId: 227802
 --- !u!1 &603251068
 GameObject:
   m_ObjectHideFlags: 0
@@ -20618,6 +21200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148734
 --- !u!23 &603251071
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -20807,6 +21390,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150020
 --- !u!1 &625503101
 GameObject:
   m_ObjectHideFlags: 0
@@ -20854,6 +21438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148860
 --- !u!23 &625503104
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -20958,6 +21543,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150464
 --- !u!4 &630653748
 Transform:
   m_ObjectHideFlags: 0
@@ -21025,6 +21611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms.[1]Spectrogram.[0]Spectrogram0
+  NativeTransformInstanceId: 227908
 --- !u!23 &635191507
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21166,7 +21753,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4ed05fcb0e254124fb311dee1f7d099e, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.09411764, g: 0.33764702, b: 0.5, a: 0.25}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -21213,6 +21800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[3]PlayersPlace.[1]Feet
+  NativeTransformInstanceId: 227790
 --- !u!1 &636957496
 GameObject:
   m_ObjectHideFlags: 0
@@ -21345,6 +21933,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150958
 --- !u!1 &643918712
 GameObject:
   m_ObjectHideFlags: 0
@@ -21477,6 +22066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150776
 --- !u!1 &644563092
 GameObject:
   m_ObjectHideFlags: 0
@@ -21650,6 +22240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149932
 --- !u!114 &644563097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21784,6 +22375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149840
 --- !u!1 &667426589
 GameObject:
   m_ObjectHideFlags: 0
@@ -21956,6 +22548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150478
 --- !u!114 &667426594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22118,6 +22711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150524
 --- !u!1 &669513835
 GameObject:
   m_ObjectHideFlags: 0
@@ -22149,6 +22743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[6]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148728
 --- !u!4 &669513838
 Transform:
   m_ObjectHideFlags: 0
@@ -22285,6 +22880,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149462
 --- !u!1 &675167723
 GameObject:
   m_ObjectHideFlags: 0
@@ -22316,6 +22912,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148742
 --- !u!4 &675167726
 Transform:
   m_ObjectHideFlags: 0
@@ -22453,6 +23050,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227846
 --- !u!114 &676848503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22516,6 +23114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[4]DirectionalLight
+  NativeTransformInstanceId: 227918
 --- !u!4 &685182329
 Transform:
   m_ObjectHideFlags: 0
@@ -22665,6 +23264,7 @@ GameObject:
   - component: {fileID: 686619888}
   - component: {fileID: 686619887}
   - component: {fileID: 686619891}
+  - component: {fileID: 686619892}
   m_Layer: 0
   m_Name: DragonsSidePSL
   m_TagString: Untagged
@@ -22685,6 +23285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[17]DragonsSidePSL
+  NativeTransformInstanceId: 227922
 --- !u!114 &686619887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22697,7 +23298,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94c6431782de42b6aaec79b4f20a122c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::ParticleSystemEffect
-  Effect: {fileID: 1425381930}
   ColorSchemeProvider: {fileID: 508243572}
   LightOnStart: 0
   ParticleSystem: {fileID: 686619889}
@@ -22857,7 +23457,7 @@ ParticleSystem:
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 0
-  randomSeed: 673349093
+  randomSeed: 1034272984
   InitialModule:
     serializedVersion: 3
     enabled: 1
@@ -27533,6 +28133,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::WorldParticleVisibility
   Renderer: {fileID: 686619888}
   IsSmoke: 0
+--- !u!114 &686619892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686619885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b95fef3ef334174baa944887c8628f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ParticleLightTimeline
+  Atsc: {fileID: 0}
+  ID: 2
+  Visual: {fileID: 686619887}
 --- !u!1 &699097459
 GameObject:
   m_ObjectHideFlags: 0
@@ -27638,6 +28253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[10]GlowLineL.[0]BoxLight
+  NativeTransformInstanceId: 227730
 --- !u!114 &699097465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27711,6 +28327,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148938
 --- !u!4 &699451820
 Transform:
   m_ObjectHideFlags: 0
@@ -27900,6 +28517,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149428
 --- !u!114 &702746293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28103,6 +28721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150534
 --- !u!114 &706664648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28265,6 +28884,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150328
 --- !u!1 &717645062
 GameObject:
   m_ObjectHideFlags: 0
@@ -28313,6 +28933,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 227876
 --- !u!114 &717645067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28640,6 +29261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149652
 --- !u!114 &729588453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28842,6 +29464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150100
 --- !u!114 &736413366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28919,6 +29542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149582
 --- !u!4 &737934163
 Transform:
   m_ObjectHideFlags: 0
@@ -28986,6 +29610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150590
 --- !u!4 &748321001
 Transform:
   m_ObjectHideFlags: 0
@@ -29054,6 +29679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149110
 --- !u!23 &757233736
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29268,6 +29894,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149614
 --- !u!1 &769294122
 GameObject:
   m_ObjectHideFlags: 0
@@ -29440,6 +30067,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149722
 --- !u!114 &769294127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29501,6 +30129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148658
 --- !u!4 &795672624
 Transform:
   m_ObjectHideFlags: 0
@@ -29638,6 +30267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227838
 --- !u!114 &796035867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29796,6 +30426,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149264
 --- !u!1 &835857270
 GameObject:
   m_ObjectHideFlags: 0
@@ -29928,6 +30559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149418
 --- !u!1 &837592324
 GameObject:
   m_ObjectHideFlags: 0
@@ -30101,6 +30733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150408
 --- !u!114 &837592329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30163,6 +30796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[7]Underground
+  NativeTransformInstanceId: 227704
 --- !u!4 &838018384
 Transform:
   m_ObjectHideFlags: 0
@@ -30282,6 +30916,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[1]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148664
 --- !u!23 &840596002
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -30443,6 +31078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[21]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148944
 --- !u!1 &860587965
 GameObject:
   m_ObjectHideFlags: 0
@@ -30492,6 +31128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2)
+  NativeTransformInstanceId: 227758
 --- !u!114 &860587969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30662,6 +31299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150398
 --- !u!1 &905964690
 GameObject:
   m_ObjectHideFlags: 0
@@ -30767,6 +31405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[26]ConstructionGlowLine (4).[0]BoxLight
+  NativeTransformInstanceId: 227714
 --- !u!114 &905964696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30925,6 +31564,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150552
 --- !u!1 &944803579
 GameObject:
   m_ObjectHideFlags: 0
@@ -31030,6 +31670,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[27]ConstructionGlowLine (5).[0]BoxLight
+  NativeTransformInstanceId: 227728
 --- !u!114 &944803585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31229,6 +31870,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150030
 --- !u!114 &945213668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31432,6 +32074,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150632
 --- !u!114 &968079201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31566,6 +32209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[23]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148972
 --- !u!1 &988461951
 GameObject:
   m_ObjectHideFlags: 0
@@ -31613,6 +32257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149960
 --- !u!4 &988461954
 Transform:
   m_ObjectHideFlags: 0
@@ -31680,6 +32325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[3]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148692
 --- !u!23 &1002755549
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31784,6 +32430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[11]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148804
 --- !u!23 &1002866829
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31973,6 +32620,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150580
 --- !u!1 &1021840405
 GameObject:
   m_ObjectHideFlags: 0
@@ -32021,6 +32669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 227896
 --- !u!114 &1021840410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32221,6 +32870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[0]BaseL
+  NativeTransformInstanceId: 227806
 --- !u!1 &1027577230
 GameObject:
   m_ObjectHideFlags: 0
@@ -32394,6 +33044,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149624
 --- !u!114 &1027577235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32471,6 +33122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149456
 --- !u!4 &1027909805
 Transform:
   m_ObjectHideFlags: 0
@@ -32539,6 +33191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[25]ConstructionGlowLine (6)
+  NativeTransformInstanceId: 227712
 --- !u!114 &1035598050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32740,6 +33393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150842
 --- !u!4 &1039447535
 Transform:
   m_ObjectHideFlags: 0
@@ -32791,6 +33445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148784
 --- !u!4 &1045767214
 Transform:
   m_ObjectHideFlags: 0
@@ -32869,6 +33524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[0]LightManager
+  NativeTransformInstanceId: 227942
 --- !u!114 &1045883851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32881,53 +33537,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de64f58ab1df4c278fa537536de646bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::LightManager
---- !u!1 &1048276812
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1048276813}
-  - component: {fileID: 1048276814}
-  m_Layer: 0
-  m_Name: Sink Object
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1048276813
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1048276812}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508243569}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1048276814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1048276812}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a583847fb4c4821ac7375dc8b59c4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightSink
-  Kind: 0
-  Type: 4
-  ID: 1
 --- !u!1 &1052767141
 GameObject:
   m_ObjectHideFlags: 0
@@ -32976,6 +33585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 227894
 --- !u!114 &1052767146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33177,6 +33787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149036
 --- !u!4 &1057659126
 Transform:
   m_ObjectHideFlags: 0
@@ -33239,6 +33850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[1]BaseR
+  NativeTransformInstanceId: 227774
 --- !u!1 &1080793802
 GameObject:
   m_ObjectHideFlags: 0
@@ -33344,6 +33956,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227848
 --- !u!114 &1080793808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33501,6 +34114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149992
 --- !u!1 &1126984776
 GameObject:
   m_ObjectHideFlags: 0
@@ -33606,6 +34220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[3]PlayersPlace.[0]Mirror
+  NativeTransformInstanceId: 227812
 --- !u!114 &1126984781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33671,6 +34286,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 227872
 --- !u!114 &1135869348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33825,51 +34441,6 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
---- !u!1 &1138760522
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1138760523}
-  - component: {fileID: 1138760524}
-  m_Layer: 0
-  m_Name: FloatFxGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1138760523
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1138760522}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508243569}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1138760524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1138760522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
-  effectEntries: []
 --- !u!1 &1144704809
 GameObject:
   m_ObjectHideFlags: 0
@@ -33917,6 +34488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148882
 --- !u!4 &1144704812
 Transform:
   m_ObjectHideFlags: 0
@@ -34105,6 +34677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149470
 --- !u!114 &1150235395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34135,6 +34708,422 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
+--- !u!1 &1156339384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1156339385}
+  - component: {fileID: 1156339392}
+  - component: {fileID: 1156339391}
+  - component: {fileID: 1156339390}
+  - component: {fileID: 1156339389}
+  - component: {fileID: 1156339388}
+  - component: {fileID: 1156339387}
+  - component: {fileID: 1156339386}
+  m_Layer: 0
+  m_Name: BasicEventEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1156339385
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508243569}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1156339386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 0
+  ColorBoostEffect: {fileID: 1156339391}
+  ColorSchemeProvider: {fileID: 508243572}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 4}
+  - {x: 2, y: 7}
+  lightEntries:
+  - {fileID: 241470508}
+  - {fileID: 576926435}
+  - {fileID: 685182337}
+  - {fileID: 446123349}
+  - {fileID: 1545854297}
+  - {fileID: 505795829}
+  - {fileID: 1386119553}
+  - {fileID: 314712189}
+--- !u!114 &1156339387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 4
+  ColorBoostEffect: {fileID: 1156339391}
+  ColorSchemeProvider: {fileID: 508243572}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 8}
+  - {x: 2, y: 11}
+  - {x: 3, y: 4}
+  - {x: 4, y: 2}
+  lightEntries:
+  - {fileID: 636514549}
+  - {fileID: 67762452}
+  - {fileID: 189721021}
+  - {fileID: 241470509}
+  - {fileID: 410106171}
+  - {fileID: 576926436}
+  - {fileID: 685182338}
+  - {fileID: 446123350}
+  - {fileID: 1797308532}
+  - {fileID: 505795830}
+  - {fileID: 1386119554}
+  - {fileID: 1668979447}
+--- !u!114 &1156339388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 3
+  ColorBoostEffect: {fileID: 1156339391}
+  ColorSchemeProvider: {fileID: 508243572}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 4}
+  - {x: 2, y: 2}
+  - {x: 3, y: 3}
+  - {x: 4, y: 6}
+  - {x: 5, y: 5}
+  lightEntries:
+  - {fileID: 241470510}
+  - {fileID: 576926437}
+  - {fileID: 717645067}
+  - {fileID: 1198611166}
+  - {fileID: 1295446107}
+  - {fileID: 1634701122}
+  - {fileID: 1135869348}
+  - {fileID: 685182339}
+  - {fileID: 446123351}
+  - {fileID: 505795831}
+  - {fileID: 1386119555}
+--- !u!114 &1156339389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 2
+  ColorBoostEffect: {fileID: 1156339391}
+  ColorSchemeProvider: {fileID: 508243572}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 5}
+  - {x: 2, y: 2}
+  - {x: 3, y: 3}
+  - {x: 4, y: 6}
+  - {x: 5, y: 4}
+  lightEntries:
+  - {fileID: 241470511}
+  - {fileID: 576926438}
+  - {fileID: 1021840410}
+  - {fileID: 1052767146}
+  - {fileID: 290977465}
+  - {fileID: 1979890427}
+  - {fileID: 1436759748}
+  - {fileID: 685182340}
+  - {fileID: 446123352}
+  - {fileID: 505795832}
+  - {fileID: 1386119556}
+--- !u!114 &1156339390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 1
+  ColorBoostEffect: {fileID: 1156339391}
+  ColorSchemeProvider: {fileID: 508243572}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries:
+  - {x: 1, y: 8}
+  - {x: 2, y: 9}
+  - {x: 3, y: 10}
+  - {x: 4, y: 11}
+  - {x: 5, y: 12}
+  - {x: 6, y: 13}
+  - {x: 7, y: 14}
+  - {x: 8, y: 15}
+  - {x: 9, y: 16}
+  - {x: 10, y: 17}
+  - {x: 11, y: 18}
+  - {x: 12, y: 19}
+  - {x: 13, y: 20}
+  - {x: 14, y: 21}
+  - {x: 15, y: 22}
+  - {x: 16, y: 23}
+  - {x: 17, y: 24}
+  - {x: 18, y: 25}
+  - {x: 19, y: 26}
+  - {x: 20, y: 27}
+  - {x: 21, y: 28}
+  - {x: 22, y: 29}
+  - {x: 23, y: 30}
+  - {x: 24, y: 31}
+  - {x: 25, y: 32}
+  - {x: 26, y: 33}
+  - {x: 27, y: 34}
+  - {x: 28, y: 35}
+  - {x: 29, y: 36}
+  - {x: 30, y: 37}
+  - {x: 31, y: 38}
+  - {x: 32, y: 39}
+  - {x: 33, y: 40}
+  - {x: 34, y: 41}
+  - {x: 35, y: 42}
+  - {x: 36, y: 43}
+  - {x: 37, y: 44}
+  - {x: 38, y: 45}
+  - {x: 39, y: 46}
+  - {x: 40, y: 47}
+  - {x: 41, y: 48}
+  - {x: 42, y: 49}
+  - {x: 43, y: 50}
+  - {x: 44, y: 51}
+  - {x: 45, y: 52}
+  - {x: 46, y: 53}
+  - {x: 47, y: 54}
+  - {x: 48, y: 55}
+  - {x: 49, y: 56}
+  - {x: 50, y: 57}
+  - {x: 51, y: 58}
+  - {x: 52, y: 59}
+  - {x: 53, y: 60}
+  - {x: 54, y: 61}
+  - {x: 55, y: 62}
+  - {x: 56, y: 63}
+  - {x: 57, y: 64}
+  - {x: 58, y: 65}
+  - {x: 59, y: 66}
+  - {x: 60, y: 67}
+  - {x: 61, y: 7}
+  - {x: 62, y: 4}
+  lightEntries:
+  - {fileID: 241470512}
+  - {fileID: 576926439}
+  - {fileID: 685182341}
+  - {fileID: 446123353}
+  - {fileID: 1612921150}
+  - {fileID: 505795833}
+  - {fileID: 1386119557}
+  - {fileID: 1035598050}
+  - {fileID: 1202243753}
+  - {fileID: 1777258126}
+  - {fileID: 202165638}
+  - {fileID: 1235493122}
+  - {fileID: 1341864058}
+  - {fileID: 2107618915}
+  - {fileID: 1927658113}
+  - {fileID: 2071381063}
+  - {fileID: 365900772}
+  - {fileID: 1576522561}
+  - {fileID: 1308938155}
+  - {fileID: 702746291}
+  - {fileID: 1150235393}
+  - {fileID: 329007010}
+  - {fileID: 262734088}
+  - {fileID: 1575367818}
+  - {fileID: 1673194856}
+  - {fileID: 1027577233}
+  - {fileID: 729588451}
+  - {fileID: 379295852}
+  - {fileID: 769294125}
+  - {fileID: 1338903618}
+  - {fileID: 2046225095}
+  - {fileID: 430113872}
+  - {fileID: 2094053902}
+  - {fileID: 2045269264}
+  - {fileID: 88408491}
+  - {fileID: 644563095}
+  - {fileID: 1306401641}
+  - {fileID: 1364889971}
+  - {fileID: 945213666}
+  - {fileID: 1259860985}
+  - {fileID: 736413364}
+  - {fileID: 205270618}
+  - {fileID: 1828808377}
+  - {fileID: 1452981621}
+  - {fileID: 1565137734}
+  - {fileID: 2095307099}
+  - {fileID: 304368438}
+  - {fileID: 219653995}
+  - {fileID: 223693679}
+  - {fileID: 1755653615}
+  - {fileID: 837592327}
+  - {fileID: 533219992}
+  - {fileID: 667426592}
+  - {fileID: 574899775}
+  - {fileID: 706664646}
+  - {fileID: 1678516260}
+  - {fileID: 1453443177}
+  - {fileID: 968079199}
+  - {fileID: 222633353}
+  - {fileID: 1927294583}
+  - {fileID: 1264275912}
+  - {fileID: 2002237814}
+  - {fileID: 2143071196}
+  - {fileID: 367559161}
+  - {fileID: 1337509923}
+  - {fileID: 1268131285}
+  - {fileID: 13238782}
+  - {fileID: 1915005874}
+--- !u!114 &1156339391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ColorBoostEffect
+  Atsc: {fileID: 0}
+  ID: 5
+  ColorSchemeProvider: {fileID: 508243572}
+  Boost: 0
+--- !u!114 &1156339392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156339384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicEventEffectManager
+  effectEntries:
+  - Type: 5
+    Manager: {fileID: 1156339391}
+  - Type: 1
+    Manager: {fileID: 1156339390}
+  - Type: 2
+    Manager: {fileID: 1156339389}
+  - Type: 3
+    Manager: {fileID: 1156339388}
+  - Type: 4
+    Manager: {fileID: 1156339387}
+  - Type: 0
+    Manager: {fileID: 1156339386}
+  - Type: 9
+    Manager: {fileID: 1244235534}
+  - Type: 8
+    Manager: {fileID: 1244235530}
+  - Type: 8
+    Manager: {fileID: 1880337301}
+  - Type: 2
+    Manager: {fileID: 686619892}
+  - Type: 3
+    Manager: {fileID: 255283909}
+  - Type: 12
+    Manager: {fileID: 1774601076}
+  - Type: 13
+    Manager: {fileID: 274025138}
+  - Type: 12
+    Manager: {fileID: 1554495435}
+  - Type: 13
+    Manager: {fileID: 1554495435}
+  - Type: 12
+    Manager: {fileID: 283669035}
+  - Type: 13
+    Manager: {fileID: 283669035}
+  - Type: 12
+    Manager: {fileID: 860587970}
+  - Type: 13
+    Manager: {fileID: 860587970}
+  - Type: 12
+    Manager: {fileID: 1831032824}
+  - Type: 13
+    Manager: {fileID: 1831032824}
+  - Type: 12
+    Manager: {fileID: 1287480555}
+  - Type: 13
+    Manager: {fileID: 1287480555}
 --- !u!1 &1162234206
 GameObject:
   m_ObjectHideFlags: 0
@@ -34182,6 +35171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[7]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148748
 --- !u!23 &1162234209
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34371,6 +35361,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150076
 --- !u!1 &1198611161
 GameObject:
   m_ObjectHideFlags: 0
@@ -34419,6 +35410,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 227874
 --- !u!114 &1198611166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34621,6 +35613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149092
 --- !u!114 &1202243753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34907,6 +35900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150804
 --- !u!1 &1235493117
 GameObject:
   m_ObjectHideFlags: 0
@@ -34956,6 +35950,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149176
 --- !u!114 &1235493122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35145,6 +36140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[13]PanelsTrackLaneRings
+  NativeTransformInstanceId: 227768
 --- !u!4 &1244235529
 Transform:
   m_ObjectHideFlags: 0
@@ -35381,6 +36377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[25]ConstructionGlowLine (6).[0]BoxLight
+  NativeTransformInstanceId: 227748
 --- !u!114 &1246929585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35440,6 +36437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227854
 --- !u!23 &1247888664
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35670,6 +36668,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150650
 --- !u!1 &1259860982
 GameObject:
   m_ObjectHideFlags: 0
@@ -35843,6 +36842,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150058
 --- !u!114 &1259860987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36045,6 +37045,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150730
 --- !u!114 &1264275914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36248,6 +37249,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150884
 --- !u!114 &1268131287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36383,6 +37385,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[1]BaseR.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227852
 --- !u!114 &1283204817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36541,6 +37544,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -150272
 --- !u!1 &1287480550
 GameObject:
   m_ObjectHideFlags: 0
@@ -36590,6 +37594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4)
+  NativeTransformInstanceId: 227766
 --- !u!114 &1287480554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36759,6 +37764,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150118
 --- !u!1 &1295446102
 GameObject:
   m_ObjectHideFlags: 0
@@ -36807,6 +37813,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 227868
 --- !u!114 &1295446107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37065,6 +38072,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149056
 --- !u!1 &1299535236
 GameObject:
   m_ObjectHideFlags: 0
@@ -37169,6 +38177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149070
 --- !u!1 &1299783140
 GameObject:
   m_ObjectHideFlags: 0
@@ -37200,6 +38209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148812
 --- !u!4 &1299783143
 Transform:
   m_ObjectHideFlags: 0
@@ -37279,6 +38289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148910
 --- !u!4 &1303574866
 Transform:
   m_ObjectHideFlags: 0
@@ -37341,6 +38352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[0]BaseL
+  NativeTransformInstanceId: 227810
 --- !u!1 &1306401638
 GameObject:
   m_ObjectHideFlags: 0
@@ -37513,6 +38525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149974
 --- !u!114 &1306401643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37716,6 +38729,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149400
 --- !u!114 &1308938157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37878,6 +38892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149768
 --- !u!1 &1317409081
 GameObject:
   m_ObjectHideFlags: 0
@@ -37983,6 +38998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[23]FrontLights.[0]NeonTube.[1]BoxLight
+  NativeTransformInstanceId: 227936
 --- !u!114 &1317409087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38055,6 +39071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[1]BaseR
+  NativeTransformInstanceId: 227776
 --- !u!1 &1337509920
 GameObject:
   m_ObjectHideFlags: 0
@@ -38227,6 +39244,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150856
 --- !u!114 &1337509925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38430,6 +39448,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149750
 --- !u!114 &1338903620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38507,6 +39526,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[30]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149064
 --- !u!4 &1339531876
 Transform:
   m_ObjectHideFlags: 0
@@ -38627,6 +39647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[19]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148916
 --- !u!1 &1341862216
 GameObject:
   m_ObjectHideFlags: 0
@@ -38731,6 +39752,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149210
 --- !u!1 &1341864055
 GameObject:
   m_ObjectHideFlags: 0
@@ -38903,6 +39925,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149218
 --- !u!114 &1341864060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38982,6 +40005,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149166
 --- !u!23 &1364372295
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39238,6 +40262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150002
 --- !u!114 &1364889973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39399,6 +40424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150748
 --- !u!1 &1370864084
 GameObject:
   m_ObjectHideFlags: 0
@@ -39530,6 +40556,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149866
 --- !u!1 &1386119536
 GameObject:
   m_ObjectHideFlags: 0
@@ -39567,6 +40594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[1]LightWrapper0.[0]DirectionalLight
+  NativeTransformInstanceId: 227722
 --- !u!4 &1386119545
 Transform:
   m_ObjectHideFlags: 0
@@ -39702,442 +40730,6 @@ MonoBehaviour:
   Type: 1
   ID: 6
   Intensity: 0
---- !u!1 &1425381927
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1425381928}
-  - component: {fileID: 1425381937}
-  - component: {fileID: 1425381936}
-  - component: {fileID: 1425381935}
-  - component: {fileID: 1425381934}
-  - component: {fileID: 1425381933}
-  - component: {fileID: 1425381932}
-  - component: {fileID: 1425381931}
-  - component: {fileID: 1425381930}
-  - component: {fileID: 1425381929}
-  m_Layer: 0
-  m_Name: BasicEventEffectController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1425381928
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508243569}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1425381929
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecf6179a58545e092784035f84d98ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::GenericCallbackEventEffect
-  Atsc: {fileID: 0}
-  ID: 3
---- !u!114 &1425381930
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecf6179a58545e092784035f84d98ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::GenericCallbackEventEffect
-  Atsc: {fileID: 0}
-  ID: 2
---- !u!114 &1425381931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 0
-  ColorBoostEffect: {fileID: 1425381936}
-  ColorSchemeProvider: {fileID: 508243572}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 4}
-  - {x: 2, y: 7}
-  lightEntries:
-  - {fileID: 241470508}
-  - {fileID: 576926435}
-  - {fileID: 685182337}
-  - {fileID: 446123349}
-  - {fileID: 1545854297}
-  - {fileID: 505795829}
-  - {fileID: 1386119553}
-  - {fileID: 314712189}
---- !u!114 &1425381932
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 4
-  ColorBoostEffect: {fileID: 1425381936}
-  ColorSchemeProvider: {fileID: 508243572}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 8}
-  - {x: 2, y: 11}
-  - {x: 3, y: 4}
-  - {x: 4, y: 2}
-  lightEntries:
-  - {fileID: 636514549}
-  - {fileID: 1048276814}
-  - {fileID: 189721021}
-  - {fileID: 241470509}
-  - {fileID: 410106171}
-  - {fileID: 576926436}
-  - {fileID: 685182338}
-  - {fileID: 446123350}
-  - {fileID: 1797308532}
-  - {fileID: 505795830}
-  - {fileID: 1386119554}
-  - {fileID: 1668979447}
---- !u!114 &1425381933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 3
-  ColorBoostEffect: {fileID: 1425381936}
-  ColorSchemeProvider: {fileID: 508243572}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 4}
-  - {x: 2, y: 2}
-  - {x: 3, y: 3}
-  - {x: 4, y: 6}
-  - {x: 5, y: 5}
-  lightEntries:
-  - {fileID: 241470510}
-  - {fileID: 576926437}
-  - {fileID: 717645067}
-  - {fileID: 1198611166}
-  - {fileID: 1295446107}
-  - {fileID: 1634701122}
-  - {fileID: 1135869348}
-  - {fileID: 685182339}
-  - {fileID: 446123351}
-  - {fileID: 505795831}
-  - {fileID: 1386119555}
---- !u!114 &1425381934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 2
-  ColorBoostEffect: {fileID: 1425381936}
-  ColorSchemeProvider: {fileID: 508243572}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 5}
-  - {x: 2, y: 2}
-  - {x: 3, y: 3}
-  - {x: 4, y: 6}
-  - {x: 5, y: 4}
-  lightEntries:
-  - {fileID: 241470511}
-  - {fileID: 576926438}
-  - {fileID: 1021840410}
-  - {fileID: 1052767146}
-  - {fileID: 290977465}
-  - {fileID: 1979890427}
-  - {fileID: 1436759748}
-  - {fileID: 685182340}
-  - {fileID: 446123352}
-  - {fileID: 505795832}
-  - {fileID: 1386119556}
---- !u!114 &1425381935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 1
-  ColorBoostEffect: {fileID: 1425381936}
-  ColorSchemeProvider: {fileID: 508243572}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries:
-  - {x: 1, y: 8}
-  - {x: 2, y: 9}
-  - {x: 3, y: 10}
-  - {x: 4, y: 11}
-  - {x: 5, y: 12}
-  - {x: 6, y: 13}
-  - {x: 7, y: 14}
-  - {x: 8, y: 15}
-  - {x: 9, y: 16}
-  - {x: 10, y: 17}
-  - {x: 11, y: 18}
-  - {x: 12, y: 19}
-  - {x: 13, y: 20}
-  - {x: 14, y: 21}
-  - {x: 15, y: 22}
-  - {x: 16, y: 23}
-  - {x: 17, y: 24}
-  - {x: 18, y: 25}
-  - {x: 19, y: 26}
-  - {x: 20, y: 27}
-  - {x: 21, y: 28}
-  - {x: 22, y: 29}
-  - {x: 23, y: 30}
-  - {x: 24, y: 31}
-  - {x: 25, y: 32}
-  - {x: 26, y: 33}
-  - {x: 27, y: 34}
-  - {x: 28, y: 35}
-  - {x: 29, y: 36}
-  - {x: 30, y: 37}
-  - {x: 31, y: 38}
-  - {x: 32, y: 39}
-  - {x: 33, y: 40}
-  - {x: 34, y: 41}
-  - {x: 35, y: 42}
-  - {x: 36, y: 43}
-  - {x: 37, y: 44}
-  - {x: 38, y: 45}
-  - {x: 39, y: 46}
-  - {x: 40, y: 47}
-  - {x: 41, y: 48}
-  - {x: 42, y: 49}
-  - {x: 43, y: 50}
-  - {x: 44, y: 51}
-  - {x: 45, y: 52}
-  - {x: 46, y: 53}
-  - {x: 47, y: 54}
-  - {x: 48, y: 55}
-  - {x: 49, y: 56}
-  - {x: 50, y: 57}
-  - {x: 51, y: 58}
-  - {x: 52, y: 59}
-  - {x: 53, y: 60}
-  - {x: 54, y: 61}
-  - {x: 55, y: 62}
-  - {x: 56, y: 63}
-  - {x: 57, y: 64}
-  - {x: 58, y: 65}
-  - {x: 59, y: 66}
-  - {x: 60, y: 67}
-  - {x: 61, y: 7}
-  - {x: 62, y: 4}
-  lightEntries:
-  - {fileID: 241470512}
-  - {fileID: 576926439}
-  - {fileID: 685182341}
-  - {fileID: 446123353}
-  - {fileID: 1612921150}
-  - {fileID: 505795833}
-  - {fileID: 1386119557}
-  - {fileID: 1035598050}
-  - {fileID: 1202243753}
-  - {fileID: 1777258126}
-  - {fileID: 202165638}
-  - {fileID: 1235493122}
-  - {fileID: 1341864058}
-  - {fileID: 2107618915}
-  - {fileID: 1927658113}
-  - {fileID: 2071381063}
-  - {fileID: 365900772}
-  - {fileID: 1576522561}
-  - {fileID: 1308938155}
-  - {fileID: 702746291}
-  - {fileID: 1150235393}
-  - {fileID: 329007010}
-  - {fileID: 262734088}
-  - {fileID: 1575367818}
-  - {fileID: 1673194856}
-  - {fileID: 1027577233}
-  - {fileID: 729588451}
-  - {fileID: 379295852}
-  - {fileID: 769294125}
-  - {fileID: 1338903618}
-  - {fileID: 2046225095}
-  - {fileID: 430113872}
-  - {fileID: 2094053902}
-  - {fileID: 2045269264}
-  - {fileID: 88408491}
-  - {fileID: 644563095}
-  - {fileID: 1306401641}
-  - {fileID: 1364889971}
-  - {fileID: 945213666}
-  - {fileID: 1259860985}
-  - {fileID: 736413364}
-  - {fileID: 205270618}
-  - {fileID: 1828808377}
-  - {fileID: 1452981621}
-  - {fileID: 1565137734}
-  - {fileID: 2095307099}
-  - {fileID: 304368438}
-  - {fileID: 219653995}
-  - {fileID: 223693679}
-  - {fileID: 1755653615}
-  - {fileID: 837592327}
-  - {fileID: 533219992}
-  - {fileID: 667426592}
-  - {fileID: 574899775}
-  - {fileID: 706664646}
-  - {fileID: 1678516260}
-  - {fileID: 1453443177}
-  - {fileID: 968079199}
-  - {fileID: 222633353}
-  - {fileID: 1927294583}
-  - {fileID: 1264275912}
-  - {fileID: 2002237814}
-  - {fileID: 2143071196}
-  - {fileID: 367559161}
-  - {fileID: 1337509923}
-  - {fileID: 1268131285}
-  - {fileID: 13238782}
-  - {fileID: 1915005874}
---- !u!114 &1425381936
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ColorBoostEffect
-  Atsc: {fileID: 0}
-  ID: 5
-  ColorSchemeProvider: {fileID: 508243572}
-  Boost: 0
---- !u!114 &1425381937
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1425381927}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicEventEffectManager
-  effectEntries:
-  - Type: 5
-    Manager: {fileID: 1425381936}
-  - Type: 1
-    Manager: {fileID: 1425381935}
-  - Type: 2
-    Manager: {fileID: 1425381934}
-  - Type: 3
-    Manager: {fileID: 1425381933}
-  - Type: 4
-    Manager: {fileID: 1425381932}
-  - Type: 0
-    Manager: {fileID: 1425381931}
-  - Type: 9
-    Manager: {fileID: 1244235534}
-  - Type: 8
-    Manager: {fileID: 1244235530}
-  - Type: 8
-    Manager: {fileID: 1880337301}
-  - Type: 2
-    Manager: {fileID: 1425381930}
-  - Type: 3
-    Manager: {fileID: 1425381929}
-  - Type: 12
-    Manager: {fileID: 1774601076}
-  - Type: 13
-    Manager: {fileID: 274025138}
-  - Type: 12
-    Manager: {fileID: 1554495435}
-  - Type: 13
-    Manager: {fileID: 1554495435}
-  - Type: 12
-    Manager: {fileID: 283669035}
-  - Type: 13
-    Manager: {fileID: 283669035}
-  - Type: 12
-    Manager: {fileID: 860587970}
-  - Type: 13
-    Manager: {fileID: 860587970}
-  - Type: 12
-    Manager: {fileID: 1831032824}
-  - Type: 13
-    Manager: {fileID: 1831032824}
-  - Type: 12
-    Manager: {fileID: 1287480555}
-  - Type: 13
-    Manager: {fileID: 1287480555}
 --- !u!1 &1436759743
 GameObject:
   m_ObjectHideFlags: 0
@@ -40186,6 +40778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 227892
 --- !u!114 &1436759748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40387,6 +40980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[25]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148994
 --- !u!4 &1449505984
 Transform:
   m_ObjectHideFlags: 0
@@ -40576,6 +41170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150184
 --- !u!114 &1452981623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40778,6 +41373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150604
 --- !u!114 &1453443179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40820,13 +41416,14 @@ GameObject:
   - component: {fileID: 1454442331}
   - component: {fileID: 1454442334}
   - component: {fileID: 1454442333}
+  - component: {fileID: 1454442335}
   m_Layer: 4
   m_Name: TrackMirrorSetDepth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1454442331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40840,6 +41437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[4]TrackMirror.[0]TrackMirrorSetDepth
+  NativeTransformInstanceId: 227734
 --- !u!4 &1454442332
 Transform:
   m_ObjectHideFlags: 0
@@ -40912,6 +41510,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1454442330}
   m_Mesh: {fileID: 3940530254594928519, guid: 469f1be74a62d0f4d9553832076ede92, type: 3}
+--- !u!114 &1454442335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1454442330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847db27c0e6c4db7832272d080429147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::DisableWhenMirrorIsEnabled
+  Mirror: {fileID: 2118156700}
+  hiddenByMirror: 0
 --- !u!1 &1454527329
 GameObject:
   m_ObjectHideFlags: 0
@@ -40958,6 +41570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[1]BaseR
+  NativeTransformInstanceId: 227772
 --- !u!1 &1460189186
 GameObject:
   m_ObjectHideFlags: 0
@@ -41090,6 +41703,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150048
 --- !u!1 &1464432983
 GameObject:
   m_ObjectHideFlags: 0
@@ -41194,6 +41808,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150092
 --- !u!1 &1472952728
 GameObject:
   m_ObjectHideFlags: 0
@@ -41298,6 +41913,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[22]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148958
 --- !u!1 &1473812960
 GameObject:
   m_ObjectHideFlags: 0
@@ -41403,6 +42019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227844
 --- !u!114 &1473812966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41533,6 +42150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[28]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149042
 --- !u!1 &1488798632
 GameObject:
   m_ObjectHideFlags: 0
@@ -41564,6 +42182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148840
 --- !u!4 &1488798635
 Transform:
   m_ObjectHideFlags: 0
@@ -41627,6 +42246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[15]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148854
 --- !u!4 &1496541821
 Transform:
   m_ObjectHideFlags: 0
@@ -41790,6 +42410,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150370
 --- !u!1 &1511821802
 GameObject:
   m_ObjectHideFlags: 0
@@ -41894,6 +42515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[38]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149966
 --- !u!1 &1521787839
 GameObject:
   m_ObjectHideFlags: 0
@@ -41941,6 +42563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149330
 --- !u!4 &1521787842
 Transform:
   m_ObjectHideFlags: 0
@@ -42093,6 +42716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150202
 --- !u!1 &1530717128
 GameObject:
   m_ObjectHideFlags: 0
@@ -42140,6 +42764,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[14]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148846
 --- !u!23 &1530717131
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -42244,6 +42869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150212
 --- !u!4 &1535405815
 Transform:
   m_ObjectHideFlags: 0
@@ -42311,6 +42937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[29]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149050
 --- !u!4 &1541137632
 Transform:
   m_ObjectHideFlags: 0
@@ -42375,6 +43002,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[26]ConstructionGlowLine (4)
+  NativeTransformInstanceId: 227740
 --- !u!114 &1545854297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42578,6 +43206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair
+  NativeTransformInstanceId: 227764
 --- !u!114 &1554495434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42663,6 +43292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149022
 --- !u!4 &1556994359
 Transform:
   m_ObjectHideFlags: 0
@@ -42851,6 +43481,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -150226
 --- !u!114 &1565137736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42881,51 +43512,6 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
---- !u!1 &1572741342
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1572741343}
-  - component: {fileID: 1572741344}
-  m_Layer: 0
-  m_Name: LightRotationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1572741343
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572741342}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508243569}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1572741344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572741342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
-  effectEntries: []
 --- !u!1 &1575367815
 GameObject:
   m_ObjectHideFlags: 0
@@ -43099,6 +43685,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149554
 --- !u!114 &1575367820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43302,6 +43889,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149372
 --- !u!114 &1576522563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43464,6 +44052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -149670
 --- !u!1 &1606965960
 GameObject:
   m_ObjectHideFlags: 0
@@ -43511,6 +44100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -149834
 --- !u!4 &1606965963
 Transform:
   m_ObjectHideFlags: 0
@@ -43578,6 +44168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148678
 --- !u!23 &1610775935
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -43683,6 +44274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[24]ConstructionGlowLine (1)
+  NativeTransformInstanceId: 227736
 --- !u!114 &1612921150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43969,6 +44561,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149824
 --- !u!1 &1616911728
 GameObject:
   m_ObjectHideFlags: 0
@@ -44073,6 +44666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[17]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148888
 --- !u!1 &1619278318
 GameObject:
   m_ObjectHideFlags: 0
@@ -44205,6 +44799,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150174
 --- !u!1 &1622714237
 GameObject:
   m_ObjectHideFlags: 0
@@ -44310,6 +44905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[19]GlowLineR.[0]BoxLight
+  NativeTransformInstanceId: 227720
 --- !u!114 &1622714243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44367,6 +44963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[8]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148756
 --- !u!4 &1624265338
 Transform:
   m_ObjectHideFlags: 0
@@ -44447,6 +45044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[29]RotatingLasersPair.[1]BaseR.[0]Laser
+  NativeTransformInstanceId: 227870
 --- !u!114 &1634701122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44705,6 +45303,72 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148930
+--- !u!1 &1652777572
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1652777573}
+  - component: {fileID: 1652777575}
+  - component: {fileID: 1652777574}
+  m_Layer: 0
+  m_Name: FakeMirrorSettings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1652777573
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652777572}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508243569}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1652777574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652777572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bbeb995dd14fcf8748f6e0e511b59f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FakeMirrorSettings
+  Transparency: 0.15
+  UseVertexDistortion: 0
+  VertexDistortionNoiseScale: 1.5
+  VertexDistortionStrength: 0.08
+  VertexDistortionDirectionality: {x: 1, y: 0, z: 0.5}
+  VertexDistortionZposMultiplier: 0.1
+--- !u!114 &1652777575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652777572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ChromaIDMarker
+  ChromaID: DragonsEnvironment.[0]Environment.[36]FakeMirrorSettings
+  NativeTransformInstanceId: 227924
 --- !u!1 &1661710794
 GameObject:
   m_ObjectHideFlags: 0
@@ -44752,6 +45416,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150338
 --- !u!4 &1661710797
 Transform:
   m_ObjectHideFlags: 0
@@ -44903,6 +45568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149740
 --- !u!1 &1668979442
 GameObject:
   m_ObjectHideFlags: 0
@@ -44951,6 +45617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[19]GlowLineR
+  NativeTransformInstanceId: 227718
 --- !u!114 &1668979447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45209,6 +45876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150470
 --- !u!1 &1671728828
 GameObject:
   m_ObjectHideFlags: 0
@@ -45341,6 +46009,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150706
 --- !u!1 &1673194853
 GameObject:
   m_ObjectHideFlags: 0
@@ -45513,6 +46182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149596
 --- !u!114 &1673194858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45576,6 +46246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[15]BigSmokePS
+  NativeTransformInstanceId: 227800
 --- !u!199 &1675588729
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -50581,6 +51252,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150562
 --- !u!114 &1678516262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50715,6 +51387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[26]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149014
 --- !u!1 &1699531214
 GameObject:
   m_ObjectHideFlags: 0
@@ -50762,6 +51435,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[16]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148874
 --- !u!23 &1699531217
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -50923,6 +51597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150722
 --- !u!1 &1719694086
 GameObject:
   m_ObjectHideFlags: 0
@@ -50970,6 +51645,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[23]FrontLights
+  NativeTransformInstanceId: 227792
+--- !u!1 &1751983973
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1751983974}
+  - component: {fileID: 1751983975}
+  m_Layer: 0
+  m_Name: LightTranslationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1751983974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751983973}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508243569}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1751983975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1751983973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
+  effectEntries: []
 --- !u!1 &1755653612
 GameObject:
   m_ObjectHideFlags: 0
@@ -51143,6 +51864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150380
 --- !u!114 &1755653617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51305,6 +52027,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149698
 --- !u!1 &1759229695
 GameObject:
   m_ObjectHideFlags: 0
@@ -51410,6 +52133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[31]RotatingLasersPair (2).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227840
 --- !u!114 &1759229701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51568,6 +52292,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149572
 --- !u!1 &1767636601
 GameObject:
   m_ObjectHideFlags: 0
@@ -51672,6 +52397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -150218
 --- !u!1 &1774601071
 GameObject:
   m_ObjectHideFlags: 0
@@ -51720,6 +52446,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[20]CoreLighting.[1]LightWrapper0
+  NativeTransformInstanceId: 227914
 --- !u!114 &1774601075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51801,6 +52528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149120
 --- !u!114 &1777258126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51955,51 +52683,6 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
---- !u!1 &1778936535
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1778936536}
-  - component: {fileID: 1778936537}
-  m_Layer: 0
-  m_Name: LightTranslationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1778936536
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1778936535}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508243569}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1778936537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1778936535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
-  effectEntries: []
 --- !u!1 &1789881180
 GameObject:
   m_ObjectHideFlags: 0
@@ -52132,6 +52815,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150300
 --- !u!1 &1796029484
 GameObject:
   m_ObjectHideFlags: 0
@@ -52179,6 +52863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149084
 --- !u!23 &1796029487
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -52284,6 +52969,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[10]GlowLineL
+  NativeTransformInstanceId: 227742
 --- !u!114 &1797308532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52570,6 +53256,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149390
 --- !u!1 &1828808374
 GameObject:
   m_ObjectHideFlags: 0
@@ -52743,6 +53430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[39]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150156
 --- !u!114 &1828808379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52822,6 +53510,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3)
+  NativeTransformInstanceId: 227760
 --- !u!114 &1831032823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52991,6 +53680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150244
 --- !u!1 &1845183418
 GameObject:
   m_ObjectHideFlags: 0
@@ -53038,6 +53728,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone)
+  NativeTransformInstanceId: -150716
 --- !u!4 &1845183421
 Transform:
   m_ObjectHideFlags: 0
@@ -53105,6 +53796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[20]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148924
 --- !u!4 &1860905690
 Transform:
   m_ObjectHideFlags: 0
@@ -53153,6 +53845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[28]GradientBackground
+  NativeTransformInstanceId: 227692
 --- !u!114 &1876707754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53280,6 +53973,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[14]BigTrackLaneRings
+  NativeTransformInstanceId: 227784
 --- !u!4 &1880337299
 Transform:
   m_ObjectHideFlags: 0
@@ -53412,6 +54106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms
+  NativeTransformInstanceId: 227828
 --- !u!114 &1884558594
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53479,6 +54174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[12]Spectrograms.[0]Spectrogram.[1]Spectrogram1
+  NativeTransformInstanceId: 227820
 --- !u!23 &1902413621
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -53582,6 +54278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[32]RotatingLasersPair (3).[0]BaseL
+  NativeTransformInstanceId: 227804
 --- !u!1 &1904543158
 GameObject:
   m_ObjectHideFlags: 0
@@ -53686,6 +54383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[24]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148986
 --- !u!1 &1910998304
 GameObject:
   m_ObjectHideFlags: 0
@@ -53733,6 +54431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[12]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148818
 --- !u!23 &1910998307
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -53963,6 +54662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[45]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150940
 --- !u!114 &1915005876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54166,6 +54866,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -150688
 --- !u!114 &1927294585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54369,6 +55070,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149274
 --- !u!114 &1927658115
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54531,6 +55233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2).[1]BoxLight
+  NativeTransformInstanceId: -150678
 --- !u!1 &1932346024
 GameObject:
   m_ObjectHideFlags: 0
@@ -54662,6 +55365,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[43]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150622
+--- !u!1 &1939584636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1939584637}
+  - component: {fileID: 1939584638}
+  m_Layer: 0
+  m_Name: LightColorGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1939584637
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939584636}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508243569}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1939584638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939584636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
+  effectEntries: []
 --- !u!1 &1943431236
 GameObject:
   m_ObjectHideFlags: 0
@@ -54709,6 +55458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[10]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148790
 --- !u!23 &1943431239
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -54797,6 +55547,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[2]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148672
 --- !u!4 &1975749998
 Transform:
   m_ObjectHideFlags: 0
@@ -54934,6 +55685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[30]RotatingLasersPair (1).[0]BaseL.[0]Laser.[1]BoxLight
+  NativeTransformInstanceId: 227842
 --- !u!114 &1976392296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55008,6 +55760,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[33]RotatingLasersPair (4).[0]BaseL.[0]Laser
+  NativeTransformInstanceId: 227890
 --- !u!114 &1979890427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55266,6 +56019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[27]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149028
 --- !u!1 &1999442898
 GameObject:
   m_ObjectHideFlags: 0
@@ -55398,6 +56152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149642
 --- !u!1 &1999848646
 GameObject:
   m_ObjectHideFlags: 0
@@ -55445,6 +56200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148776
 --- !u!23 &1999848649
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -55675,6 +56431,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150758
 --- !u!114 &2002237816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55837,6 +56594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[41]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -150454
 --- !u!1 &2018984644
 GameObject:
   m_ObjectHideFlags: 0
@@ -55884,6 +56642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[18]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148896
 --- !u!4 &2018984647
 Transform:
   m_ObjectHideFlags: 0
@@ -55946,6 +56705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[3]PlayersPlace.[6]Collider
+  NativeTransformInstanceId: 227926
 --- !u!65 &2021053218
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -55998,6 +56758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[9]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148770
 --- !u!4 &2025718150
 Transform:
   m_ObjectHideFlags: 0
@@ -56135,6 +56896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[23]FrontLights.[1]NeonTube (1).[1]BoxLight
+  NativeTransformInstanceId: 227932
 --- !u!114 &2031922967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56266,6 +57028,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[24]ConstructionGlowLine (1).[0]BoxLight
+  NativeTransformInstanceId: 227690
 --- !u!114 &2043972950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56465,6 +57228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149876
 --- !u!114 &2045269266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56668,6 +57432,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[36]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -149778
 --- !u!114 &2046225097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56729,6 +57494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[5]PanelsTrackLaneRing(Clone)
+  NativeTransformInstanceId: -148714
 --- !u!4 &2054963599
 Transform:
   m_ObjectHideFlags: 0
@@ -56810,6 +57576,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[31]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3).[1]BoxLight
+  NativeTransformInstanceId: -149194
 --- !u!23 &2056185161
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -57024,6 +57791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[42]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -150496
 --- !u!1 &2071381060
 GameObject:
   m_ObjectHideFlags: 0
@@ -57197,6 +57965,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[4]NeonTubeBothSidesDirectional
     (3)
+  NativeTransformInstanceId: -149302
 --- !u!114 &2071381065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57331,6 +58100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[35]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149588
 --- !u!1 &2094053899
 GameObject:
   m_ObjectHideFlags: 0
@@ -57503,6 +58273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[37]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional
+  NativeTransformInstanceId: -149848
 --- !u!114 &2094053904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57706,6 +58477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[40]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -150254
 --- !u!114 &2095307101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57736,51 +58508,6 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
---- !u!1 &2097289602
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2097289603}
-  - component: {fileID: 2097289604}
-  m_Layer: 0
-  m_Name: LightColorGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2097289603
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2097289602}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 508243569}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2097289604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2097289602}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
-  effectEntries: []
 --- !u!1 &2098041511
 GameObject:
   m_ObjectHideFlags: 0
@@ -57812,6 +58539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[34]BakedReflectionProbe
+  NativeTransformInstanceId: 227920
 --- !u!114 &2098041513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57828,7 +58556,8 @@ MonoBehaviour:
   DownsampleByHalfCount: 1
   Size: {x: 200, y: 200, z: 200}
   Offset: {x: 0, y: 0, z: 0}
-  ReflectionProbeData: {fileID: 0}
+  ReflectionProbeData: {fileID: 11400000, guid: 313cd98d327d4f4db1abe3be85f1c47c,
+    type: 2}
 --- !u!4 &2098041514
 Transform:
   m_ObjectHideFlags: 0
@@ -57975,6 +58704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[1]NeonTubeBothSidesDirectional.[1]BoxLight
+  NativeTransformInstanceId: -149362
 --- !u!1 &2107618912
 GameObject:
   m_ObjectHideFlags: 0
@@ -58148,6 +58878,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[32]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1)
+  NativeTransformInstanceId: -149246
 --- !u!114 &2107618917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58227,6 +58958,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: DragonsEnvironment.[0]Environment.[4]TrackMirror
+  NativeTransformInstanceId: 227708
 --- !u!23 &2118156698
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -58433,6 +59165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[34]BigTrackLaneRing(Clone).[2]NeonTubeBothSidesDirectional
     (1).[1]BoxLight
+  NativeTransformInstanceId: -149516
 --- !u!1 &2143071193
 GameObject:
   m_ObjectHideFlags: 0
@@ -58606,6 +59339,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[44]BigTrackLaneRing(Clone).[3]NeonTubeBothSidesDirectional
     (2)
+  NativeTransformInstanceId: -150786
 --- !u!114 &2143071198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58740,6 +59474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[33]BigTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -149336
 --- !u!1 &2146148786
 GameObject:
   m_ObjectHideFlags: 0
@@ -58787,6 +59522,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GameCore.[13]PanelsTrackLaneRing(Clone).[0]Ring
+  NativeTransformInstanceId: -148832
 --- !u!23 &2146148789
 MeshRenderer:
   m_ObjectHideFlags: 0

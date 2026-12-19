@@ -451,11 +451,8 @@ namespace Beatmap.V3
                                 else
                                     Debug.LogWarning($"Duplicate key {n.Key} found in point definitions");
                             }
-
-                            break;
                         }
-
-                        if (node is JSONObject nodeObj)
+                        else if (node is JSONObject nodeObj)
                         {
                             foreach (var n in nodeObj)
                             {
@@ -464,11 +461,10 @@ namespace Beatmap.V3
                                 else
                                     Debug.LogWarning($"Duplicate key {n.Key} found in point definitions");
                             }
-
-                            break;
                         }
+                        else
+                            Debug.LogWarning("Could not read point definitions");
 
-                        Debug.LogWarning("Could not read point definitions");
                         map.CustomData.Remove(key);
                         break;
                     case "environment":
@@ -485,10 +481,10 @@ namespace Beatmap.V3
                                     materials.Add(n.Key, V3Material.GetFromJson(n.Value.AsObject));
                                 else
                                     Debug.LogWarning($"Duplicate key {n.Key} found in materials");
-                            break;
                         }
+                        else
+                            Debug.LogWarning("Could not read materials");
 
-                        Debug.LogWarning("Could not read materials");
                         map.CustomData.Remove(key);
                         break;
                     case "time":

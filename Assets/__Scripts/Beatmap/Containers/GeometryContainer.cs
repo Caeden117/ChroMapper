@@ -1,4 +1,5 @@
 using Beatmap.Animations;
+using Beatmap.Appearances;
 using Beatmap.Base;
 using Beatmap.Base.Customs;
 using Beatmap.Enums;
@@ -27,6 +28,66 @@ namespace Beatmap.Containers
 
         public ObjectAnimator MaterialAnimator;
 
+        internal BaseMaterial MaterialDefinition;
+        internal int MaterialUpdateVersion;
+
+        // Transform and material tracks share this block, so either writer invalidates the other's cached state.
+        internal override void UpdateMaterials()
+        {
+            MaterialUpdateVersion++;
+            base.UpdateMaterials();
+        }
+
+        internal enum GeometryType
+        {
+            Sphere,
+            Capsule,
+            Cylinder,
+            Cube,
+            Plane,
+            Quad,
+            Triangle
+        }
+
+        internal sealed class RegexLookup
+        {
+            private readonly Dictionary<string, RegexMatches> patterns = new();
+
+            internal RegexMatches GetOrCreate(string pattern)
+            {
+                if (patterns.TryGetValue(pattern, out var matches))
+                    return matches;
+
+                matches = new RegexMatches(pattern);
+                patterns.Add(pattern, matches);
+                return matches;
+            }
+        }
+
+        internal sealed class RegexMatches
+        {
+            private readonly Regex regex;
+            private readonly List<(ChromaIDMarker, ChromaIDMarker)> matches = new();
+            private int evaluatedCount;
+
+            internal RegexMatches(string pattern) => regex = new Regex(
+                pattern,
+                RegexOptions.CultureInvariant | RegexOptions.ECMAScript | RegexOptions.Compiled);
+
+            internal List<(ChromaIDMarker, ChromaIDMarker)> Match(List<ChromaIDMarker> markers)
+            {
+                // Replay appends clones with final IDs, so only those new markers need testing.
+                for (; evaluatedCount < markers.Count; evaluatedCount++)
+                {
+                    var marker = markers[evaluatedCount];
+                    if (regex.IsMatch(marker.ChromaID))
+                        matches.Add((marker, marker));
+                }
+
+                return matches;
+            }
+        }
+
         public override void UpdateGridPosition()
         {
         }
@@ -35,11 +96,35 @@ namespace Beatmap.Containers
             BaseEnvironmentEnhancement eh,
             ref GameObject prefab,
             BeatmapRuntimeContext context,
-            TracksManager tracksManager)
+            TracksManager tracksManager) =>
+            SpawnGeometry(eh, ref prefab, context, tracksManager, null);
+
+        internal static GeometryContainer SpawnGeometry(
+            BaseEnvironmentEnhancement eh,
+            ref GameObject prefab,
+            BeatmapRuntimeContext context,
+            TracksManager tracksManager,
+            RegexLookup regexLookup)
         {
+            RegexMatches lookupRegex = null;
+            if (eh.Geometry == null && eh.LookupMethod == EnvironmentLookupMethod.Regex)
+            {
+                try
+                {
+                    lookupRegex = regexLookup != null
+                        ? regexLookup.GetOrCreate(eh.ID)
+                        : new RegexMatches(eh.ID);
+                }
+                catch (ArgumentException exception)
+                {
+                    Debug.LogError($"Error processing environment data for: ID [\"{eh.ID}\"] using method [Regex]. "
+                        + $"{BeatmapLogContext.Describe(eh)}\n{exception.Message}");
+                    return null;
+                }
+            }
             var container = Instantiate(prefab).GetComponent<GeometryContainer>();
             if (context.Descriptor != null)
-                SceneManager.MoveGameObjectToScene(container.gameObject, context.Descriptor.gameObject.scene);
+                SceneManager.MoveGameObjectToScene(container.gameObject, context.Descriptor.OwnedScene);
             container.Context = context;
             container.Animator.Context = context;
             container.Animator.TracksManager = tracksManager;
@@ -64,7 +149,12 @@ namespace Beatmap.Containers
             if (eh.Geometry != null)
             {
                 // Continue with geometry generation if the Geometry object is defined
-                GeneratePrimitiveGeometry(container, eh, context);
+                if (!GeneratePrimitiveGeometry(container, eh, context))
+                {
+                    DestroyImmediate(container.gameObject);
+                    return null;
+                }
+
                 // Primitive geometry is owned by this container, so its existing single-target animator remains valid.
                 container.Animator.AttachToGeometry(eh);
             }
@@ -72,51 +162,79 @@ namespace Beatmap.Containers
             {
                 // EnvironmentEnhancementWith*Track* regression tests require OEM hierarchies to remain intact; each
                 // matched object receives a data-only track controller instead of sharing the container transform.
-                GenerateEnvironmentEnhancement(container, eh, context, tracksManager);
+                GenerateEnvironmentEnhancement(container, eh, context, tracksManager, lookupRegex);
                 container.Animator.enabled = false;
             }
 
-            container.gameObject.SetActive(true);
+            container.gameObject.SetActive(eh.Geometry == null || eh.Active == null || eh.Active.AsBool);
             container.UpdateCollisionGroups();
 
             return container;
         }
 
-        private static void GeneratePrimitiveGeometry(
+        private static bool GeneratePrimitiveGeometry(
             GeometryContainer container,
             BaseEnvironmentEnhancement eh,
             BeatmapRuntimeContext ctx)
         {
-            PrimitiveType type;
-            if (eh.Geometry[eh.GeometryKeyType] == "Triangle")
-                type = PrimitiveType.Quad;
-            else
+            if (!Enum.TryParse(eh.Geometry[eh.GeometryKeyType].Value, out GeometryType geometryType)
+                || !Enum.IsDefined(typeof(GeometryType), geometryType))
             {
-                if (!Enum.TryParse(eh.Geometry[eh.GeometryKeyType], out type))
-                    Debug.LogError($"Invalid geometry type '{(string)eh.Geometry[eh.GeometryKeyType]}'! {BeatmapLogContext.Describe(eh)}");
+                Debug.LogError($"Invalid geometry type '{(string)eh.Geometry[eh.GeometryKeyType]}'! {BeatmapLogContext.Describe(eh)}");
+                return false;
             }
 
-            var shape = GameObject.CreatePrimitive(type);
+            container.MaterialDefinition = GeometryAppearanceSO.ResolveMaterial(eh);
+            var shader = GeometryAppearanceSO.ResolveShader(container.MaterialDefinition, eh);
+            var primitiveType = geometryType == GeometryType.Triangle
+                ? PrimitiveType.Quad
+                : (PrimitiveType)geometryType;
+            var shape = GameObject.CreatePrimitive(primitiveType);
             shape.transform.SetParent(container.transform);
             shape.layer = container.gameObject.layer;
             container.MpbController.Renderers = new() { shape.GetComponent<MeshRenderer>() };
 
-            var collider = shape.GetComponentInChildren<Collider>();
-            if (collider != null) DestroyImmediate(collider);
-
-            if (eh.Geometry[eh.GeometryKeyType] == "Triangle")
+            var collider = shape.GetComponent<Collider>();
+            var collisionKey = Settings.Instance.MapVersion == 2
+                ? "_collision"
+                : "collision";
+            var collision = eh.Geometry.GetValueOrDefault(collisionKey, null)?.AsBool ?? false;
+            // Physical colliders shorten preview light beams. Selection uses the container's separate IntersectionCollider.
+            if (!collision && collider != null)
             {
-                if (triangleMesh == null) triangleMesh = CreateTriangleMesh();
-                shape.GetComponent<MeshFilter>().sharedMesh = triangleMesh;
+                DestroyImmediate(collider);
+                collider = null;
             }
 
-            // Handle components if needed
-            var descriptor = ctx.Descriptor;
-            // if (descriptor == null) return;
-
-            if (eh.Components?.HasKey("ILightWithId") ?? false)
+            if (geometryType == GeometryType.Triangle)
             {
-                var controller = shape.AddComponent<ParametricBloomFogLightController>();
+                if (triangleMesh == null)
+                    triangleMesh = CreateTriangleMesh();
+
+                shape.GetComponent<MeshFilter>().sharedMesh = triangleMesh;
+                if (collision && collider is MeshCollider meshCollider)
+                    meshCollider.sharedMesh = triangleMesh;
+
+            }
+
+            // Editor picking and outlines use the visible mesh even when physical light collision is disabled.
+            var mesh = shape.GetComponent<MeshFilter>().sharedMesh;
+            container.SelectionMpbController.Renderers[0].GetComponent<MeshFilter>().sharedMesh = mesh;
+            // Assign the mesh before OnEnable registers the selection collider.
+            shape.SetActive(false);
+            var selectionCollider = shape.AddComponent<IntersectionCollider>();
+            selectionCollider.Mesh = mesh;
+            container.Colliders.Add(selectionCollider);
+            shape.SetActive(true);
+
+            var descriptor = ctx.Descriptor;
+            var explicitLight = eh.Components?.HasKey("ILightWithId") ?? false;
+            // Chroma's light presets own their physical and fog light components even without a components payload.
+            ParametricBloomFogLightController controller = null;
+            if (GeometryAppearanceSO.IsLightType(shader) || explicitLight)
+            {
+                shape.SetActive(false);
+                controller = shape.AddComponent<ParametricBloomFogLightController>();
                 var light = shape.AddComponent<ParametricBoxLight>();
                 light.UpdateTransform = false;
                 light.Renderer = container.MpbController.Renderers[0];
@@ -125,27 +243,36 @@ namespace Beatmap.Containers
                 var bf = shape.AddComponent<BloomFogObject>();
                 controller.BloomFog = bf;
 
-                controller.Type = eh.LightType ?? 0;
-                descriptor.Register(controller, eh.LightID);
+                // Native generated lights keep the unregistered ID -1 until ILightWithId supplies a group.
+                controller.Type = eh.LightType ?? (explicitLight
+                    ? 0
+                    : -1);
+                if (descriptor != null && controller.Type >= 0)
+                    descriptor.Register(controller, eh.LightID);
+
+                shape.SetActive(true);
             }
 
             if (eh.Components?.HasKey("TubeBloomPrePassLight") ?? false)
             {
                 var ppLight = eh.Components["TubeBloomPrePassLight"];
-                var controller = shape.GetComponent<ParametricBloomFogLightController>();
-                if (controller == null) return;
-                if (ppLight["colorAlphaMultiplier"] != null)
+                if (controller != null && ppLight["colorAlphaMultiplier"] != null)
                     controller.SetColorAlphaMultiplier(ppLight["colorAlphaMultiplier"]);
-                if (ppLight["bloomFogIntensityMultiplier"] != null)
+
+                if (controller != null && ppLight["bloomFogIntensityMultiplier"] != null)
                     controller.SetBloomFogIntensityMultiplier(ppLight["bloomFogIntensityMultiplier"]);
+
             }
+
+            return true;
         }
 
         private static void GenerateEnvironmentEnhancement(
             GeometryContainer container,
             BaseEnvironmentEnhancement eh,
             BeatmapRuntimeContext ctx,
-            TracksManager tracksManager)
+            TracksManager tracksManager,
+            RegexMatches lookupRegex)
         {
             // Get descriptor of currently loaded environment
             var descriptor = ctx.Descriptor;
@@ -156,7 +283,9 @@ namespace Beatmap.Containers
             // Use the ID / Lookup method to find our target marker
             var chromaIDMarkers = descriptor.ChromaIDMarkers;
             // Yes, all the matching IDs, don't ask me why
-            var targetObjects = chromaIDMarkers.Where(marker => FindMarker(marker, eh)).Select(x => (x, x)).ToList();
+            var targetObjects = lookupRegex != null
+                ? lookupRegex.Match(chromaIDMarkers)
+                : chromaIDMarkers.Where(marker => FindMarker(marker, eh)).Select(x => (x, x)).ToList();
 
             // Mirror Chroma's lookup warning format so missing enhancements can be compared between the editor
             // and game.
@@ -166,19 +295,17 @@ namespace Beatmap.Containers
                     $"Environment enhancement ID [\"{eh.ID}\"] using method [{eh.LookupMethod:G}] found nothing. {BeatmapLogContext.Describe(eh)}");
             }
 
-            // We need to handle duplicates if defined!
             if (eh.Duplicate != null)
             {
-                // Chroma precheck this and throws, but we don't care but we also do not want to destroy our PC
-                // Also if this value is a lil inaccurate, feel free to change
+                // Cap the number of matched source objects before cloning each source's hierarchy.
                 if (targetObjects.Count > 100)
                 {
                     Debug.LogError(
-                        $"Extreme value reached, you are attempting to duplicate over 100 objects! Environment enhancements stopped. {BeatmapLogContext.Describe(eh)}");
+                        $"Skipped environment duplication with {targetObjects.Count} source objects (limit 100). "
+                        + BeatmapLogContext.Describe(eh));
                     return;
                 }
 
-                // Because we are duplicating, we make a new target list
                 var newTargetObjects = new List<(ChromaIDMarker, ChromaIDMarker)>();
                 var duplicates = eh.Duplicate.Value;
                 foreach (var (original, _) in targetObjects)
@@ -189,20 +316,28 @@ namespace Beatmap.Containers
                         // scene before parenting. Parenting during Instantiate can place it in the mapper
                         // scene, where it would survive an environment reload.
                         var duplicateObject = Instantiate(original.gameObject);
+                        descriptor.EnhancementState?.AddClone(duplicateObject);
                         SceneManager.MoveGameObjectToScene(duplicateObject, original.gameObject.scene);
                         duplicateObject.transform.SetParent(original.transform.parent, true);
                         var duplicate = duplicateObject.GetComponent<ChromaIDMarker>();
                         var originalParentId = duplicate.ChromaID;
-                        duplicate.ChromaID = original.ChromaID[..(original.ChromaID.LastIndexOf(']') + 1)]
-                            + duplicate.name;
+                        var nameStart = original.ChromaID.Length - original.name.Length;
+                        var siblingIndexStart = original.ChromaID.LastIndexOf('[', nameStart - 1);
+                        var parentId = original.ChromaID[..siblingIndexStart];
+                        var siblingIndex = descriptor.AllocateCloneSiblingIndex(parentId);
+                        duplicate.ChromaID = parentId + $"[{siblingIndex}]" + duplicate.name;
+                        descriptor.CopyCloneChildCount(originalParentId, duplicate.ChromaID);
                         // GetComponentsInChildren includes the root marker, whose final ChromaID was assigned
                         // above. Rewrite only child IDs to avoid appending a second "(Clone)" to the root.
                         foreach (var childMarker in duplicateObject.GetComponentsInChildren<ChromaIDMarker>())
                         {
+                            // Exported native object order describes the source hierarchy, not newly created clones.
+                            childMarker.NativeTransformInstanceId = 0;
                             if (childMarker != duplicate)
                             {
-                                childMarker.ChromaID =
-                                    childMarker.ChromaID.Replace(originalParentId, duplicate.ChromaID);
+                                var childId = childMarker.ChromaID.Replace(originalParentId, duplicate.ChromaID);
+                                descriptor.CopyCloneChildCount(childMarker.ChromaID, childId);
+                                childMarker.ChromaID = childId;
                             }
 
                             descriptor.ChromaIDMarkers.Add(childMarker);
@@ -241,9 +376,19 @@ namespace Beatmap.Containers
             // Apply enhancements to each target object (original or duplicates)
             foreach (var (original, target) in targetObjects)
             {
-                if (eh.Active != null) target.gameObject.SetActive(eh.Active.AsBool);
+                if (eh.Active != null)
+                {
+                    target.gameObject.SetActive(eh.Active.AsBool);
+                    // Scene builds skip lights under objects that start inactive; _active:true
+                    // revives such branches (BTS's PillarPairs). Registering before the
+                    // post-enhancement Reinitialize lets the event insert cover them. Only
+                    // scene originals are swept: clones' lights are registered by the
+                    // enhancement's own controller loop below.
+                    if (eh.Active.AsBool && ReferenceEquals(target, original))
+                        descriptor.RegisterUnregisteredLights(target.gameObject);
+                }
 
-                var boxLight = eh.Position != null || eh.LocalPosition != null || eh.Scale != null || eh.Track != null
+                var boxLight = eh.Position != null || eh.LocalPosition != null || eh.Scale != null || eh.TrackNames.Count > 0
                     ? target.GetComponentInChildren<ParametricBoxLight>(true)
                     : null;
                 if (boxLight != null)
@@ -271,22 +416,28 @@ namespace Beatmap.Containers
 
                 // A track with no transform property must be inert; a present property is applied directly to each
                 // matched transform by its own animator, matching Chroma without flattening the OEM hierarchy.
-                if (eh.Track != null)
+                if (eh.TrackNames.Count > 0)
                 {
-                    var animator = container.gameObject.AddComponent<ObjectAnimator>();
+                    var animator = tracksManager.CreateEnvironmentAnimator(container.gameObject, target.transform);
                     animator.Context = ctx;
                     animator.TracksManager = tracksManager;
                     animator.AttachToEnvironmentObject(
                         target.transform,
-                        eh.Track,
+                        eh.TrackNames,
                         v2,
                         boxLight);
+                    tracksManager.BindEnvironmentAnimatorHierarchy(target.transform);
                     if (target.transform == descriptor.transform
                         || descriptor.transform.IsChildOf(target.transform))
-                        tracksManager.BindFogComponentTarget(eh.Track);
+                    {
+                        foreach (var name in eh.TrackNames)
+                        {
+                            tracksManager.BindFogComponentTarget(name);
+                        }
+                    }
                 }
 
-                if (eh.Duplicate != null) HandleDuplicateComponents(original.transform, target.transform);
+                if (eh.Duplicate != null) HandleDuplicateComponents(target.transform, target.transform);
 
                 foreach (var controller in target.GetComponentsInChildren<LightController>(true))
                 {
@@ -315,25 +466,24 @@ namespace Beatmap.Containers
 
             return;
 
-            void HandleDuplicateComponents(Transform original, Transform target)
+            void HandleDuplicateComponents(Transform target, Transform duplicateRoot)
             {
-                // var originalComponents = original.GetComponents<MonoBehaviour>();
                 var targetComponents = target.GetComponents<MonoBehaviour>();
 
                 for (var i = 0; i < targetComponents.Length; i++)
                 {
-                    // var originalComponent = originalComponents[i];
                     var targetComponent = targetComponents[i];
 
                     switch (targetComponent)
                     {
                         case TrackLaneRing trackLaneRing:
-                            // var originalTrackLaneRing = (TrackLaneRing)originalComponent;
-                            // _trackLaneRingOffset.CopyRing(originalTrackLaneRing, trackLaneRing);
-
                             if (trackLaneRing.ParentManager != null && !trackLaneRing.ParentManager.SpawnAsChildren)
                                 trackLaneRing.ParentManager.Rings.Add(trackLaneRing);
 
+                            break;
+
+                        case DisableWhenMirrorIsEnabled mask:
+                            mask.RestoreClonedActivation(duplicateRoot);
                             break;
 
                         case StateManager<BaseEvent> effect:
@@ -343,11 +493,7 @@ namespace Beatmap.Containers
                 }
 
                 foreach (Transform newTarget in target)
-                {
-                    var index = newTarget.GetSiblingIndex();
-                    // in the future, we might need the original
-                    HandleDuplicateComponents(newTarget, newTarget);
-                }
+                    HandleDuplicateComponents(newTarget, duplicateRoot);
             }
         }
 
@@ -358,7 +504,6 @@ namespace Beatmap.Containers
                 EnvironmentLookupMethod.StartsWith => marker.ChromaID.StartsWith(eh.ID),
                 EnvironmentLookupMethod.EndsWith => marker.ChromaID.EndsWith(eh.ID),
                 EnvironmentLookupMethod.Contains => marker.ChromaID.Contains(eh.ID),
-                EnvironmentLookupMethod.Regex => Regex.IsMatch(marker.ChromaID, eh.ID),
                 _ => throw new ArgumentException($"Unknown lookup method {eh.LookupMethod}"),
             };
 

@@ -58,6 +58,16 @@ public class BasicEventEffectManager : MonoBehaviour
         foreach (var manager in Effects) manager.Initialize();
     }
 
+    internal void ReinitializeRingEffects()
+    {
+        RemoveDisabledRingPositionEffects();
+        foreach (var effect in Effects)
+        {
+            if (effect is TrackLaneRingsRotationEffect or TrackLaneRingsPositionEffect)
+                effect.Initialize();
+        }
+    }
+
     // BTS disables its ring-position spawner. Remove both scene effects and newly cloned effects after
     // enhancement setup, so Event 8 cannot compress the rings or initialize an inert clone. Caused issues in The 15 Sublimit.
     private void RemoveDisabledRingPositionEffects()
@@ -74,6 +84,37 @@ public class BasicEventEffectManager : MonoBehaviour
     public void Refresh()
     {
         foreach (var manager in Effects) manager.Refresh();
+    }
+
+    internal Action CaptureRegistrations()
+    {
+        var entries = effectEntries.ToArray();
+        var effects = Effects.ToArray();
+        var restoreLights = effects.OfType<BasicLightEffect>()
+            .Select(effect => effect.CaptureRegistrations()).ToArray();
+        return () =>
+        {
+            effectEntries.Clear();
+            effectEntries.AddRange(entries);
+            Effects.Clear();
+            Effects.AddRange(effects);
+            EventTypeToEffects.Clear();
+            foreach (var entry in entries)
+            {
+                if (!EventTypeToEffects.TryGetValue(entry.Type, out var group))
+                {
+                    group = new List<StateManager<BaseEvent>>();
+                    EventTypeToEffects.Add(entry.Type, group);
+                }
+
+                if (Effects.Contains(entry.Manager))
+                    group.Add(entry.Manager);
+            }
+
+            foreach (var restore in restoreLights)
+                restore();
+
+        };
     }
 
     public bool InsertData(BaseEvent data)
@@ -101,6 +142,28 @@ public class BasicEventEffectManager : MonoBehaviour
         }
 
         return marked;
+    }
+
+    internal void PopulateReinitializedData(IEnumerable<BaseEvent> data)
+    {
+        SetLightTimelinePopulation(true);
+        try
+        {
+            InsertData(data);
+        }
+        finally
+        {
+            SetLightTimelinePopulation(false);
+        }
+    }
+
+    private void SetLightTimelinePopulation(bool populating)
+    {
+        foreach (var effect in Effects)
+        {
+            if (effect is BasicLightEffect light)
+                light.SetTimelinePopulation(populating);
+        }
     }
 
     public bool InsertData(int type, IEnumerable<BaseEvent> data)
@@ -136,6 +199,12 @@ public class BasicEventEffectManager : MonoBehaviour
         }
 
         return effects.Count > 0;
+    }
+
+    public void ReloadEvents(IEnumerable<BaseEvent> data)
+    {
+        Reinitialize();
+        PopulateReinitializedData(data);
     }
 
     public void RecomputeSongBpmTimes(IEnumerable<BaseEvent> data)
@@ -241,6 +310,10 @@ public class BasicEventEffectManager : MonoBehaviour
         else
             Debug.LogError($"Could not find manager for event type [{controller.Type}], light ID [{controller.ID}], object [{controller.name}].", controller);
     }
+
+    public bool IsRegistered(LightController controller) => Effects
+        .OfType<BasicLightEffect>()
+        .Any(effect => effect.IsRegistered(controller));
 }
 
 [Serializable]

@@ -90,70 +90,68 @@ public class LoadedDifficultySelectController : MonoBehaviour
         // If saving, wait until it's done
         while (autoSaveController.IsSaving) ;
 
-        var currentPlatform = EnvironmentInfoHelper.GetCurrentEnvironment();
-        
+        var song = BeatSaberSongContainer.Instance;
         var infoDifficulty = setDifficulties[value];
-        BeatSaberSongContainer.Instance.MapDifficultyInfo = infoDifficulty;
-        var nextPlatform = EnvironmentInfoHelper.GetCurrentEnvironment(infoDifficulty);
-        
-        var customPlat = false;
-        // if (!string.IsNullOrEmpty(info.CustomEnvironmentMetadata.Name))
-        // {
-        //     if (CustomPlatformsLoader
-        //             .Instance.GetAllEnvironmentIds()
-        //             .IndexOf(info.CustomEnvironmentMetadata.Name)
-        //         >= 0)
-        //         customPlat = true;
-        // }
+        var newMap = BeatSaberSongUtils.GetMapFromInfoFiles(song.Info, infoDifficulty);
+        if (newMap == null)
+        {
+            dropdown.SetValueWithoutNotify(previousDropdownValue);
+            yield break;
+        }
 
-        // Enhancements mutate native objects and can reparent them out of their scene. Release those targets
-        // before track reset, and reload an enhanced environment even when both difficulties select the same one.
-        var reloadEnhancedEnvironment = BeatSaberSongContainer.Instance.Map.EnvironmentEnhancements.Count > 0;
-        var reloadEnvironment = currentPlatform != nextPlatform || customPlat || reloadEnhancedEnvironment;
+        var descriptor = context.Descriptor;
+        var platform = context.EnvironmentList.GetEnvironmentOrDefault(
+            EnvironmentInfoHelper.GetCurrentEnvironment(infoDifficulty));
+
+        // Enhancements and legacy removal change the scene's objects even when the environment ID stays the same.
+        var reloadEnvironment = descriptor.ID != platform.ID
+            || song.Map.EnvironmentEnhancements.Count > 0
+            || HasEnvironmentRemoval(song.MapDifficultyInfo, song.Map.MajorVersion)
+            || HasEnvironmentRemoval(infoDifficulty, newMap.MajorVersion);
+        var previousScene = descriptor.OwnedScene;
         if (reloadEnvironment)
-            context.Descriptor.PrepareForUnload();
+            descriptor.PrepareForUnload();
 
         mapLoader.DestroyTrackBoundEnvironmentObjects();
         if (reloadEnvironment)
         {
             context.SetEnvironment(null);
-            var sceneUnload = SceneManager.UnloadSceneAsync(currentPlatform);
-            while (!sceneUnload.isDone) yield return null;
-
-            var platform = context.EnvironmentList.GetEnvironmentOrDefault(nextPlatform);
-
-            // if (customPlat)
-            //     platform = CustomPlatformsLoader.Instance.LoadPlatform(info.CustomEnvironmentMetadata.Name, platform);
+            var sceneUnload = SceneManager.UnloadSceneAsync(previousScene);
+            while (!sceneUnload.isDone)
+                yield return null;
 
             var sceneLoad = SceneManager.LoadSceneAsync(platform.ID, LoadSceneMode.Additive);
-            while (!sceneLoad.isDone) yield return null;
+            while (!sceneLoad.isDone)
+                yield return null;
 
-            var descriptor = FindAnyObjectByType<EnvironmentDescriptor>();
-
-            context.SetEnvironment(descriptor);
-
-            // this is already handled from LoadedDifficultyChangedEvent it seems
-            // LoadInitialMap.PopulateColorsFromMapInfo(descriptor);
-            // LoadInitialMap.UpdateObjectContainerColors(descriptor.ColorScheme);
-
-            // amazing spaghetti code
+            descriptor = FindAnyObjectByType<EnvironmentDescriptor>();
         }
 
-        var newMap = BeatSaberSongUtils.GetMapFromInfoFiles(
-            BeatSaberSongContainer.Instance.Info,
-            BeatSaberSongContainer.Instance.MapDifficultyInfo);
-        BeatSaberSongContainer.Instance.Map = newMap;
+        // Environment initialization reads the incoming difficulty's removal instructions and map version.
+        song.MapDifficultyInfo = infoDifficulty;
+        song.Map = newMap;
+        if (reloadEnvironment)
+        {
+            context.SetEnvironment(descriptor);
+            yield return descriptor.SpectrogramDataProvider.WaitForPreparation();
+        }
+        else
+            context.ApplyDifficultyGraphics(infoDifficulty);
+
         mapLoader.UpdateMapData(newMap);
-        mapLoader.HardRefreshBeforeEditorStateRestore(context.Descriptor);
+        mapLoader.HardRefreshBeforeEditorStateRestore();
 
         previousDropdownValue = value;
 
-        // A great way to get ghost objects without this
         beatmapActionContainer.ClearBeatmapActions();
         SelectionController.DeselectAll();
 
         OnLoadedDifficultyChanged?.Invoke();
     }
+
+    private static bool HasEnvironmentRemoval(InfoDifficulty difficulty, int mapVersion) =>
+        BeatmapRuntimeContext.GetEnvironmentRemovals(difficulty) is { } removals
+        && (mapVersion == 2 || removals.Count > 0);
 
     public void Disable() => gameObject.SetActive(false);
 }

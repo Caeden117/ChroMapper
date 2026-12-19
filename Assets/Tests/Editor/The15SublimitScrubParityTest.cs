@@ -1003,8 +1003,7 @@ namespace Tests.Editor
         [UnityOneTimeTearDown]
         public IEnumerator RestoreEmptySharedMap()
         {
-            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" },
-                forceSceneReload: true);
+            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" });
             TestUtils.CaptureCurrentMapAsSharedBaseline();
         }
     }

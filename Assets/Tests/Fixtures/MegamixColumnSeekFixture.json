@@ -1,0 +1,23 @@
+{
+  "version": "3.3.0",
+  "basicBeatmapEvents": [],
+  "customData": {
+    "environment": [
+      {"geometry":{"type":"Triangle","material":"c1"},"track":"eA0","scale":[23.918074,12.131342,1],"position":[20.975288,1.168025,83.938812],"rotation":[298.884552,202.5,180]},
+      {"geometry":{"type":"Triangle","material":"c1"},"track":"eA10","scale":[19.313942,14.033207,-1],"position":[10.715226,1.168025,87.169067],"rotation":[65.318039,11.25,0]}
+    ],
+    "customEvents": [
+      {"b":-1,"t":"AssignTrackParent","d":{"childrenTracks":["eA0","eA10"],"parentTrack":"eAParent","worldPositionStays":true}},
+      {"b":176,"t":"AnimateTrack","d":{"track":"eAParent","duration":16,"position":[[0,0,0,0],[0,0,-110,1,"easeInSine"]]}},
+      {"b":178,"t":"AnimateTrack","d":{"track":"eA0","duration":16,"position":[[-84.907288,-30,1300,0],[-643.748119,-30,-20,1]],"rotation":[[0,110,0,0],[0,90,0,1]],"scale":[[0.01,0.01,0.01,0],[1107.518933,118.395487,1,0.05]]}},
+      {"b":192,"t":"AnimateTrack","d":{"track":"eAParent","duration":0,"position":[0,-100000,-100000]}},
+      {"b":218,"t":"AnimateTrack","d":{"track":"eA10","duration":16,"position":[[-80.225313,-30,1300,0],[-642.489038,-30,-20,1]],"rotation":[[0,110,0,0],[0,90,0,1]],"scale":[[0.01,0.01,0.01,0],[917.875828,240.303903,1,0.05]]}}
+    ],
+    "materials": {
+      "c1": {
+        "color": [0.528,0.434,0.302,1],
+        "shader": "Standard"
+      }
+    }
+  }
+}

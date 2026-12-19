@@ -12,13 +12,28 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
     public LightPairRotation Visual;
 
     private System.Func<float, float> positionSampler;
+    private Transform parentRingTransform;
+    private TrackLaneRingsPositionEffect parentRingPositionEffect;
+    private int parentRingIndex = -1;
 
     public void BindPositionSampler(System.Func<float, float> sampler)
     {
         positionSampler = sampler;
     }
 
-    private float GetUnanimatedPositionZ(float jsonTime) => Visual.transform.position.z;
+    private float GetDefaultPositionZ(float callbackSeconds)
+    {
+        if (parentRingPositionEffect != null
+            && parentRingPositionEffect.TrySampleRingWorldPositionZ(
+                parentRingIndex,
+                callbackSeconds,
+                out var ringWorldZ))
+        {
+            return ringWorldZ + (Visual.transform.position.z - parentRingTransform.position.z);
+        }
+
+        return Visual.transform.position.z;
+    }
 
     private void Awake()
     {
@@ -33,9 +48,40 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
             throw new System.InvalidOperationException(
                 $"LightPairRotationEffect on '{name}' has no LightPairRotation visual.");
 
+        if (parentRingPositionEffect != null)
+            parentRingPositionEffect.InvalidatedFrom -= InvalidateFrom;
+
+        parentRingTransform = null;
+        parentRingPositionEffect = null;
+        parentRingIndex = -1;
+        if (Visual.UseZPositionForAngleOffset)
+        {
+            var ring = Visual.GetComponentInParent<TrackLaneRing>();
+            var manager = ring != null ? ring.ParentManager : null;
+            var ringPositionEffect = manager != null ? manager.GetComponent<TrackLaneRingsPositionEffect>() : null;
+            if (ringPositionEffect != null
+                && (ringPositionEffect.Visual == null || ringPositionEffect.Visual.enabled)
+                && manager.Rings != null)
+            {
+                var ringIndex = manager.Rings.IndexOf(ring);
+                if (ringIndex >= 0)
+                {
+                    parentRingTransform = ring.transform;
+                    parentRingPositionEffect = ringPositionEffect;
+                    parentRingIndex = ringIndex;
+                    parentRingPositionEffect.InvalidatedFrom += InvalidateFrom;
+                }
+            }
+        }
+
         Visual.Initialize();
-        positionSampler ??= GetUnanimatedPositionZ;
         base.Initialize();
+    }
+
+    private void OnDestroy()
+    {
+        if (parentRingPositionEffect != null)
+            parentRingPositionEffect.InvalidatedFrom -= InvalidateFrom;
     }
 
     protected override LightPairRotationStateData CreateState(BaseEvent data) => new(data);
@@ -178,7 +224,9 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
             {
                 var callbackBeat = Atsc.GetBeatFromSeconds(current.CallbackSeconds);
                 var jsonTime = (float)BeatSaberSongContainer.Instance.Map.SongBpmTimeToJsonTime(callbackBeat);
-                var positionZ = positionSampler(jsonTime);
+                var positionZ = positionSampler != null
+                    ? positionSampler(jsonTime)
+                    : GetDefaultPositionZ(current.CallbackSeconds);
                 current.RandomStartRotation += positionZ * Visual.ZPositionAngleOffsetScale;
             }
         }
@@ -194,30 +242,33 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
 
     private void ApplyRotationEvent(LightPairRotationStateData state, bool left)
     {
-        var value = (float)state.Base.Value;
+        var eventValue = state.Base.Value;
+        var resolvedSpeed = (float)eventValue;
         var lockRotation = state.Base.CustomLockRotation == true;
 
-        if (value > 0)
+        if (eventValue > 0)
         {
             // Heck gives the modern speed key precedence over V2 preciseSpeed.
             if (state.Base.CustomSpeed.HasValue)
-                value = state.Base.CustomSpeed.Value;
+                resolvedSpeed = state.Base.CustomSpeed.Value;
             else if (state.Base.CustomPreciseSpeed.HasValue)
-                value = state.Base.CustomPreciseSpeed.Value;
+                resolvedSpeed = state.Base.CustomPreciseSpeed.Value;
         }
 
         var direction = left ? state.RandomDirection : -state.RandomDirection;
         if (state.Base.CustomDirection.HasValue)
         {
             // Chroma mirrors explicit direction by side: dir 0 is negative-left and
-            // positive-right, while dir 1 is the inverse.
-            if (state.Base.CustomDirection.Value == 0)
-                direction = left ? -1f : 1f;
-            else
-                direction = left ? 1f : -1f;
+            // positive-right, dir 1 is the inverse, and unknown values keep the side default.
+            direction = state.Base.CustomDirection.Value switch
+            {
+                0 => left ? -1f : 1f,
+                1 => left ? 1f : -1f,
+                _ => direction
+            };
         }
 
-        if (value == 0)
+        if (eventValue == 0)
         {
             // Chroma's lock extension disables motion but deliberately retains the reached
             // angle; without lock, Beat Saber resets only the relevant side to its rest angle.
@@ -237,24 +288,24 @@ public class LightPairRotationEffect : BasicMovementEffect<LightPairRotationStat
             return;
         }
 
-        if (value < 0)
+        if (eventValue < 0)
             return;
 
-        // Positive events restart only their addressed side at the shared random offset,
-        // then use Beat Saber's fixed twenty-degrees-per-song-second value scale.
+        // Positive events restart only their addressed side at the shared random offset;
+        // custom speed scales later motion without changing that event classification.
         if (left)
         {
             state.LeftEnabled = true;
             if (!lockRotation)
                 state.LeftAngle = state.RandomStartRotation + state.LeftStartAngle;
-            state.LeftSpeed = value * 20f * direction;
+            state.LeftSpeed = resolvedSpeed * 20f * direction;
         }
         else
         {
             state.RightEnabled = true;
             if (!lockRotation)
                 state.RightAngle = -state.RandomStartRotation + state.RightStartAngle;
-            state.RightSpeed = value * 20f * direction;
+            state.RightSpeed = resolvedSpeed * 20f * direction;
         }
     }
 

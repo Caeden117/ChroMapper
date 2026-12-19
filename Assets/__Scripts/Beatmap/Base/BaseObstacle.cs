@@ -276,10 +276,12 @@ namespace Beatmap.Base
         public ObstacleBounds GetShape()
         {
             var position = PosX - 2f; //Line index
-            var supportsV4UpperWalls = BeatSaberSongContainer.Instance.Map.MajorVersion == 4
-                || (BeatSaberSongContainer.Instance.Map.MajorVersion == 3
-                    && (BeatSaberSongContainer.Instance.MapDifficultyInfo.CustomRequirements.Contains("BeatToTheFuture")
-                        || BeatSaberSongContainer.Instance.MapDifficultyInfo.CustomSuggestions.Contains("BeatToTheFuture")));
+            var songContainer = BeatSaberSongContainer.Instance;
+            var majorVersion = songContainer.Map.MajorVersion;
+            var supportsV4UpperWalls = majorVersion == 4
+                || (majorVersion == 3
+                    && (songContainer.MapDifficultyInfo.CustomRequirements.Contains("BeatToTheFuture")
+                        || songContainer.MapDifficultyInfo.CustomSuggestions.Contains("BeatToTheFuture")));
             var vanillaYLimit = supportsV4UpperWalls ? 4 : 2;
             var clampedY = Mathf.Clamp(PosY, 0, vanillaYLimit);
             float startHeight = clampedY;
@@ -319,16 +321,18 @@ namespace Beatmap.Base
             //Just look at the difference in code complexity for Mapping Extensions support and Noodle Extensions support.
             //Hot damn.
             if (CustomData == null) return new ObstacleBounds(width, height, position, startHeight);
-            if (CustomCoordinate != null && CustomCoordinate.IsArray)
+            var customCoordinate = CustomCoordinate;
+            if (customCoordinate != null && customCoordinate.IsArray)
             {
-                if (CustomCoordinate[0].IsNumber) position = CustomCoordinate[0];
-                if (CustomCoordinate[1].IsNumber) startHeight = CustomCoordinate[1];
+                if (customCoordinate[0].IsNumber) position = customCoordinate[0];
+                if (customCoordinate[1].IsNumber) startHeight = customCoordinate[1];
             }
 
-            if (CustomSize != null && CustomSize.IsArray)
+            var customSize = CustomSize;
+            if (customSize != null && customSize.IsArray)
             {
-                if (CustomSize[0].IsNumber) width = CustomSize[0];
-                if (CustomSize[1].IsNumber) height = CustomSize[1];
+                if (customSize[0].IsNumber) width = customSize[0];
+                if (customSize[1].IsNumber) height = customSize[1];
             }
 
             return new ObstacleBounds(width, height, position, startHeight);

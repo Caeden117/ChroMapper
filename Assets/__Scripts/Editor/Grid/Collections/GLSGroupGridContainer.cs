@@ -98,9 +98,7 @@ public abstract class GLSGroupGridContainer<TGroup> : BeatmapObjectContainerColl
 
         LoadedContainers.Remove(oldObject);
         LoadedContainers.Add(newObject, groupContainer);
-        var containerIndex = ObjectsWithContainers.IndexOf(oldObject);
-        if (containerIndex >= 0)
-            ObjectsWithContainers[containerIndex] = newObject;
+        ReplaceObjectWithContainer(oldObject, newObject);
 
         oldObject.HasAttachedContainer = false;
         newObject.HasAttachedContainer = true;

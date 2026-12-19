@@ -52,6 +52,7 @@ Material:
     - _BlendModeDstA: 1
     - _BlendModeSrc: 5
     - _BlendModeSrcA: 0
+    - _CloudTimeOffset: 10
     - _DistortAmount: 0.01
     - _DistortUVChannel: 0
     - _EnableBackLighting: 1

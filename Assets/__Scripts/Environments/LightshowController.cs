@@ -13,51 +13,41 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
     private IBeatmapUpdate[] activeEffects = Array.Empty<IBeatmapUpdate>();
     private IEnvironmentComponentUpdate[] componentUpdates = Array.Empty<IEnvironmentComponentUpdate>();
     private LightCollision[] lightCollisions = Array.Empty<LightCollision>();
+    private LightReflection[] lightReflections = Array.Empty<LightReflection>();
 
     private int activeSize;
     private int componentSize;
 
     private void Awake()
     {
-        LoadInitialMap.OnLevelLoaded += HandleLevelLoaded;
-        LoadedDifficultySelectController.OnLoadedDifficultyChanged += HandleLevelLoaded;
-        context.OnEnvironmentLoaded += HandleEnvironmentLoaded;
-        context.OnEnvironmentUnloaded += HandleEnvironmentUnloaded;
+        LoadInitialMap.OnLevelLoaded += RebuildLightshow;
+        LoadedDifficultySelectController.OnLoadedDifficultyChanged += RebuildLightshow;
+        context.OnEnvironmentUnloaded += ClearEffectBindings;
     }
 
-    private void Start() => Camera.onPreCull += HandleCameraPreCull;
+    private void Start()
+    {
+        Camera.onPreCull += HandleCameraPreCull;
+        context.Atsc.OnTimeChanged += UpdateTime;
+    }
 
     protected void OnDestroy()
     {
         Camera.onPreCull -= HandleCameraPreCull;
-        LoadInitialMap.OnLevelLoaded -= HandleLevelLoaded;
-        LoadedDifficultySelectController.OnLoadedDifficultyChanged -= HandleLevelLoaded;
-        context.OnEnvironmentLoaded -= HandleEnvironmentLoaded;
-        context.OnEnvironmentUnloaded -= HandleEnvironmentUnloaded;
+        LoadInitialMap.OnLevelLoaded -= RebuildLightshow;
+        LoadedDifficultySelectController.OnLoadedDifficultyChanged -= RebuildLightshow;
+        context.OnEnvironmentUnloaded -= ClearEffectBindings;
+        context.Atsc.OnTimeChanged -= UpdateTime;
     }
 
-    private void HandleEnvironmentUnloaded()
+    internal void ClearEffectBindings()
     {
-        context.Atsc.OnTimeChanged -= UpdateTime;
         activeSize = 0;
         componentSize = 0;
         activeEffects = Array.Empty<IBeatmapUpdate>();
         componentUpdates = Array.Empty<IEnvironmentComponentUpdate>();
         lightCollisions = Array.Empty<LightCollision>();
-    }
-
-    private void HandleEnvironmentLoaded(EnvironmentDescriptor _)
-    {
-        PopulateEffects();
-        context.Atsc.OnTimeChanged -= UpdateTime; // TODO: this func used when refreshed with env enh, may need to refactor
-        context.Atsc.OnTimeChanged += UpdateTime;
-    }
-
-    private void HandleLevelLoaded()
-    {
-        PopulateEffects();
-        PopulateLightshow();
-        UpdateTimeByMode();
+        lightReflections = Array.Empty<LightReflection>();
     }
 
     private void UpdateTime()
@@ -97,6 +87,20 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
 
             collision.RefreshCollision();
         }
+
+        foreach (var reflection in lightReflections)
+        {
+            if (!reflection.CanRefreshCollision)
+                continue;
+
+            if (!physicsTransformsSynced)
+            {
+                Physics.SyncTransforms();
+                physicsTransformsSynced = true;
+            }
+
+            reflection.RefreshCollision();
+        }
     }
 
     public void Refresh()
@@ -104,24 +108,29 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
         foreach (var effect in activeEffects) effect.Refresh();
     }
 
+    internal void RebuildLightshow()
+    {
+        PopulateLightshow();
+        PopulateEffects();
+        UpdateTimeByMode();
+    }
+
     private void PopulateEffects()
     {
-        activeEffects = new List<IBeatmapUpdate>()
-            .Concat(
-                context
-                    .Descriptor.BasicEventEffectManager.EventTypeToEffects.Values.SelectMany(x => x)
-                    .Distinct())
-            .Concat(context.Descriptor.LightColorGroupEffectManager.IdToEffect.Values)
-            .Concat(context.Descriptor.LightRotationGroupEffectManager.IdToEffect.Values)
-            .Concat(context.Descriptor.LightTranslationGroupEffectManager.IdToEffect.Values)
-            .Concat(context.Descriptor.FloatFxGroupEffectManager.IdToEffect.Values)
+        var descriptor = context.Descriptor;
+        activeEffects = descriptor.BasicEventEffectManager.Effects.Cast<IBeatmapUpdate>()
+            .Concat(descriptor.LightColorGroupEffectManager.IdToEffect.Values)
+            .Concat(descriptor.LightRotationGroupEffectManager.IdToEffect.Values)
+            .Concat(descriptor.LightTranslationGroupEffectManager.IdToEffect.Values)
+            .Concat(descriptor.FloatFxGroupEffectManager.IdToEffect.Values)
             .Where(x => x != null)
             .ToArray();
         activeSize = activeEffects.Length;
 
-        componentUpdates = context.Descriptor.GetComponentUpdates();
+        componentUpdates = descriptor.GetComponentUpdates();
         componentSize = componentUpdates.Length;
-        lightCollisions = context.Descriptor.GetComponentsInChildren<LightCollision>(true);
+        lightCollisions = descriptor.GetComponentsInChildren<LightCollision>(true);
+        lightReflections = descriptor.GetComponentsInChildren<LightReflection>(true);
     }
 
     public void PopulateLightshow()
@@ -141,7 +150,7 @@ public class LightshowController : MonoBehaviour, IBeatmapUpdate
                 ? BeatSaberSongContainer.Instance.Map.Events
                 : new List<BaseEvent>();
 
-        context.Descriptor.BasicEventEffectManager.InsertData(events);
+        context.Descriptor.BasicEventEffectManager.PopulateReinitializedData(events);
         context.Descriptor.LightColorGroupEffectManager.InsertData(
             Mode == LightshowMode.Static
                 ? Enumerable.Empty<BaseLightColorEventBoxGroup>()

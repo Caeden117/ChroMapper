@@ -1,0 +1,1 @@
+{"_version":"2.0.0","_notes":[{"_time":10,"_lineIndex":0,"_lineLayer":0,"_type":0,"_cutDirection":8,"_customData":{"_track":"heldFace","_fake":true,"_interactable":false,"_noteJumpStartBeatOffset":8}}],"_events":[],"_obstacles":[],"_customData":{"_customEvents":[{"_time":0,"_type":"AnimateTrack","_data":{"_track":"heldFace","_duration":12,"_time":[[0.4,0],[1,1]]}}]}}

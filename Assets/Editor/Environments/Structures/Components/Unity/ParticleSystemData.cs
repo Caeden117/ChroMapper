@@ -530,6 +530,7 @@ public class ParticleSystemData : EnvironmentComponentData<ParticleSystem>
         public float ShadowBias;
         public string MotionVectorGenerationMode;
         public int SortingLayerId;
+        public int SortingOrder;
         public string ReflectionProbeUsage;
         public bool? UseCustomVertexStreams;
         public string[] VertexStreams;
@@ -564,6 +565,7 @@ public class ParticleSystemData : EnvironmentComponentData<ParticleSystem>
             module.shadowBias = ShadowBias;
             module.motionVectorGenerationMode = Enum.Parse<MotionVectorGenerationMode>(MotionVectorGenerationMode);
             module.sortingLayerID = SortingLayerId;
+            module.sortingOrder = SortingOrder;
             module.reflectionProbeUsage = Enum.Parse<ReflectionProbeUsage>(ReflectionProbeUsage);
             if (UseCustomVertexStreams == true && VertexStreams != null)
                 module.SetActiveVertexStreams(

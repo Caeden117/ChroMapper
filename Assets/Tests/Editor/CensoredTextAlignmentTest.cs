@@ -140,7 +140,7 @@ namespace Tests.Editor
             Settings.Instance.Animations = true;
             Settings.Instance.PlayerCameraFOV = 90;
             Settings.Instance.PlayerCameraOffsetZ = 0;
-            var fixture = PathUtils.Combine(Application.dataPath, "Tests", "Fixtures", "CensoredFullMapFixture.json");
+            var fixture = PathUtils.Combine(Application.dataPath, "Tests", "Fixtures", "CensoredTextAlignmentFixture.json");
 
             var difficulty = new InfoDifficulty(new InfoDifficultySet { Characteristic = "Standard" })
             {
@@ -164,7 +164,7 @@ namespace Tests.Editor
 
             yield return TestUtils.ReloadMap(3, JSON.Parse(File.ReadAllText(fixture)),
                 beatsPerMinute: 195, environmentName: "FitBeatEnvironment", songLengthSeconds: 200,
-                difficultyInfo: difficulty, forceSceneReload: true, editorState: editorState);
+                difficultyInfo: difficulty, editorState: editorState);
             uiMode = Object.FindAnyObjectByType<UIMode>();
             cameraManager = Object.FindAnyObjectByType<CameraManager>();
             var atsc = Object.FindAnyObjectByType<AudioTimeSyncController>();
@@ -210,8 +210,7 @@ namespace Tests.Editor
                 // Keep production playback callbacks active while the test supplies exact clock samples.
                 atsc.enabled = false;
                 if (refresh)
-                    Object.FindAnyObjectByType<MapLoader>().HardRefreshBeforeEditorStateRestore(
-                        Object.FindAnyObjectByType<BeatmapRuntimeContext>().Descriptor);
+                    Object.FindAnyObjectByType<MapLoader>().HardRefresh();
 
                 var clock = typeof(AudioTimeSyncController).GetProperty(nameof(AudioTimeSyncController.CurrentSeconds));
                 var beats = continuous
@@ -246,7 +245,7 @@ namespace Tests.Editor
                 .SelectMany(c => c.MpbController.Renderers).ToArray();
             var backing = geometry.Single(c => c.EnvironmentEnhancement.Track == "theaaaa")
                 .MpbController.Renderers.Single();
-            Assert.That(text, Is.Not.Empty, "The authored text geometry must be loaded.");
+            Assert.That(text, Has.Length.EqualTo(3), "The fixture samples the text bounds at their extremes.");
             var bounds = text[0].bounds;
             foreach (var renderer in text)
                 bounds.Encapsulate(renderer.bounds);
@@ -256,38 +255,12 @@ namespace Tests.Editor
             var backingCenter = camera.WorldToViewportPoint(backing.bounds.center);
             var horizontalError = Mathf.Abs(textCenter.x - backingCenter.x);
             var verticalError = Mathf.Abs(textCenter.y - backingCenter.y);
-            var target = new RenderTexture(1024, 512, 24, RenderTextureFormat.ARGB32);
-            var previousTarget = camera.targetTexture;
-            var previousActive = RenderTexture.active;
-            try
+            if (horizontalError >= 0.02f || verticalError >= 0.02f)
             {
-                camera.targetTexture = target;
-                camera.Render();
-                // The assertions use renderer bounds. Read back a diagnostic image only when alignment fails.
-                if (horizontalError >= 0.02f || verticalError >= 0.02f)
-                {
-                    var frame = new Texture2D(1024, 512, TextureFormat.RGBA32, false);
-                    try
-                    {
-                        RenderTexture.active = target;
-                        frame.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
-                        frame.Apply();
-                        var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "CensoredAlignment");
-                        Directory.CreateDirectory(directory);
-                        var capture = PathUtils.Combine(directory, TestContext.CurrentContext.Test.Name + ".png");
-                        File.WriteAllBytes(capture, frame.EncodeToPNG());
-                    }
-                    finally
-                    {
-                        Object.DestroyImmediate(frame);
-                    }
-                }
-            }
-            finally
-            {
-                camera.targetTexture = previousTarget;
-                RenderTexture.active = previousActive;
-                Object.Destroy(target);
+                var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "CensoredAlignment");
+                Directory.CreateDirectory(directory);
+                var capture = PathUtils.Combine(directory, TestContext.CurrentContext.Test.Name + ".png");
+                LinearRenderCapture.Capture(camera, capture, width: 1024, height: 512);
             }
 
             Assert.That(horizontalError, Is.LessThan(0.02f),

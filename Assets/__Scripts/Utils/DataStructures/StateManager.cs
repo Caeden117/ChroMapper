@@ -53,7 +53,15 @@ public abstract class StateManager<TState, TData> : StateManager<TData>
     {
         var prevState = container.GetOverlappingStateFrom(newState);
         var nextState = container.GetNextStateFrom(newState);
+        HandleInsertState(container, newState, prevState, nextState);
+    }
 
+    protected void HandleInsertState(
+        StateChunksContainer<TState, TData> container,
+        TState newState,
+        TState prevState,
+        TState nextState)
+    {
         OnInsertUpdateToPreviousState(newState, prevState);
         OnInsertUpdateFromPreviousStateAndNextState(newState, prevState, nextState);
         OnInsertUpdateFromNextState(newState, nextState);

@@ -18,9 +18,10 @@ public class LightReflection : MonoBehaviour
         tr = transform;
     }
 
-    private void LateUpdate()
+    internal bool CanRefreshCollision => isActiveAndEnabled && MainParametricLight.Light.EnabledRenderers;
+
+    internal void RefreshCollision()
     {
-        if (!MainParametricLight.Light.EnabledRenderers) return;
         var len = MainParametricLight.Light.Length;
         var flag = RaycastAndSetLightLength(
             MainParametricLight,
@@ -63,6 +64,7 @@ public class LightReflection : MonoBehaviour
             bounce.Light.Length,
             EnvironmentLayerMask);
         bounce.SetCollisionLength(flag, hitInfo);
+        bounce.Light.Refresh();
         hitWorldPosition = hitInfo.point;
         hitReflection = Vector3.Reflect(rayDirection, hitInfo.normal);
         length = hitInfo.distance;
@@ -105,8 +107,8 @@ public class LightReflection : MonoBehaviour
             HitPointTransform.SetPositionAndRotation(
                 hit.point,
                 Quaternion.FromToRotation(HitPointTransform.forward, hit.normal) * HitPointTransform.rotation);
-            HitPointLightWithId.Intensity =
-                HitPointDistanceToAlphaCurve.Evaluate(Mathf.InverseLerp(0f, Light.Length, hit.distance));
+            HitPointLightWithId.SetIntensity(
+                HitPointDistanceToAlphaCurve.Evaluate(Mathf.InverseLerp(0f, Light.Length, hit.distance)));
         }
 
         public void SetActive(bool enabled, Color color)

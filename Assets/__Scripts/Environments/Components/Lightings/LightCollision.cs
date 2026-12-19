@@ -55,8 +55,8 @@ public class LightCollision : MonoBehaviour
                 HitPointTransform.position = tr.position + (tr.up * hitInfo.distance);
                 HitPointTransform.rotation = Quaternion.FromToRotation(HitPointTransform.forward, hitInfo.normal)
                     * HitPointTransform.rotation;
-                HitPointLightWithId.Intensity = HitPointDistanceToAlphaCurve.Evaluate(
-                    Mathf.InverseLerp(0f, len, hitInfo.distance * scale));
+                HitPointLightWithId.SetIntensity(
+                    HitPointDistanceToAlphaCurve.Evaluate(Mathf.InverseLerp(0f, len, hitInfo.distance * scale)));
             }
         }
         else

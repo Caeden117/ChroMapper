@@ -38,9 +38,9 @@ namespace Tests.Editor
         }
 
         [UnityTest]
-        public IEnumerator FullMapSeekAndPlaybackResetUseEachPairsPositionAtTheCallback()
+        public IEnumerator SeekAndPlaybackResetUseEachEnhancedPairsPositionAtTheCallback()
         {
-            yield return CheckReset("CensoredFullMapFixture.json");
+            yield return CheckReset("CensoredLaserPairsFixture.json");
         }
 
         [UnityTest]
@@ -77,7 +77,7 @@ namespace Tests.Editor
             // The loader consumes mutable custom-event data. Keep the authored oracle independent of it.
             var oracleData = data.Clone();
             yield return TestUtils.ReloadMap(3, data, beatsPerMinute: 195,
-                environmentName: "FitBeatEnvironment", songLengthSeconds: 110, forceSceneReload: true,
+                environmentName: "FitBeatEnvironment", songLengthSeconds: 110,
                 difficultyInfo: difficulty);
             TestUtils.CaptureCurrentMapAsSharedBaseline();
             uiMode = Object.FindAnyObjectByType<UIMode>();
@@ -134,7 +134,7 @@ namespace Tests.Editor
                         {
                             var side = pair.Transforms[sideIndex];
                             var angle = GetNativeAngle(oracleData, sideIndex, beat, 44f - i * 4f,
-                                fixture == "CensoredFullMapFixture.json" || i < 2);
+                                fixture == "CensoredLaserPairsFixture.json" || i < 2);
                             var expected = side.Start * Quaternion.Euler(pair.RotationVector * angle);
                             var error = Quaternion.Angle(side.Transform.localRotation, expected);
                             Assert.That(error, Is.LessThan(0.1f),
@@ -142,10 +142,6 @@ namespace Tests.Editor
                         }
                     }
 
-                    if (fixture == "CensoredFullMapFixture.json" && !playback)
-                    {
-                        Capture(cameraManager.CameraControllers[1].Camera, beat);
-                    }
                 }
             }
         }
@@ -233,33 +229,6 @@ namespace Tests.Editor
             return (rotation * Vector3.Scale(new Vector3(0, -5, rawZ), scale)).z + positionZ;
         }
 
-        private static void Capture(Camera camera, float beat)
-        {
-            var target = new RenderTexture(1024, 576, 24, RenderTextureFormat.DefaultHDR);
-            var texture = new Texture2D(1024, 576, TextureFormat.RGB24, false);
-            var previousTarget = camera.targetTexture;
-            var previousActive = RenderTexture.active;
-            try
-            {
-                camera.targetTexture = target;
-                RenderTexture.active = target;
-                camera.Render();
-                texture.ReadPixels(new Rect(0, 0, 1024, 576), 0, 0);
-                texture.Apply();
-                var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "CensoredLaserResetParityTest");
-                Directory.CreateDirectory(directory);
-                File.WriteAllBytes(PathUtils.Combine(directory, $"full-map-{beat.ToString("F3", System.Globalization.CultureInfo.InvariantCulture)}.png"), texture.EncodeToPNG());
-            }
-            finally
-            {
-                camera.targetTexture = previousTarget;
-                RenderTexture.active = previousActive;
-                target.Release();
-                Object.DestroyImmediate(target);
-                Object.DestroyImmediate(texture);
-            }
-        }
-
         [UnityTearDown]
         public IEnumerator RestorePreview()
         {
@@ -289,7 +258,7 @@ namespace Tests.Editor
         [UnityOneTimeTearDown]
         public IEnumerator RestoreSharedMap()
         {
-            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" }, forceSceneReload: true);
+            yield return TestUtils.ReloadMap(3, new JSONObject { ["version"] = "3.2.0" });
         }
     }
 }

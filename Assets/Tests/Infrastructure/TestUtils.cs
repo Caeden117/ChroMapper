@@ -23,6 +23,7 @@ namespace Tests.Infrastructure
         private static BaseDifficulty baselineMap;
         private static AudioClip baselineSong;
         private static AudioClip ownedTestSong;
+        private static LaneRotationProvider sharedLaneRotationProvider;
         // Preserve project input routing while tests force deterministic delivery without requiring Game view focus.
         private static UnityEngine.InputSystem.InputSettings.BackgroundBehavior? baselineBackgroundBehavior;
         private static UnityEngine.InputSystem.InputSettings.EditorInputBehaviorInPlayMode? baselineEditorInputBehavior;
@@ -50,7 +51,8 @@ namespace Tests.Infrastructure
 
         public static IEnumerator LoadMap(int version)
         {
-            if (version != 2 && version != 3) throw new ArgumentException("Only beatmap version 2 and 3 is available");
+            if (version != 2 && version != 3 && version != 4)
+                throw new ArgumentException("Only beatmap version 2, 3, and 4 are available");
 
             var prevVersion = loadVersion;
             loadVersion = version;
@@ -78,8 +80,7 @@ namespace Tests.Infrastructure
                     yield break;
                 }
 
-                // The version flip only changes which empty map JSON gets parsed; swapping data in place
-                // avoids a ~19s 03->01->03 scene round trip per boundary.
+                // Both versions can use the same mapper scene with different map data.
                 yield return SwapMapInPlace(null, null, null, null, 60);
                 yield break;
             }
@@ -131,6 +132,32 @@ namespace Tests.Infrastructure
             baselineSong = songContainer.LoadedSong;
         }
 
+        internal static void ResetSharedRotationState(AudioTimeSyncController clock)
+        {
+            // In-place map loads retain this provider. A full scene reload invalidates the cached Unity object.
+            if (sharedLaneRotationProvider == null)
+                sharedLaneRotationProvider = Object.FindAnyObjectByType<LaneRotationProvider>();
+
+            if (sharedLaneRotationProvider == null)
+                Assert.Fail("The shared mapper scene has no lane rotation provider.");
+
+            var time = clock.CurrentSongBpmTime;
+            sharedLaneRotationProvider.UpdateTime(false, time);
+            var expectedRotation = sharedLaneRotationProvider.PlaybackRotation;
+            // Always clear velocity, including when the visible angle has already reached its target.
+            sharedLaneRotationProvider.SnapToPlaybackRotation();
+            if (Mathf.Abs(Mathf.DeltaAngle(expectedRotation, sharedLaneRotationProvider.PlaybackRotation)) > 0.0001f
+                || Mathf.Abs(Mathf.DeltaAngle(expectedRotation, sharedLaneRotationProvider.SmoothRotation)) > 0.0001f
+                || Mathf.Abs(Mathf.DeltaAngle(expectedRotation, sharedLaneRotationProvider.LastSmoothRotation)) > 0.0001f)
+            {
+                Assert.Fail(
+                    $"Shared lane rotation did not reset to {expectedRotation}. "
+                    + $"Playback={sharedLaneRotationProvider.PlaybackRotation}, "
+                    + $"smoothed={sharedLaneRotationProvider.SmoothRotation}, "
+                    + $"previous={sharedLaneRotationProvider.LastSmoothRotation}.");
+            }
+        }
+
         // Keep physical shortcut emulation independent of whichever Unity editor window happens to own focus during a bulk run.
         internal static void ResetSharedInputState()
         {
@@ -171,7 +198,7 @@ namespace Tests.Infrastructure
             }
         }
 
-        public static IEnumerator SwitchToEmptyDifficulty()
+        public static IEnumerator SwitchToEmptyDifficulty(JSONObject customData = null, int version = 3)
         {
             var song = BeatSaberSongContainer.Instance;
             var selector = Object.FindAnyObjectByType<LoadedDifficultySelectController>(FindObjectsInactive.Include);
@@ -184,14 +211,18 @@ namespace Tests.Infrastructure
             Directory.CreateDirectory(directory);
             try
             {
-                File.WriteAllText(PathUtils.Combine(directory, "Next.dat"), "{\"version\":\"3.2.0\"}");
+                var map = version == 2
+                    ? "{\"_version\":\"2.6.0\"}"
+                    : "{\"version\":\"3.2.0\"}";
+                File.WriteAllText(PathUtils.Combine(directory, "Next.dat"), map);
                 song.Info.Directory = directory;
                 var incoming = new InfoDifficulty(previousDifficulty.ParentSet)
                 {
                     BeatmapFileName = "Next.dat",
                     Difficulty = "Expert",
                     EnvironmentNameIndex = previousDifficulty.EnvironmentNameIndex,
-                    ColorSchemeIndex = previousDifficulty.ColorSchemeIndex
+                    ColorSchemeIndex = previousDifficulty.ColorSchemeIndex,
+                    CustomData = customData ?? new JSONObject()
                 };
                 field.SetValue(selector, new List<InfoDifficulty> { incoming });
                 var switchRoutine = (IEnumerator)typeof(LoadedDifficultySelectController)
@@ -221,16 +252,14 @@ namespace Tests.Infrastructure
             bool forceSceneReload = false,
             InfoDifficulty difficultyInfo = null)
         {
-            if (version != 2 && version != 3) throw new ArgumentException("Only beatmap version 2 and 3 is available");
+            if (version != 2 && version != 3 && version != 4)
+                throw new ArgumentException("Only beatmap version 2, 3, and 4 are available");
 
             loadVersion = version;
             var perfSw = System.Diagnostics.Stopwatch.StartNew();
             if (SceneManager.GetActiveScene().name.StartsWith("03"))
             {
-                // A full 03->02->03 scene round trip costs ~19s per call (~14 minutes across the suite);
-                // production difficulty switching already proves the live mapper scene adopts new map data
-                // in place, so only tests whose subject is the transition itself pay it
-                // (TrackScrubParityTest's loaded-vs-scrubbed equivalence, scene-load cursor/chunk restores).
+                // Full scene loads exercise component startup and teardown. Map-only fixtures can reuse the mapper.
                 if (!forceSceneReload && mapperInit)
                 {
                     yield return SwapMapInPlace(
@@ -292,9 +321,12 @@ namespace Tests.Infrastructure
             songContainer.MapDifficultyInfo = diff;
             ReplaceTestSong(songLengthSeconds);
             songContainer.Map = BeatmapFactory.GetDifficultyFromJson(
-                difficultyJson ?? (loadVersion == 3
-                    ? new JSONObject { ["version"] = "3.2.0" }
-                    : new JSONObject { ["_version"] = "2.6.0" }),
+                difficultyJson ?? (loadVersion switch
+                {
+                    4 => new JSONObject { ["version"] = "4.1.0" },
+                    3 => new JSONObject { ["version"] = "3.2.0" },
+                    _ => new JSONObject { ["_version"] = "2.6.0" }
+                }),
                 "testmap",
                 info,
                 diff);
@@ -318,7 +350,7 @@ namespace Tests.Infrastructure
             var loadInitialMap = Object.FindAnyObjectByType<LoadInitialMap>();
             // Iterators cannot yield inside try/catch, so pump the swap coroutine manually to capture
             // a mid-flight exception instead of letting it abort the state handoff below.
-            var swapRoutine = loadInitialMap.ReloadCurrentMapInPlace();
+            var swapRoutine = loadInitialMap.LoadMapInPlace();
             Exception swapError = null;
             while (true)
             {
@@ -421,9 +453,12 @@ namespace Tests.Infrastructure
             ReplaceTestSong(songLengthSeconds);
             var perfSw = System.Diagnostics.Stopwatch.StartNew();
             BeatSaberSongContainer.Instance.Map = BeatmapFactory.GetDifficultyFromJson(
-                difficultyJson ?? (loadVersion == 3
-                    ? new JSONObject { ["version"] = "3.2.0" }
-                    : new JSONObject { ["_version"] = "2.6.0" }),
+                difficultyJson ?? (loadVersion switch
+                {
+                    4 => new JSONObject { ["version"] = "4.1.0" },
+                    3 => new JSONObject { ["version"] = "3.2.0" },
+                    _ => new JSONObject { ["_version"] = "2.6.0" }
+                }),
                 "testmap",
                 info,
                 diff);
@@ -500,7 +535,7 @@ namespace Tests.Infrastructure
             atsc.TogglePlaying();
             atsc.SongAudioSource.Stop();
             atsc.StopScheduled = true;
-            deterministicPlaybackSecondsProperty.SetValue(atsc, atsc.GetSecondsFromBeat(songBpmTime));
+            AdvanceDeterministicPlaybackAtSongBpmTime(atsc, songBpmTime);
             Assert.That(atsc.IsPlaying, Is.True, "Deterministic playback did not enter the production playing state.");
             Assert.That(atsc.SongAudioSource.isPlaying, Is.False, "Deterministic playback unexpectedly retained a native audio backend.");
         }
@@ -511,6 +546,22 @@ namespace Tests.Infrastructure
             atsc.TogglePlaying();
             Assert.That(atsc.IsPlaying, Is.False, "Deterministic playback did not pause.");
             Assert.That(atsc.StopScheduled, Is.False, "Deterministic playback left an automatic stop scheduled.");
+        }
+
+        public static void AdvanceDeterministicPlaybackAtSongBpmTime(AudioTimeSyncController atsc, float songBpmTime)
+        {
+            Assert.That(atsc.IsPlaying, Is.True, "The deterministic clock can advance only during production playback.");
+            deterministicPlaybackSecondsProperty.SetValue(atsc, atsc.GetSecondsFromBeat(songBpmTime));
+        }
+
+        public static IEnumerator AdvanceDeterministicPlaybackAndSettle(AudioTimeSyncController atsc, float songBpmTime)
+        {
+            AdvanceDeterministicPlaybackAtSongBpmTime(atsc, songBpmTime);
+            yield return null;
+            // Sample the stationary second frame too, then let its LateUpdate publish the combined material values.
+            AdvanceDeterministicPlaybackAtSongBpmTime(atsc, songBpmTime);
+            yield return null;
+            yield return null;
         }
     }
 }

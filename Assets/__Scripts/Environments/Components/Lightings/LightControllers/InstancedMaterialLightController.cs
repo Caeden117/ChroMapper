@@ -18,6 +18,17 @@ public class InstancedMaterialLightController : LightController
     public override bool IsPhysical => true;
     protected override bool Initialize() => MpbColorSetter != null;
 
+    public void SetIntensity(float value)
+    {
+        if (Intensity == value)
+            return;
+
+        Intensity = value;
+        if (!HasInitialized)
+            HasInitialized = Initialize();
+        SetColor(Color);
+    }
+
     public override void SetColor(Color color)
     {
         Color = color;

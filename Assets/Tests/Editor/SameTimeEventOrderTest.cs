@@ -257,6 +257,61 @@ namespace Tests.Editor
             yield break;
         }
 
+        [UnityTest]
+        public IEnumerator CyclicAssignTrackParentPreservesTheValidHierarchy([Values] bool indirect)
+        {
+            var invalidChild = indirect ? ParentBName : ParentAName;
+            LogAssert.Expect(
+                LogType.Warning,
+                new System.Text.RegularExpressions.Regex(
+                    $"AssignTrackParent would create a cycle for track \\[{invalidChild}\\] under \\[{ParentAName}\\]"));
+            var events = EventArray(
+                V3AssignTrackParent(0f, ParentBName, ParentAName),
+                V3AssignTrackParent(0f, ParentAName, invalidChild));
+            yield return LoadMap(3, V3MapJson(events));
+
+            var tracks = Object.FindAnyObjectByType<TracksManager>();
+            var trackA = tracks.GetAnimationTrack(ParentAName);
+            var trackB = tracks.GetAnimationTrack(ParentBName);
+
+            Assert.That(trackA.Track.transform.parent, Is.SameAs(trackB.Track.ObjectParentTransform));
+            Assert.That(trackA.Parents, Is.EqualTo(new[] { trackB }));
+            Assert.That(trackB.Parents, Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator SamplingFollowsAnAncestorAddedAndRemovedBySeeking()
+        {
+            var events = EventArray(
+                V3AnimateTrack(0f, 4f, 3f, 2f),
+                V3AssignTrackParent(0f, ParentBName, ChildTrackName),
+                V3AssignTrackParent(2f, TrackName, ParentBName));
+            yield return LoadMap(3, V3MapJson(events));
+
+            var tracks = Object.FindAnyObjectByType<TracksManager>();
+            var child = tracks.GetAnimationTrack(ChildTrackName);
+            var middle = tracks.GetAnimationTrack(ParentBName);
+            var root = tracks.GetAnimationTrack(TrackName);
+            var clock = Object.FindAnyObjectByType<AudioTimeSyncController>();
+            var originalPosition = child.Animator.GetTrackParentMatrix(0f).MultiplyPoint3x4(Vector3.zero);
+
+            clock.MoveToJsonTime(3f);
+            yield return null;
+            Assert.That(middle.Parents, Is.EqualTo(new[] { root }));
+            AssertVector(
+                child.Animator.GetTrackParentMatrix(clock.CurrentJsonTime).MultiplyPoint3x4(Vector3.zero),
+                originalPosition + new Vector3(4f, 3f, 2f),
+                "The sampled child must follow the ancestor added at beat 2");
+
+            clock.MoveToJsonTime(1f);
+            yield return null;
+            Assert.That(middle.Parents, Is.Empty);
+            AssertVector(
+                child.Animator.GetTrackParentMatrix(clock.CurrentJsonTime).MultiplyPoint3x4(Vector3.zero),
+                originalPosition,
+                "Rewinding must remove the ancestor from the sampled pose");
+        }
+
         // Same-time _events feed light dispatch in list order: the game applies them in file order, so the
         // loaded list must keep authored order (a value tiebreak would reorder [2,0,7] to [0,2,7] and flip
         // which event lands last on the same light).

@@ -166,6 +166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.[2]FakeGlow
+  NativeTransformInstanceId: 345238
 --- !u!23 &842749
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -223,6 +224,71 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 842746}
   m_Mesh: {fileID: -8673309111601049222, guid: acdf6fe54334da24c8ae286c20a3d3b5, type: 3}
+--- !u!1 &6670346
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6670348}
+  - component: {fileID: 6670347}
+  - component: {fileID: 6670349}
+  m_Layer: 0
+  m_Name: FakeMirrorSettings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &6670347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6670346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ChromaIDMarker
+  ChromaID: GagaEnvironment.[0]Environment.[4]FakeMirrorSettings
+  NativeTransformInstanceId: 345330
+--- !u!4 &6670348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6670346}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6670349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6670346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bbeb995dd14fcf8748f6e0e511b59f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FakeMirrorSettings
+  Transparency: 0.15
+  UseVertexDistortion: 0
+  VertexDistortionNoiseScale: 1.5
+  VertexDistortionStrength: 0.08
+  VertexDistortionDirectionality: {x: 1, y: 0, z: 0.5}
+  VertexDistortionZposMultiplier: 0.1
 --- !u!1 &30947277
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,6 +394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[0]RunwayLightL1.[1]BoxLight
+  NativeTransformInstanceId: 345324
 --- !u!114 &30947283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,6 +525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[4]MainBeamDisk
+  NativeTransformInstanceId: 345280
 --- !u!1 &75421143
 GameObject:
   m_ObjectHideFlags: 0
@@ -5367,6 +5435,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[36]StarSky.[0]StarSkyPS
+  NativeTransformInstanceId: 345438
 --- !u!114 &75421148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5417,6 +5486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[37]Aurora.[1]AuroraSecondary
+  NativeTransformInstanceId: 345274
 --- !u!23 &80769937
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5597,6 +5667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[36]StarSky.[1]StarSkyPS2
+  NativeTransformInstanceId: 345170
 --- !u!199 &81626531
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -10534,6 +10605,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.[2]FakeGlow
+  NativeTransformInstanceId: 345232
 --- !u!23 &82225905
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10591,136 +10663,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 82225902}
   m_Mesh: {fileID: -8673309111601049222, guid: acdf6fe54334da24c8ae286c20a3d3b5, type: 3}
---- !u!1 &95938498
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 95938499}
-  - component: {fileID: 95938503}
-  - component: {fileID: 95938502}
-  - component: {fileID: 95938501}
-  - component: {fileID: 95938500}
-  m_Layer: 7
-  m_Name: BakedBloom
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &95938499
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 95938498}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.066}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 362661451}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &95938500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 95938498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a71ca58c4d04ba89f300d604bb8a3c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ParametricSpriteLight
-  Renderer: {fileID: 95938501}
-  WidthMultiplier: 10.4
-  Width: 0.042
-  Length: 1.15
-  Center: 0.5
-  AlphaMultiplier: 1.935
-  MinAlpha: 0
-  AlphaStart: 1
-  AlphaEnd: 1
-  WidthStart: 1
-  WidthEnd: 1
-  UseCollision: 0
-  CollisionLength: 0
---- !u!23 &95938501
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 95938498}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: cd20c452d4376523d991c25d50a756bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &95938502
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 95938498}
-  m_Mesh: {fileID: 4300000, guid: 1532c880b5dd12aae94eb8e286c6c1fa, type: 2}
---- !u!114 &95938503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 95938498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ChromaIDMarker
-  ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[0]RunwayLightL1.[0]BakedBloom
 --- !u!1 &106758919
 GameObject:
   m_ObjectHideFlags: 0
@@ -10772,6 +10714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[2]DiskBottom
+  NativeTransformInstanceId: 345158
 --- !u!114 &106758923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10874,6 +10817,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[38]CoreLighting
+  NativeTransformInstanceId: 345382
 --- !u!1 &112486257
 GameObject:
   m_ObjectHideFlags: 0
@@ -10921,6 +10865,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[0]DiskTop.[2]FakeGlow
+  NativeTransformInstanceId: 345390
 --- !u!23 &112486260
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11026,6 +10971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[1]RunwayLightL0
+  NativeTransformInstanceId: 345300
 --- !u!114 &117588050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11235,6 +11181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc
+  NativeTransformInstanceId: 345220
 --- !u!114 &117639177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11310,51 +11257,6 @@ MonoBehaviour:
   Renderers:
   - {fileID: 842749}
   - {fileID: 488508501}
---- !u!1 &130456245
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 130456247}
-  - component: {fileID: 130456246}
-  m_Layer: 0
-  m_Name: LightRotationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &130456246
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130456245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
-  effectEntries: []
---- !u!4 &130456247
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130456245}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1810425384}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &132866453
 GameObject:
   m_ObjectHideFlags: 0
@@ -11423,7 +11325,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 132866453}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -11486,6 +11388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[1]RunwayLightL0.[1]BoxLight
+  NativeTransformInstanceId: 345428
 --- !u!1 &135244559
 GameObject:
   m_ObjectHideFlags: 0
@@ -11518,6 +11421,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[5]Tower
+  NativeTransformInstanceId: 345066
 --- !u!23 &135244561
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11603,13 +11507,14 @@ GameObject:
   - component: {fileID: 146152031}
   - component: {fileID: 146152030}
   - component: {fileID: 146152029}
+  - component: {fileID: 146152033}
   m_Layer: 4
   m_Name: SetDepthOnly
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &146152029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11623,6 +11528,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[8]Runway.[0]SetDepthOnly
+  NativeTransformInstanceId: 344952
 --- !u!23 &146152030
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11695,6 +11601,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 554065814}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &146152033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146152028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847db27c0e6c4db7832272d080429147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::DisableWhenMirrorIsEnabled
+  Mirror: {fileID: 554065818}
+  hiddenByMirror: 0
 --- !u!1 &152964612
 GameObject:
   m_ObjectHideFlags: 0
@@ -11747,6 +11667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.[3]LightningWithTarget
+  NativeTransformInstanceId: 344944
 --- !u!23 &152964617
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -11945,6 +11866,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[0]DiskTop
+  NativeTransformInstanceId: 345406
 --- !u!114 &175249545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12105,6 +12027,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[2]DiskBottom.[1]GlowingCore
+  NativeTransformInstanceId: 345258
 --- !u!1 &203329944
 GameObject:
   m_ObjectHideFlags: 0
@@ -12209,6 +12132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[0]DiskTop.[1]GlowingCore
+  NativeTransformInstanceId: 345312
 --- !u!1 &203896037
 GameObject:
   m_ObjectHideFlags: 0
@@ -12313,6 +12237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[2]DiskBottom.[1]GlowingCore
+  NativeTransformInstanceId: 345250
 --- !u!1 &208898697
 GameObject:
   m_ObjectHideFlags: 0
@@ -12364,6 +12289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R
+  NativeTransformInstanceId: 345028
 --- !u!1 &222367097
 GameObject:
   m_ObjectHideFlags: 0
@@ -12414,6 +12340,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1)
+  NativeTransformInstanceId: 345244
 --- !u!1 &224957491
 GameObject:
   m_ObjectHideFlags: 0
@@ -12461,6 +12388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[1]DiskUpper.[2]FakeGlow
+  NativeTransformInstanceId: 345202
 --- !u!23 &224957494
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12550,6 +12478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[5]MainBeamDisk (1)
+  NativeTransformInstanceId: 345366
 --- !u!23 &234048608
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12726,6 +12655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[2]DiskBottom.[0]Disk
+  NativeTransformInstanceId: 345416
 --- !u!1 &260706618
 GameObject:
   m_ObjectHideFlags: 0
@@ -12777,6 +12707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[0]DiskTop
+  NativeTransformInstanceId: 345398
 --- !u!114 &260706622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12884,6 +12815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[1]DiskUpper
+  NativeTransformInstanceId: 345182
 --- !u!114 &267086890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13044,6 +12976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc.[0]Disk
+  NativeTransformInstanceId: 345292
 --- !u!1 &293966496
 GameObject:
   m_ObjectHideFlags: 0
@@ -13149,6 +13082,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[1]RunwayLightL0.[1]BoxLight
+  NativeTransformInstanceId: 345426
 --- !u!114 &293966502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13207,6 +13141,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[21]Tower (2)
+  NativeTransformInstanceId: 344974
 --- !u!23 &298262890
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13384,6 +13319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[0]DiskTop.[0]Disk
+  NativeTransformInstanceId: 345082
 --- !u!1 &333668114
 GameObject:
   m_ObjectHideFlags: 0
@@ -13416,6 +13352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[5]Tower
+  NativeTransformInstanceId: 345062
 --- !u!23 &333668116
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13521,6 +13458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[23]Logo.[2]Logo
+  NativeTransformInstanceId: 344940
 --- !u!23 &336415086
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13625,6 +13563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[20]Tower (1)
+  NativeTransformInstanceId: 344986
 --- !u!23 &342800715
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13803,6 +13742,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[2]RunwayLightR0.[1]BoxLight
+  NativeTransformInstanceId: 345322
 --- !u!114 &360868832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13861,7 +13801,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 95938499}
   - {fileID: 1413206512}
   m_Father: {fileID: 222367098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -13878,6 +13817,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[0]RunwayLightL1
+  NativeTransformInstanceId: 345376
 --- !u!114 &362661456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13892,7 +13832,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ParametricBloomFogLightController
   Kind: 0
   Type: 2
-  ID: -1
+  ID: 16
   width: 0.1
   OverrideChildrenLength: 1
   length: 1.15
@@ -13996,7 +13936,7 @@ MonoBehaviour:
   StartWidth: 1
   EndWidth: 1
   EnabledRenderers: 0
-  BoxLight: {fileID: 0}
+  BoxLight: {fileID: 1413206513}
   SpriteLight: {fileID: 0}
   BloomFog: {fileID: 362661457}
   startAlpha: 1
@@ -14083,6 +14023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[2]DiskBottom
+  NativeTransformInstanceId: 345160
 --- !u!114 &371242538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14247,6 +14188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[37]Aurora.[0]AuroraMain
+  NativeTransformInstanceId: 345248
 --- !u!114 &376552279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14369,6 +14311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.[2]FakeGlow
+  NativeTransformInstanceId: 345240
 --- !u!23 &405746774
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14530,6 +14473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[1]DiskUpper.[0]Disk
+  NativeTransformInstanceId: 345270
 --- !u!1 &418224009
 GameObject:
   m_ObjectHideFlags: 0
@@ -14577,6 +14521,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[1]DiskUpper.[2]FakeGlow
+  NativeTransformInstanceId: 345206
 --- !u!23 &418224012
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14690,6 +14635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[39]DirectionalLights.[3]DirectionalLightRight
+  NativeTransformInstanceId: 344960
 --- !u!114 &424180752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14982,6 +14928,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[2]DiskBottom.[1]GlowingCore
+  NativeTransformInstanceId: 345256
 --- !u!1 &442810750
 GameObject:
   m_ObjectHideFlags: 0
@@ -15036,6 +14983,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc
+  NativeTransformInstanceId: 345224
 --- !u!114 &442810754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15216,6 +15164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[3]RunwayLightR1.[1]BoxLight
+  NativeTransformInstanceId: 345196
 --- !u!114 &466761536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15290,6 +15239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[2]RunwayLightR0
+  NativeTransformInstanceId: 345354
 --- !u!114 &467934471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15498,6 +15448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc
+  NativeTransformInstanceId: 345226
 --- !u!114 &475712626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15677,6 +15628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.[1]GlowingCore
+  NativeTransformInstanceId: 345054
 --- !u!1 &506053579
 GameObject:
   m_ObjectHideFlags: 0
@@ -15726,6 +15678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[0]FrontLaserL
+  NativeTransformInstanceId: 345422
 --- !u!114 &506053585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15984,6 +15937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[1]DiskUpper.[0]Disk
+  NativeTransformInstanceId: 345272
 --- !u!1 &515301873
 GameObject:
   m_ObjectHideFlags: 0
@@ -16088,6 +16042,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc.[1]GlowingCore
+  NativeTransformInstanceId: 345052
 --- !u!1 &517258426
 GameObject:
   m_ObjectHideFlags: 0
@@ -16120,6 +16075,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[4]RunwayPier
+  NativeTransformInstanceId: 345166
 --- !u!23 &517258428
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16296,6 +16252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.[0]Disk
+  NativeTransformInstanceId: 345284
 --- !u!1 &541184248
 GameObject:
   m_ObjectHideFlags: 0
@@ -16401,6 +16358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[0]FrontLaserL.[1]BoxLight
+  NativeTransformInstanceId: 345184
 --- !u!114 &541184254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16533,6 +16491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[8]Runway
+  NativeTransformInstanceId: 344968
 --- !u!114 &554065818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16595,53 +16554,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.[5]LightningTarget
---- !u!1 &578495594
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 578495596}
-  - component: {fileID: 578495595}
-  m_Layer: 0
-  m_Name: Sink Object
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &578495595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 578495594}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a583847fb4c4821ac7375dc8b59c4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightSink
-  Kind: 0
-  Type: 4
-  ID: 1
---- !u!4 &578495596
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 578495594}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1810425384}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 344956
 --- !u!1 &589554840
 GameObject:
   m_ObjectHideFlags: 0
@@ -16746,6 +16659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[0]DiskTop.[1]GlowingCore
+  NativeTransformInstanceId: 345308
 --- !u!1 &599739239
 GameObject:
   m_ObjectHideFlags: 0
@@ -16794,6 +16708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[3]RunwayLightR1
+  NativeTransformInstanceId: 345104
 --- !u!114 &599739245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17000,6 +16915,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[39]DirectionalLights.[0]DirectionalLightFront
+  NativeTransformInstanceId: 345282
 --- !u!114 &612472969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17161,6 +17077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[42]GradientBackground
+  NativeTransformInstanceId: 344936
 --- !u!114 &621183882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17419,6 +17336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[39]DirectionalLights.[4]DirectionalLightTop
+  NativeTransformInstanceId: 344970
 --- !u!4 &627414602
 Transform:
   m_ObjectHideFlags: 0
@@ -17550,6 +17468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[0]DiskTop.[2]FakeGlow
+  NativeTransformInstanceId: 345394
 --- !u!23 &630461077
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17711,6 +17630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[1]DiskUpper.[1]GlowingCore
+  NativeTransformInstanceId: 345044
 --- !u!1 &650071470
 GameObject:
   m_ObjectHideFlags: 0
@@ -17758,6 +17678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[1]DiskUpper.[2]FakeGlow
+  NativeTransformInstanceId: 345208
 --- !u!23 &650071473
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17863,6 +17784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[3]RunwayLightR1
+  NativeTransformInstanceId: 345186
 --- !u!114 &654369910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18068,6 +17990,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[1]DiskUpper
+  NativeTransformInstanceId: 345172
 --- !u!114 &658066254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18179,6 +18102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc
+  NativeTransformInstanceId: 345222
 --- !u!114 &660352513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18254,6 +18178,51 @@ MonoBehaviour:
   Renderers:
   - {fileID: 1288066657}
   - {fileID: 770408047}
+--- !u!1 &660922824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 660922826}
+  - component: {fileID: 660922825}
+  m_Layer: 0
+  m_Name: LightRotationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &660922825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660922824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ebdf100fce4003aa89ddca6b233845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightRotationGroupEffectManager
+  effectEntries: []
+--- !u!4 &660922826
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660922824}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &663554311
 GameObject:
   m_ObjectHideFlags: 0
@@ -18358,6 +18327,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[0]DiskTop.[0]Disk
+  NativeTransformInstanceId: 345080
 --- !u!1 &670252069
 GameObject:
   m_ObjectHideFlags: 0
@@ -18390,6 +18360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[14]TubeL (1)
+  NativeTransformInstanceId: 344994
 --- !u!23 &670252071
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18513,6 +18484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[2]DiskBottom
+  NativeTransformInstanceId: 345156
 --- !u!114 &678105797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18673,6 +18645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[1]DiskUpper.[0]Disk
+  NativeTransformInstanceId: 345262
 --- !u!1 &682672414
 GameObject:
   m_ObjectHideFlags: 0
@@ -18718,51 +18691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.[5]LightningTarget
---- !u!1 &686031451
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 686031453}
-  - component: {fileID: 686031452}
-  m_Layer: 0
-  m_Name: LightTranslationGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &686031452
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 686031451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
-  effectEntries: []
---- !u!4 &686031453
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 686031451}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1810425384}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 344980
 --- !u!1 &700456084
 GameObject:
   m_ObjectHideFlags: 0
@@ -18795,6 +18724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[5]Tower
+  NativeTransformInstanceId: 345070
 --- !u!23 &700456086
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18972,399 +18902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[1]DiskUpper.[1]GlowingCore
---- !u!1 &704973988
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 704974000}
-  - component: {fileID: 704973989}
-  - component: {fileID: 704973999}
-  - component: {fileID: 704973998}
-  - component: {fileID: 704973997}
-  - component: {fileID: 704973996}
-  - component: {fileID: 704973995}
-  - component: {fileID: 704973994}
-  - component: {fileID: 704973993}
-  - component: {fileID: 704973992}
-  - component: {fileID: 704973991}
-  - component: {fileID: 704973990}
-  m_Layer: 0
-  m_Name: BasicEventEffectController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &704973989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicEventEffectManager
-  effectEntries:
-  - Type: 5
-    Manager: {fileID: 704973999}
-  - Type: 0
-    Manager: {fileID: 704973998}
-  - Type: 1
-    Manager: {fileID: 704973997}
-  - Type: 2
-    Manager: {fileID: 704973996}
-  - Type: 3
-    Manager: {fileID: 704973995}
-  - Type: 4
-    Manager: {fileID: 704973994}
-  - Type: 6
-    Manager: {fileID: 704973993}
-  - Type: 7
-    Manager: {fileID: 704973992}
-  - Type: 10
-    Manager: {fileID: 704973991}
-  - Type: 11
-    Manager: {fileID: 704973990}
-  - Type: 12
-    Manager: {fileID: 117639177}
-  - Type: 13
-    Manager: {fileID: 1844821465}
-  - Type: 16
-    Manager: {fileID: 1567556529}
-  - Type: 17
-    Manager: {fileID: 660352513}
-  - Type: 18
-    Manager: {fileID: 475712626}
-  - Type: 19
-    Manager: {fileID: 442810754}
---- !u!114 &704973990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 11
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 106758923}
-  - {fileID: 267086890}
-  - {fileID: 442810755}
-  - {fileID: 780879399}
-  - {fileID: 1441787563}
-  - {fileID: 2075522101}
-  - {fileID: 893111193}
-  - {fileID: 1131780238}
-  - {fileID: 1488418331}
-  - {fileID: 424180754}
-  - {fileID: 621183885}
---- !u!114 &704973991
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 10
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 678105797}
-  - {fileID: 1862076793}
-  - {fileID: 475712627}
-  - {fileID: 1000977862}
-  - {fileID: 1441787564}
-  - {fileID: 1485430822}
-  - {fileID: 1869208319}
-  - {fileID: 1159281593}
-  - {fileID: 928330332}
-  - {fileID: 424180755}
-  - {fileID: 621183886}
---- !u!114 &704973992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 7
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1222133460}
-  - {fileID: 658066254}
-  - {fileID: 660352514}
-  - {fileID: 1940020684}
-  - {fileID: 1441787565}
-  - {fileID: 1241736619}
-  - {fileID: 1681730407}
-  - {fileID: 1979598009}
-  - {fileID: 1488418332}
-  - {fileID: 424180756}
-  - {fileID: 621183887}
---- !u!114 &704973993
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 6
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 371242538}
-  - {fileID: 999987077}
-  - {fileID: 1567556530}
-  - {fileID: 725101394}
-  - {fileID: 1441787566}
-  - {fileID: 260706622}
-  - {fileID: 1785771993}
-  - {fileID: 2051493336}
-  - {fileID: 928330333}
-  - {fileID: 424180757}
-  - {fileID: 621183888}
---- !u!114 &704973994
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 4
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 940801941}
-  - {fileID: 578495595}
-  - {fileID: 612472971}
-  - {fileID: 506053585}
-  - {fileID: 1441787567}
-  - {fileID: 1030904713}
-  - {fileID: 1686767104}
-  - {fileID: 424180758}
-  - {fileID: 1016358059}
-  - {fileID: 621183889}
-  - {fileID: 796749403}
---- !u!114 &704973995
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 3
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 2134185901}
-  - {fileID: 772289730}
-  - {fileID: 612472972}
-  - {fileID: 467934471}
-  - {fileID: 1337240508}
-  - {fileID: 1844821466}
-  - {fileID: 1963986156}
-  - {fileID: 599739245}
-  - {fileID: 1441787568}
-  - {fileID: 175249545}
-  - {fileID: 654369910}
-  - {fileID: 1908678673}
-  - {fileID: 718061766}
-  - {fileID: 1488418333}
-  - {fileID: 424180759}
-  - {fileID: 621183890}
---- !u!114 &704973996
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 2
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 1326237712}
-  - {fileID: 117588050}
-  - {fileID: 1855610532}
-  - {fileID: 612472973}
-  - {fileID: 1162399681}
-  - {fileID: 1370593014}
-  - {fileID: 830920586}
-  - {fileID: 117639178}
-  - {fileID: 2144098422}
-  - {fileID: 1441787569}
-  - {fileID: 1323062632}
-  - {fileID: 1709232451}
-  - {fileID: 928330334}
-  - {fileID: 424180760}
-  - {fileID: 152964619}
-  - {fileID: 621183891}
---- !u!114 &704973997
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 1
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 612472974}
-  - {fileID: 80769940}
-  - {fileID: 1441787570}
-  - {fileID: 2008733723}
-  - {fileID: 627414607}
-  - {fileID: 424180761}
-  - {fileID: 621183892}
---- !u!114 &704973998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::BasicLightEffect
-  Atsc: {fileID: 0}
-  ID: 0
-  ColorBoostEffect: {fileID: 704973999}
-  ColorSchemeProvider: {fileID: 1810425387}
-  OffIntensity: 0
-  LightOnStart: 0
-  InvertColorScheme: 0
-  LightIdRemapEntries: []
-  lightEntries:
-  - {fileID: 612472975}
-  - {fileID: 376552279}
-  - {fileID: 1441787571}
-  - {fileID: 1488651043}
-  - {fileID: 627414608}
-  - {fileID: 424180762}
-  - {fileID: 621183893}
---- !u!114 &704973999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ColorBoostEffect
-  Atsc: {fileID: 0}
-  ID: 5
-  ColorSchemeProvider: {fileID: 1810425387}
-  Boost: 0
---- !u!4 &704974000
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 704973988}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1810425384}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 345036
 --- !u!1 &708358177
 GameObject:
   m_ObjectHideFlags: 0
@@ -19416,6 +18954,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers
+  NativeTransformInstanceId: 345332
 --- !u!1 &718061759
 GameObject:
   m_ObjectHideFlags: 0
@@ -19467,6 +19006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.[4]LightningWithTargetThin
+  NativeTransformInstanceId: 345112
 --- !u!23 &718061764
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19641,6 +19181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[4]BloomFog
+  NativeTransformInstanceId: 345338
 --- !u!114 &725101394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19840,6 +19381,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.[5]LightningTarget
+  NativeTransformInstanceId: 344990
 --- !u!1 &761100023
 GameObject:
   m_ObjectHideFlags: 0
@@ -19944,6 +19486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[1]DiskUpper.[0]Disk
+  NativeTransformInstanceId: 345266
 --- !u!1 &761259202
 GameObject:
   m_ObjectHideFlags: 0
@@ -19956,6 +19499,15 @@ GameObject:
   - component: {fileID: 761259205}
   - component: {fileID: 761259207}
   - component: {fileID: 761259206}
+  - component: {fileID: 761259216}
+  - component: {fileID: 761259215}
+  - component: {fileID: 761259214}
+  - component: {fileID: 761259213}
+  - component: {fileID: 761259212}
+  - component: {fileID: 761259211}
+  - component: {fileID: 761259210}
+  - component: {fileID: 761259209}
+  - component: {fileID: 761259208}
   m_Layer: 0
   m_Name: DirectionalLightBack
   m_TagString: Untagged
@@ -19991,6 +19543,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[39]DirectionalLights.[1]DirectionalLightBack
+  NativeTransformInstanceId: 345032
 --- !u!114 &761259206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20003,7 +19556,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91223d75253440e89fd903275062b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Main::DirectionalLightsController
-  LightIntensityData: []
+  LightIntensityData:
+  - {fileID: 761259216}
+  - {fileID: 761259215}
+  - {fileID: 761259214}
+  - {fileID: 761259213}
+  - {fileID: 761259212}
+  - {fileID: 761259211}
+  - {fileID: 761259210}
+  - {fileID: 761259209}
+  - {fileID: 761259208}
   Intensity: 1
   MaxIntensity: 1
   MultiplyColorByAlpha: 1
@@ -20026,6 +19588,150 @@ MonoBehaviour:
   Color: {r: 0, g: 0, b: 0, a: 0}
   Intensity: 5
   Radius: 150
+--- !u!114 &761259208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 11
+  ID: 11
+  Intensity: 0
+--- !u!114 &761259209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 10
+  ID: 11
+  Intensity: 0
+--- !u!114 &761259210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 7
+  ID: 11
+  Intensity: 0
+--- !u!114 &761259211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 6
+  ID: 11
+  Intensity: 0
+--- !u!114 &761259212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 4
+  ID: 12
+  Intensity: 0.5
+--- !u!114 &761259213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 3
+  ID: 18
+  Intensity: 0.15
+--- !u!114 &761259214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 2
+  ID: 18
+  Intensity: 0.15
+--- !u!114 &761259215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 1
+  ID: 7
+  Intensity: 0.3
+--- !u!114 &761259216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761259202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d12d16c8e24456912c4ceb171a4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightIntensityData
+  Kind: 0
+  Type: 0
+  ID: 7
+  Intensity: 4
 --- !u!1 &769132653
 GameObject:
   m_ObjectHideFlags: 0
@@ -20130,6 +19836,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[1]DiskUpper.[1]GlowingCore
+  NativeTransformInstanceId: 345046
 --- !u!1 &770408045
 GameObject:
   m_ObjectHideFlags: 0
@@ -20234,6 +19941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.[1]GlowingCore
+  NativeTransformInstanceId: 345058
 --- !u!1 &772030006
 GameObject:
   m_ObjectHideFlags: 0
@@ -20279,6 +19987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.[5]LightningTarget
+  NativeTransformInstanceId: 344962
 --- !u!1 &772289724
 GameObject:
   m_ObjectHideFlags: 0
@@ -20327,6 +20036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[2]RunwayLightR0
+  NativeTransformInstanceId: 345318
 --- !u!114 &772289730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20513,7 +20223,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1177832678}
   - {fileID: 132866454}
   m_Father: {fileID: 222367098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -20530,6 +20239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[1]RunwayLightL0
+  NativeTransformInstanceId: 345434
 --- !u!114 &776261288
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20544,7 +20254,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ParametricBloomFogLightController
   Kind: 0
   Type: 2
-  ID: -1
+  ID: 17
   width: 0.1
   OverrideChildrenLength: 1
   length: 1.15
@@ -20648,7 +20358,7 @@ MonoBehaviour:
   StartWidth: 1
   EndWidth: 1
   EnabledRenderers: 0
-  BoxLight: {fileID: 0}
+  BoxLight: {fileID: 132866455}
   SpriteLight: {fileID: 0}
   BloomFog: {fileID: 776261289}
   startAlpha: 1
@@ -20731,6 +20441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[4]BloomFog
+  NativeTransformInstanceId: 345342
 --- !u!114 &780879399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20989,6 +20700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[2]DiskBottom.[1]GlowingCore
+  NativeTransformInstanceId: 345254
 --- !u!1 &793429927
 GameObject:
   m_ObjectHideFlags: 0
@@ -21021,6 +20733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[13]TubeL
+  NativeTransformInstanceId: 344972
 --- !u!23 &793429929
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21197,6 +20910,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[0]DiskTop.[0]Disk
+  NativeTransformInstanceId: 345086
 --- !u!1 &796749397
 GameObject:
   m_ObjectHideFlags: 0
@@ -21244,6 +20958,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[2]FrontLaserFogL
+  NativeTransformInstanceId: 344934
 --- !u!114 &796749403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21449,6 +21164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R
+  NativeTransformInstanceId: 345020
 --- !u!1 &821099747
 GameObject:
   m_ObjectHideFlags: 0
@@ -21496,6 +21212,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[2]DiskBottom.[2]FakeGlow
+  NativeTransformInstanceId: 345148
 --- !u!23 &821099750
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21657,6 +21374,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc.[1]GlowingCore
+  NativeTransformInstanceId: 345048
 --- !u!1 &830920580
 GameObject:
   m_ObjectHideFlags: 0
@@ -21705,6 +21423,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[1]RunwayLightL0
+  NativeTransformInstanceId: 345436
 --- !u!114 &830920586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21906,6 +21625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[1]DiskUpper.[2]FakeGlow
+  NativeTransformInstanceId: 345198
 --- !u!23 &838721742
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22067,6 +21787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.[0]Disk
+  NativeTransformInstanceId: 345288
 --- !u!1 &868821468
 GameObject:
   m_ObjectHideFlags: 0
@@ -22114,6 +21835,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[1]DiskUpper.[2]FakeGlow
+  NativeTransformInstanceId: 345204
 --- !u!23 &868821471
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22275,6 +21997,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[2]DiskBottom.[0]Disk
+  NativeTransformInstanceId: 345420
 --- !u!1 &893111186
 GameObject:
   m_ObjectHideFlags: 0
@@ -22326,6 +22049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc.[4]LightningWithTargetThin
+  NativeTransformInstanceId: 345122
 --- !u!23 &893111191
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22559,6 +22283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[10]PlayersPlace.[3]RectangleFakeGlow
+  NativeTransformInstanceId: 345138
 --- !u!114 &896674864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22572,10 +22297,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::RectangleFakeGlowLightController
   Kind: 0
-  Type: 0
-  ID: 0
-  MpbController: {fileID: 0}
-  MinAlpha: 0
+  Type: 4
+  ID: 1
+  MpbController: {fileID: 896674865}
+  MinAlpha: 1
   AlphaMultiplier: 1
   Size: {x: 2.99, y: 1.99}
   EdgeSize: 0.3
@@ -22625,6 +22350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[18]Tower
+  NativeTransformInstanceId: 345364
 --- !u!23 &909121399
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22769,6 +22495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds.[2]C
+  NativeTransformInstanceId: 345098
 --- !u!114 &928330332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22929,7 +22656,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 4ed05fcb0e254124fb311dee1f7d099e, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.447, g: 0.08127273, b: 0.3742822, a: 0.25}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -22951,6 +22678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[10]PlayersPlace.[1]Feet
+  NativeTransformInstanceId: 345006
 --- !u!1 &943643675
 GameObject:
   m_ObjectHideFlags: 0
@@ -22984,6 +22712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[34]SmokePSL
+  NativeTransformInstanceId: 345216
 --- !u!199 &943643677
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -23140,7 +22869,7 @@ ParticleSystem:
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
-  randomSeed: 673453218
+  randomSeed: 1034504781
   InitialModule:
     serializedVersion: 3
     enabled: 1
@@ -27921,6 +27650,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[1]FrontLaserR.[1]BoxLight
+  NativeTransformInstanceId: 345140
 --- !u!114 &947603038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28051,6 +27781,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[1]DiskUpper.[1]GlowingCore
+  NativeTransformInstanceId: 345038
 --- !u!1 &982407705
 GameObject:
   m_ObjectHideFlags: 0
@@ -28155,6 +27886,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[2]DiskBottom.[0]Disk
+  NativeTransformInstanceId: 345410
 --- !u!1 &999987073
 GameObject:
   m_ObjectHideFlags: 0
@@ -28206,6 +27938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[1]DiskUpper
+  NativeTransformInstanceId: 345176
 --- !u!114 &999987077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28309,6 +28042,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[4]BloomFog
+  NativeTransformInstanceId: 345346
 --- !u!114 &1000977862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28513,6 +28247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds
+  NativeTransformInstanceId: 345094
 --- !u!1 &1015233023
 GameObject:
   m_ObjectHideFlags: 0
@@ -28560,6 +28295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[2]DiskBottom.[2]FakeGlow
+  NativeTransformInstanceId: 345146
 --- !u!23 &1015233026
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -28664,6 +28400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[3]FrontLaserFogR
+  NativeTransformInstanceId: 344954
 --- !u!114 &1016358059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28922,6 +28659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.[0]Disk
+  NativeTransformInstanceId: 345290
 --- !u!1 &1030904708
 GameObject:
   m_ObjectHideFlags: 0
@@ -28954,6 +28692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds.[4]E
+  NativeTransformInstanceId: 345096
 --- !u!114 &1030904711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29016,6 +28755,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1033643211}
   - component: {fileID: 1033643212}
+  - component: {fileID: 1033643213}
   m_Layer: 7
   m_Name: Logo
   m_TagString: Untagged
@@ -29054,6 +28794,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[23]Logo
+  NativeTransformInstanceId: 345030
+--- !u!114 &1033643213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033643210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4cd79bf1d0c7094ca2c3722833366c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::TimelineLegacyAnimation
+  Clip: {fileID: 7400000, guid: 7bc76e7138137ee4db9800d651b1f0da, type: 2}
+  PlaybackSpeed: 1
 --- !u!1 &1053635328
 GameObject:
   m_ObjectHideFlags: 0
@@ -29101,6 +28856,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[2]DiskBottom.[2]FakeGlow
+  NativeTransformInstanceId: 345152
 --- !u!23 &1053635331
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29203,6 +28959,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[23]Logo.[0]TeslaDiscColumn1LLightningTarget
+  NativeTransformInstanceId: 344938
+--- !u!1 &1072012313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1072012315}
+  - component: {fileID: 1072012314}
+  m_Layer: 0
+  m_Name: FloatFxGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1072012314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072012313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
+  effectEntries: []
+--- !u!4 &1072012315
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072012313}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1072565908
 GameObject:
   m_ObjectHideFlags: 0
@@ -29307,6 +29109,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[2]DiskBottom.[0]Disk
+  NativeTransformInstanceId: 345414
+--- !u!1 &1078724347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1078724349}
+  - component: {fileID: 1078724348}
+  m_Layer: 0
+  m_Name: LightTranslationGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1078724348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078724347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edea4172ea0f4600af99f04faa447b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightTranslationGroupEffectManager
+  effectEntries: []
+--- !u!4 &1078724349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078724347}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1097326311
 GameObject:
   m_ObjectHideFlags: 0
@@ -29354,6 +29202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[0]DiskTop.[2]FakeGlow
+  NativeTransformInstanceId: 345396
 --- !u!23 &1097326314
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29458,51 +29307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[36]StarSky
---- !u!1 &1113788258
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1113788260}
-  - component: {fileID: 1113788259}
-  m_Layer: 0
-  m_Name: FloatFxGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1113788259
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1113788258}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ebe785d3e42438393b1c63620f5e385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::FloatFxGroupEffectManager
-  effectEntries: []
---- !u!4 &1113788260
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1113788258}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1810425384}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  NativeTransformInstanceId: 345334
 --- !u!1 &1114250030
 GameObject:
   m_ObjectHideFlags: 0
@@ -29608,6 +29413,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[0]FrontLaserL.[0]BakedBloom
+  NativeTransformInstanceId: 345424
 --- !u!114 &1114250036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29685,6 +29491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc.[3]LightningWithTarget
+  NativeTransformInstanceId: 345118
 --- !u!23 &1131780236
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29884,6 +29691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc.[3]LightningWithTarget
+  NativeTransformInstanceId: 345124
 --- !u!23 &1159281591
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -30079,6 +29887,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[0]RunwayLightL1
+  NativeTransformInstanceId: 345378
 --- !u!114 &1162399681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30233,6 +30042,431 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
+--- !u!1 &1164649848
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1164649860}
+  - component: {fileID: 1164649849}
+  - component: {fileID: 1164649859}
+  - component: {fileID: 1164649858}
+  - component: {fileID: 1164649857}
+  - component: {fileID: 1164649856}
+  - component: {fileID: 1164649855}
+  - component: {fileID: 1164649854}
+  - component: {fileID: 1164649853}
+  - component: {fileID: 1164649852}
+  - component: {fileID: 1164649851}
+  - component: {fileID: 1164649850}
+  m_Layer: 0
+  m_Name: BasicEventEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1164649849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c6120d748406c96de1fe7bcede38f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicEventEffectManager
+  effectEntries:
+  - Type: 5
+    Manager: {fileID: 1164649859}
+  - Type: 0
+    Manager: {fileID: 1164649858}
+  - Type: 1
+    Manager: {fileID: 1164649857}
+  - Type: 2
+    Manager: {fileID: 1164649856}
+  - Type: 3
+    Manager: {fileID: 1164649855}
+  - Type: 4
+    Manager: {fileID: 1164649854}
+  - Type: 6
+    Manager: {fileID: 1164649853}
+  - Type: 7
+    Manager: {fileID: 1164649852}
+  - Type: 10
+    Manager: {fileID: 1164649851}
+  - Type: 11
+    Manager: {fileID: 1164649850}
+  - Type: 12
+    Manager: {fileID: 117639177}
+  - Type: 13
+    Manager: {fileID: 1844821465}
+  - Type: 16
+    Manager: {fileID: 1567556529}
+  - Type: 17
+    Manager: {fileID: 660352513}
+  - Type: 18
+    Manager: {fileID: 475712626}
+  - Type: 19
+    Manager: {fileID: 442810754}
+--- !u!114 &1164649850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 11
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 106758923}
+  - {fileID: 267086890}
+  - {fileID: 442810755}
+  - {fileID: 780879399}
+  - {fileID: 1441787563}
+  - {fileID: 2075522101}
+  - {fileID: 893111193}
+  - {fileID: 1131780238}
+  - {fileID: 1488418331}
+  - {fileID: 424180754}
+  - {fileID: 621183885}
+  - {fileID: 761259208}
+--- !u!114 &1164649851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 10
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 678105797}
+  - {fileID: 1862076793}
+  - {fileID: 475712627}
+  - {fileID: 1000977862}
+  - {fileID: 1441787564}
+  - {fileID: 1485430822}
+  - {fileID: 1869208319}
+  - {fileID: 1159281593}
+  - {fileID: 928330332}
+  - {fileID: 424180755}
+  - {fileID: 621183886}
+  - {fileID: 761259209}
+--- !u!114 &1164649852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 7
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1222133460}
+  - {fileID: 658066254}
+  - {fileID: 660352514}
+  - {fileID: 1940020684}
+  - {fileID: 1441787565}
+  - {fileID: 1241736619}
+  - {fileID: 1681730407}
+  - {fileID: 1979598009}
+  - {fileID: 1488418332}
+  - {fileID: 424180756}
+  - {fileID: 621183887}
+  - {fileID: 761259210}
+--- !u!114 &1164649853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 6
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 371242538}
+  - {fileID: 999987077}
+  - {fileID: 1567556530}
+  - {fileID: 725101394}
+  - {fileID: 1441787566}
+  - {fileID: 260706622}
+  - {fileID: 1785771993}
+  - {fileID: 2051493336}
+  - {fileID: 928330333}
+  - {fileID: 424180757}
+  - {fileID: 621183888}
+  - {fileID: 761259211}
+--- !u!114 &1164649854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 4
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 940801941}
+  - {fileID: 896674864}
+  - {fileID: 612472971}
+  - {fileID: 506053585}
+  - {fileID: 1441787567}
+  - {fileID: 1030904713}
+  - {fileID: 1686767104}
+  - {fileID: 424180758}
+  - {fileID: 1016358059}
+  - {fileID: 621183889}
+  - {fileID: 796749403}
+  - {fileID: 1706069228}
+  - {fileID: 761259212}
+--- !u!114 &1164649855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 3
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 2134185901}
+  - {fileID: 772289730}
+  - {fileID: 612472972}
+  - {fileID: 467934471}
+  - {fileID: 1337240508}
+  - {fileID: 1844821466}
+  - {fileID: 1963986156}
+  - {fileID: 599739245}
+  - {fileID: 1441787568}
+  - {fileID: 175249545}
+  - {fileID: 654369910}
+  - {fileID: 1908678673}
+  - {fileID: 718061766}
+  - {fileID: 1488418333}
+  - {fileID: 424180759}
+  - {fileID: 621183890}
+  - {fileID: 2086328402}
+  - {fileID: 2137842963}
+  - {fileID: 761259213}
+--- !u!114 &1164649856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 2
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 1326237712}
+  - {fileID: 117588050}
+  - {fileID: 1855610532}
+  - {fileID: 612472973}
+  - {fileID: 1162399681}
+  - {fileID: 1370593014}
+  - {fileID: 830920586}
+  - {fileID: 117639178}
+  - {fileID: 2144098422}
+  - {fileID: 1441787569}
+  - {fileID: 1323062632}
+  - {fileID: 1709232451}
+  - {fileID: 928330334}
+  - {fileID: 424180760}
+  - {fileID: 152964619}
+  - {fileID: 621183891}
+  - {fileID: 362661456}
+  - {fileID: 776261288}
+  - {fileID: 761259214}
+--- !u!114 &1164649857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 1
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 612472974}
+  - {fileID: 80769940}
+  - {fileID: 1441787570}
+  - {fileID: 2008733723}
+  - {fileID: 627414607}
+  - {fileID: 424180761}
+  - {fileID: 621183892}
+  - {fileID: 761259215}
+--- !u!114 &1164649858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f2dcefc297b9b40a12ccbf3fe55817, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::BasicLightEffect
+  Atsc: {fileID: 0}
+  ID: 0
+  ColorBoostEffect: {fileID: 1164649859}
+  ColorSchemeProvider: {fileID: 1810425387}
+  OffIntensity: 0
+  LightOnStart: 0
+  InvertColorScheme: 0
+  HighlightMatchesNormalColor: 0
+  FixedColors: []
+  LightIdRemapEntries: []
+  lightEntries:
+  - {fileID: 612472975}
+  - {fileID: 376552279}
+  - {fileID: 1441787571}
+  - {fileID: 1488651043}
+  - {fileID: 627414608}
+  - {fileID: 424180762}
+  - {fileID: 621183893}
+  - {fileID: 761259216}
+--- !u!114 &1164649859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6ba8770cdbe47ca91444e4b30a577ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::ColorBoostEffect
+  Atsc: {fileID: 0}
+  ID: 5
+  ColorSchemeProvider: {fileID: 1810425387}
+  Boost: 0
+--- !u!4 &1164649860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1164649848}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1175848399
 GameObject:
   m_ObjectHideFlags: 0
@@ -30280,136 +30514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[37]Aurora
---- !u!1 &1177832677
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1177832678}
-  - component: {fileID: 1177832682}
-  - component: {fileID: 1177832681}
-  - component: {fileID: 1177832680}
-  - component: {fileID: 1177832679}
-  m_Layer: 7
-  m_Name: BakedBloom
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1177832678
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1177832677}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.066}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 776261283}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1177832679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1177832677}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a71ca58c4d04ba89f300d604bb8a3c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ParametricSpriteLight
-  Renderer: {fileID: 1177832680}
-  WidthMultiplier: 10.4
-  Width: 0.042
-  Length: 1.15
-  Center: 0.5
-  AlphaMultiplier: 1.935
-  MinAlpha: 0
-  AlphaStart: 1
-  AlphaEnd: 1
-  WidthStart: 1
-  WidthEnd: 1
-  UseCollision: 0
-  CollisionLength: 0
---- !u!23 &1177832680
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1177832677}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: cd20c452d4376523d991c25d50a756bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1177832681
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1177832677}
-  m_Mesh: {fileID: 4300000, guid: 1532c880b5dd12aae94eb8e286c6c1fa, type: 2}
---- !u!114 &1177832682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1177832677}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ChromaIDMarker
-  ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[1]RunwayLightL0.[0]BakedBloom
+  NativeTransformInstanceId: 345276
 --- !u!1 &1195053643
 GameObject:
   m_ObjectHideFlags: 0
@@ -30514,6 +30619,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[0]DiskTop.[1]GlowingCore
+  NativeTransformInstanceId: 345306
 --- !u!1 &1199352108
 GameObject:
   m_ObjectHideFlags: 0
@@ -30561,6 +30667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc.[2]FakeGlow
+  NativeTransformInstanceId: 345230
 --- !u!23 &1199352111
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -30722,6 +30829,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[0]DiskTop.[1]GlowingCore
+  NativeTransformInstanceId: 345310
 --- !u!1 &1222133456
 GameObject:
   m_ObjectHideFlags: 0
@@ -30773,6 +30881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[2]DiskBottom
+  NativeTransformInstanceId: 345164
 --- !u!114 &1222133460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30880,6 +30989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[0]DiskTop
+  NativeTransformInstanceId: 345402
 --- !u!114 &1241736619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30967,6 +31077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[3]BakedReflectionProbe
+  NativeTransformInstanceId: 345278
 --- !u!114 &1243375272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30983,7 +31094,8 @@ MonoBehaviour:
   DownsampleByHalfCount: 1
   Size: {x: 50, y: 50, z: 1000}
   Offset: {x: 0, y: 0, z: 0}
-  ReflectionProbeData: {fileID: 0}
+  ReflectionProbeData: {fileID: 11400000, guid: 4130387577804904a69625ff651c1700,
+    type: 2}
 --- !u!4 &1243375273
 Transform:
   m_ObjectHideFlags: 0
@@ -31050,6 +31162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L
+  NativeTransformInstanceId: 345024
 --- !u!1 &1288066654
 GameObject:
   m_ObjectHideFlags: 0
@@ -31097,6 +31210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.[2]FakeGlow
+  NativeTransformInstanceId: 345236
 --- !u!23 &1288066657
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31186,6 +31300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[5]Tower
+  NativeTransformInstanceId: 345068
 --- !u!23 &1300889026
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31363,6 +31478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[0]DiskTop.[1]GlowingCore
+  NativeTransformInstanceId: 345304
 --- !u!1 &1314995318
 GameObject:
   m_ObjectHideFlags: 0
@@ -31413,6 +31529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar
+  NativeTransformInstanceId: 345034
 --- !u!1 &1318752960
 GameObject:
   m_ObjectHideFlags: 0
@@ -31517,6 +31634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[1]DiskUpper.[1]GlowingCore
+  NativeTransformInstanceId: 345042
 --- !u!1 &1323062628
 GameObject:
   m_ObjectHideFlags: 0
@@ -31568,6 +31686,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[0]DiskTop
+  NativeTransformInstanceId: 345400
 --- !u!114 &1323062632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31675,6 +31794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[2]DiskBottom
+  NativeTransformInstanceId: 345162
 --- !u!114 &1326237712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31799,7 +31919,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1331411156}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -31862,6 +31982,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[2]RunwayLightR0.[1]BoxLight
+  NativeTransformInstanceId: 345362
 --- !u!1 &1337240504
 GameObject:
   m_ObjectHideFlags: 0
@@ -31913,6 +32034,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[1]DiskUpper
+  NativeTransformInstanceId: 345180
 --- !u!114 &1337240508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32002,6 +32124,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[35]SmokePSR
+  NativeTransformInstanceId: 345302
 --- !u!199 &1344715573
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -32158,7 +32281,7 @@ ParticleSystem:
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
-  randomSeed: 673453218
+  randomSeed: 1034504781
   InitialModule:
     serializedVersion: 3
     enabled: 1
@@ -36938,6 +37061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[2]DiskBottom.[0]Disk
+  NativeTransformInstanceId: 345418
 --- !u!1 &1370558125
 GameObject:
   m_ObjectHideFlags: 0
@@ -36970,6 +37094,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[11]BackCube
+  NativeTransformInstanceId: 345168
 --- !u!23 &1370558127
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37093,6 +37218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[1]DiskUpper
+  NativeTransformInstanceId: 345174
 --- !u!114 &1370593014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37196,6 +37322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[0]DiskTop.[2]FakeGlow
+  NativeTransformInstanceId: 345386
 --- !u!23 &1372466859
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37285,6 +37412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[12]TubeR
+  NativeTransformInstanceId: 344932
 --- !u!23 &1411316628
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37425,7 +37553,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1413206511}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -37488,6 +37616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[0]RunwayLightL1.[1]BoxLight
+  NativeTransformInstanceId: 345370
 --- !u!1 &1422051883
 GameObject:
   m_ObjectHideFlags: 0
@@ -37519,6 +37648,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[38]CoreLighting.[0]LightManager
+  NativeTransformInstanceId: 345380
 --- !u!4 &1422051886
 Transform:
   m_ObjectHideFlags: 0
@@ -37602,6 +37732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[39]DirectionalLights.[2]DirectionalLightLeft
+  NativeTransformInstanceId: 345384
 --- !u!114 &1441787561
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37894,6 +38025,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[1]DiskUpper.[1]GlowingCore
+  NativeTransformInstanceId: 345040
 --- !u!1 &1485430818
 GameObject:
   m_ObjectHideFlags: 0
@@ -37945,6 +38077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[0]DiskTop
+  NativeTransformInstanceId: 345404
 --- !u!114 &1485430822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38072,6 +38205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds.[3]D
+  NativeTransformInstanceId: 345092
 --- !u!114 &1488418331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38190,6 +38324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds.[0]A
+  NativeTransformInstanceId: 345100
 --- !u!114 &1488651043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38254,6 +38389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[2]DiskBottom.[2]FakeGlow
+  NativeTransformInstanceId: 345142
 --- !u!23 &1498872817
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38358,6 +38494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[0]DiskTop.[2]FakeGlow
+  NativeTransformInstanceId: 345388
 --- !u!23 &1513090015
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38466,6 +38603,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R
+  NativeTransformInstanceId: 345018
 --- !u!1 &1542723030
 GameObject:
   m_ObjectHideFlags: 0
@@ -38498,6 +38636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[4]RunwayPier
+  NativeTransformInstanceId: 345212
 --- !u!23 &1542723032
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38617,6 +38756,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[2]DiskBottom.[2]FakeGlow
+  NativeTransformInstanceId: 345150
 --- !u!23 &1551227746
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38705,6 +38845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[26]TowersNonLightGroupRenderer
+  NativeTransformInstanceId: 344984
 --- !u!114 &1560918052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38800,6 +38941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc
+  NativeTransformInstanceId: 345218
 --- !u!114 &1567556529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38979,6 +39121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[0]DiskTop.[0]Disk
+  NativeTransformInstanceId: 345090
 --- !u!1 &1589628047
 GameObject:
   m_ObjectHideFlags: 0
@@ -39084,6 +39227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[1]RunwayLightL0.[1]BoxLight
+  NativeTransformInstanceId: 345296
 --- !u!114 &1589628053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39110,136 +39254,6 @@ MonoBehaviour:
   UseCollision: 0
   CollisionHeight: 0
   UpdateTransform: 1
---- !u!1 &1594082238
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1594082239}
-  - component: {fileID: 1594082243}
-  - component: {fileID: 1594082242}
-  - component: {fileID: 1594082241}
-  - component: {fileID: 1594082240}
-  m_Layer: 7
-  m_Name: BakedBloom
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1594082239
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594082238}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.066}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2137842958}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1594082240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594082238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a71ca58c4d04ba89f300d604bb8a3c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ParametricSpriteLight
-  Renderer: {fileID: 1594082241}
-  WidthMultiplier: 10.4
-  Width: 0.042
-  Length: 1.15
-  Center: 0.5
-  AlphaMultiplier: 1.935
-  MinAlpha: 0
-  AlphaStart: 1
-  AlphaEnd: 1
-  WidthStart: 1
-  WidthEnd: 1
-  UseCollision: 0
-  CollisionLength: 0
---- !u!23 &1594082241
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594082238}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: cd20c452d4376523d991c25d50a756bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1594082242
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594082238}
-  m_Mesh: {fileID: 4300000, guid: 1532c880b5dd12aae94eb8e286c6c1fa, type: 2}
---- !u!114 &1594082243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594082238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ChromaIDMarker
-  ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[3]RunwayLightR1.[0]BakedBloom
 --- !u!1 &1615045676
 GameObject:
   m_ObjectHideFlags: 0
@@ -39344,6 +39358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[0]DiskTop.[0]Disk
+  NativeTransformInstanceId: 345084
 --- !u!1 &1618052696
 GameObject:
   m_ObjectHideFlags: 0
@@ -39448,6 +39463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[0]DiskTop.[0]Disk
+  NativeTransformInstanceId: 345088
 --- !u!1 &1623584362
 GameObject:
   m_ObjectHideFlags: 0
@@ -39553,6 +39569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[2]RunwayLightR0.[1]BoxLight
+  NativeTransformInstanceId: 345360
 --- !u!114 &1623584368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39683,6 +39700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[0]DiskTop.[1]GlowingCore
+  NativeTransformInstanceId: 345314
 --- !u!1 &1631676120
 GameObject:
   m_ObjectHideFlags: 0
@@ -39734,6 +39752,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[10]PlayersPlace
+  NativeTransformInstanceId: 345014
 --- !u!65 &1631676124
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -39802,6 +39821,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[2]DiskBottom.[2]FakeGlow
+  NativeTransformInstanceId: 345144
 --- !u!23 &1639370775
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39963,6 +39983,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[1]DiskUpper.[0]Disk
+  NativeTransformInstanceId: 345268
 --- !u!1 &1650290175
 GameObject:
   m_ObjectHideFlags: 0
@@ -39995,6 +40016,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[9]Construction
+  NativeTransformInstanceId: 344958
 --- !u!23 &1650290177
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -40099,6 +40121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[5]Tower
+  NativeTransformInstanceId: 345064
 --- !u!23 &1651207504
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -40276,6 +40299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[2]DiskBottom.[0]Disk
+  NativeTransformInstanceId: 345412
 --- !u!1 &1681052668
 GameObject:
   m_ObjectHideFlags: 0
@@ -40308,6 +40332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[5]Tower
+  NativeTransformInstanceId: 345060
 --- !u!23 &1681052670
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -40432,6 +40457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.[4]LightningWithTargetThin
+  NativeTransformInstanceId: 345120
 --- !u!23 &1681730405
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -40608,6 +40634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[1]FrontLaserR
+  NativeTransformInstanceId: 344976
 --- !u!114 &1686767104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40762,6 +40789,53 @@ MonoBehaviour:
   LimitAlpha: 0
   MinAlpha: 0
   MaxAlpha: 1
+--- !u!1 &1706069227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1706069229}
+  - component: {fileID: 1706069228}
+  m_Layer: 0
+  m_Name: Sink Object
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1706069228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706069227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a583847fb4c4821ac7375dc8b59c4a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightSink
+  Kind: 0
+  Type: 4
+  ID: 11
+--- !u!4 &1706069229
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706069227}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1709232444
 GameObject:
   m_ObjectHideFlags: 0
@@ -40813,6 +40887,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.[4]LightningWithTargetThin
+  NativeTransformInstanceId: 345114
 --- !u!23 &1709232449
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -41044,6 +41119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[2]DiskBottom.[1]GlowingCore
+  NativeTransformInstanceId: 345260
 --- !u!1 &1784071297
 GameObject:
   m_ObjectHideFlags: 0
@@ -41076,6 +41152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[19]Tower (3)
+  NativeTransformInstanceId: 344964
 --- !u!23 &1784071299
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -41201,6 +41278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.[3]LightningWithTarget
+  NativeTransformInstanceId: 345130
 --- !u!23 &1785771991
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -41395,6 +41473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc.[2]FakeGlow
+  NativeTransformInstanceId: 345234
 --- !u!23 &1794644164
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -41557,6 +41636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[10]PlayersPlace.[0]Mirror
+  NativeTransformInstanceId: 345012
 --- !u!114 &1801473855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41608,6 +41688,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment
+  NativeTransformInstanceId: 344992
 --- !u!4 &1810425384
 Transform:
   m_ObjectHideFlags: 0
@@ -41653,12 +41734,13 @@ Transform:
   - {fileID: 1101714691}
   - {fileID: 621183884}
   - {fileID: 1004521932}
-  - {fileID: 704974000}
-  - {fileID: 2017012754}
-  - {fileID: 578495596}
-  - {fileID: 130456247}
-  - {fileID: 686031453}
-  - {fileID: 1113788260}
+  - {fileID: 6670348}
+  - {fileID: 1164649860}
+  - {fileID: 1990644596}
+  - {fileID: 1706069229}
+  - {fileID: 660922826}
+  - {fileID: 1078724349}
+  - {fileID: 1072012315}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1810425385
@@ -41674,13 +41756,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::EnvironmentDescriptor
   ID: GagaEnvironment
-  BasicEventEffectManager: {fileID: 704973989}
-  LightColorGroupEffectManager: {fileID: 2017012753}
-  LightRotationGroupEffectManager: {fileID: 130456246}
-  LightTranslationGroupEffectManager: {fileID: 686031452}
-  FloatFxGroupEffectManager: {fileID: 1113788259}
+  BasicEventEffectManager: {fileID: 1164649849}
+  LightColorGroupEffectManager: {fileID: 1990644595}
+  LightRotationGroupEffectManager: {fileID: 660922825}
+  LightTranslationGroupEffectManager: {fileID: 1078724348}
+  FloatFxGroupEffectManager: {fileID: 1072012314}
   ColorSchemeProvider: {fileID: 1810425387}
   SpectrogramDataProvider: {fileID: 1810425386}
+  FakeMirrorSettings: {fileID: 6670349}
   SizeData:
     FloorType: 1
     CeilingType: 0
@@ -41691,6 +41774,7 @@ MonoBehaviour:
     StartY: -54.6
     Attenuation: 0.001
     AutoExposureLimit: 7000
+    NoteSpawnIntensity: 1
     LegacyAutoExposure: 0
     defaultsCaptured: 1
     defaultOffset: 0
@@ -41698,6 +41782,7 @@ MonoBehaviour:
     defaultStartY: -54.6
     defaultAttenuation: 0.001
     defaultAutoExposureLimit: 7000
+    defaultNoteSpawnIntensity: 1
     defaultLegacyAutoExposure: 0
   ChromaIDMarkers:
   - {fileID: 1810425383}
@@ -41713,16 +41798,12 @@ MonoBehaviour:
   - {fileID: 670252070}
   - {fileID: 222367099}
   - {fileID: 362661454}
-  - {fileID: 95938503}
   - {fileID: 1413206516}
   - {fileID: 776261286}
-  - {fileID: 1177832682}
   - {fileID: 132866458}
   - {fileID: 2086328400}
-  - {fileID: 1813494096}
   - {fileID: 1331411161}
   - {fileID: 2137842961}
-  - {fileID: 1594082243}
   - {fileID: 1979949715}
   - {fileID: 2136508256}
   - {fileID: 2019902754}
@@ -41922,6 +42003,167 @@ MonoBehaviour:
   - {fileID: 928330331}
   - {fileID: 1488418330}
   - {fileID: 1030904709}
+  - {fileID: 6670347}
+  NativeSiblingCounts:
+  - ParentId: GagaEnvironment.
+    ChildCount: 1
+  - ParentId: GagaEnvironment.[0]Environment.
+    ChildCount: 44
+  - ParentId: GagaEnvironment.[0]Environment.[10]PlayersPlace.
+    ChildCount: 7
+  - ParentId: GagaEnvironment.[0]Environment.[10]PlayersPlace.[4]SaberBurnMarksParticles.
+    ChildCount: 1
+  - ParentId: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[0]RunwayLightL1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[1]RunwayLightL0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[2]RunwayLightR0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[3]RunwayLightR1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[0]RunwayLightL1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[1]RunwayLightL0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[2]RunwayLightR0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[3]RunwayLightR1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[17]RunwayPillar.
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[17]RunwayPillar.[0]RunwayLightL1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[17]RunwayPillar.[1]RunwayLightL0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[17]RunwayPillar.[2]RunwayLightR0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[17]RunwayPillar.[3]RunwayLightR1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[23]Logo.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[0]EnergyPanel.
+    ChildCount: 7
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[0]EnergyPanel.[4]EnergyBarWrapper.
+    ChildCount: 1
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[0]EnergyPanel.[5]Laser.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[1]LeftPanel.
+    ChildCount: 4
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[1]LeftPanel.[2]ComboPanel.
+    ChildCount: 4
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[1]LeftPanel.[2]ComboPanel.[1]ComboCanvas.
+    ChildCount: 1
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[1]LeftPanel.[3]ScoreCanvas.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[3]TextOverlayPanelOutline1.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[4]TextOverlayPanelOutline0.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[2]MultiplierCanvas.[5]TextPanel.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[1]Slider.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[1]Slider.[1]Handle
+      Slide Area.
+    ChildCount: 1
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.[0]Progress.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[3]SongProgressCanvas.[2]ProgressText.[2]Duration.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[24]GagaBasicGameHUD.[2]RightPanel.[4]RecordingPanel.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[28]TeslaTower1L.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[0]DiskTop.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[1]DiskUpper.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[2]DiskBottom.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[29]TeslaTower1R.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[0]DiskTop.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[1]DiskUpper.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[2]DiskBottom.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[30]TeslaTower2L.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[0]DiskTop.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[1]DiskUpper.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[2]DiskBottom.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[31]TeslaTower2R.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[0]DiskTop.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[1]DiskUpper.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[2]DiskBottom.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[32]TeslaTower3L.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[0]DiskTop.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[1]DiskUpper.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[2]DiskBottom.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc.
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[33]TeslaTower3R.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[0]DiskTop.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[1]DiskUpper.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[2]DiskBottom.
+    ChildCount: 3
+  - ParentId: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc.
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[36]StarSky.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[37]Aurora.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[38]CoreLighting.
+    ChildCount: 1
+  - ParentId: GagaEnvironment.[0]Environment.[39]DirectionalLights.
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[43]FrontLasers.
+    ChildCount: 6
+  - ParentId: GagaEnvironment.[0]Environment.[43]FrontLasers.[0]FrontLaserL.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[43]FrontLasers.[1]FrontLaserR.
+    ChildCount: 2
+  - ParentId: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds.
+    ChildCount: 5
+  - ParentId: GagaEnvironment.[0]Environment.[8]Runway.
+    ChildCount: 1
 --- !u!114 &1810425386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41961,136 +42203,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::BakedLightDataLoader
   LightmapData: {fileID: 0}
---- !u!1 &1813494091
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1813494092}
-  - component: {fileID: 1813494096}
-  - component: {fileID: 1813494095}
-  - component: {fileID: 1813494094}
-  - component: {fileID: 1813494093}
-  m_Layer: 7
-  m_Name: BakedBloom
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1813494092
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813494091}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.066}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2086328397}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1813494093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813494091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a71ca58c4d04ba89f300d604bb8a3c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ParametricSpriteLight
-  Renderer: {fileID: 1813494094}
-  WidthMultiplier: 10.4
-  Width: 0.042
-  Length: 1.15
-  Center: 0.5
-  AlphaMultiplier: 1.935
-  MinAlpha: 0
-  AlphaStart: 1
-  AlphaEnd: 1
-  WidthStart: 1
-  WidthEnd: 1
-  UseCollision: 0
-  CollisionLength: 0
---- !u!23 &1813494094
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813494091}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 0
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: cd20c452d4376523d991c25d50a756bd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1813494095
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813494091}
-  m_Mesh: {fileID: 4300000, guid: 1532c880b5dd12aae94eb8e286c6c1fa, type: 2}
---- !u!114 &1813494096
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1813494091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f91ec23eebd67f4f9436e50ec0a7f40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::ChromaIDMarker
-  ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[2]RunwayLightR0.[0]BakedBloom
 --- !u!1 &1819248719
 GameObject:
   m_ObjectHideFlags: 0
@@ -42195,6 +42307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[10]PlayersPlace.[2]Construction
+  NativeTransformInstanceId: 345000
 --- !u!1 &1844821461
 GameObject:
   m_ObjectHideFlags: 0
@@ -42250,6 +42363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc
+  NativeTransformInstanceId: 345228
 --- !u!114 &1844821465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42373,6 +42487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[0]RunwayLightL1
+  NativeTransformInstanceId: 345328
 --- !u!114 &1855610532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42578,6 +42693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[1]DiskUpper
+  NativeTransformInstanceId: 345178
 --- !u!114 &1862076793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42685,6 +42801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[3]DynamicTeslaDisc.[4]LightningWithTargetThin
+  NativeTransformInstanceId: 345126
 --- !u!23 &1869208317
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -42843,6 +42960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[10]PlayersPlace.[6]Collider
+  NativeTransformInstanceId: 345350
 --- !u!4 &1872560813
 Transform:
   m_ObjectHideFlags: 0
@@ -42930,6 +43048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L
+  NativeTransformInstanceId: 345026
 --- !u!1 &1902436776
 GameObject:
   m_ObjectHideFlags: 0
@@ -43034,6 +43153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.[1]GlowingCore
+  NativeTransformInstanceId: 345050
 --- !u!1 &1908678666
 GameObject:
   m_ObjectHideFlags: 0
@@ -43086,6 +43206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[3]DynamicTeslaDisc.[3]LightningWithTarget
+  NativeTransformInstanceId: 345128
 --- !u!23 &1908678671
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -43337,6 +43458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.[1]GlowingCore
+  NativeTransformInstanceId: 345056
 --- !u!1 &1940020678
 GameObject:
   m_ObjectHideFlags: 0
@@ -43384,6 +43506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[4]BloomFog
+  NativeTransformInstanceId: 345336
 --- !u!114 &1940020684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43585,6 +43708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[4]BloomFog
+  NativeTransformInstanceId: 345344
 --- !u!114 &1963986156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43843,6 +43967,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[3]DynamicTeslaDisc.[0]Disk
+  NativeTransformInstanceId: 345294
 --- !u!1 &1979598002
 GameObject:
   m_ObjectHideFlags: 0
@@ -43895,6 +44020,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[3]DynamicTeslaDisc.[3]LightningWithTarget
+  NativeTransformInstanceId: 345110
 --- !u!23 &1979598007
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -44110,7 +44236,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1979949710}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -44173,6 +44299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[3]RunwayLightR1.[1]BoxLight
+  NativeTransformInstanceId: 345194
 --- !u!1 &1981574568
 GameObject:
   m_ObjectHideFlags: 0
@@ -44277,6 +44404,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[2]DiskBottom.[1]GlowingCore
+  NativeTransformInstanceId: 345252
+--- !u!1 &1990644594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1990644596}
+  - component: {fileID: 1990644595}
+  m_Layer: 0
+  m_Name: LightColorGroupEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1990644595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990644594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
+  effectEntries: []
+--- !u!4 &1990644596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990644594}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1810425384}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2008733718
 GameObject:
   m_ObjectHideFlags: 0
@@ -44344,6 +44517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[6]LightmapLightsWithIds.[1]B
+  NativeTransformInstanceId: 345102
 --- !u!114 &2008733723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44361,51 +44535,6 @@ MonoBehaviour:
   ID: 3
   Intensity: 1
   ProbeHighlightsIntensityMultiplier: 1
---- !u!1 &2017012752
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2017012754}
-  - component: {fileID: 2017012753}
-  m_Layer: 0
-  m_Name: LightColorGroupEffectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2017012753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2017012752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c05d080359c4d64aa585b2b52e4ebce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Main::LightColorGroupEffectManager
-  effectEntries: []
---- !u!4 &2017012754
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2017012752}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1810425384}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2018798940
 GameObject:
   m_ObjectHideFlags: 0
@@ -44510,6 +44639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[1]DiskUpper.[0]Disk
+  NativeTransformInstanceId: 345264
 --- !u!1 &2019902752
 GameObject:
   m_ObjectHideFlags: 0
@@ -44560,6 +44690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2)
+  NativeTransformInstanceId: 345246
 --- !u!1 &2047784172
 GameObject:
   m_ObjectHideFlags: 0
@@ -44605,6 +44736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[23]Logo.[1]TeslaDiscColumn1RLightningTarget
+  NativeTransformInstanceId: 344978
 --- !u!1 &2051493329
 GameObject:
   m_ObjectHideFlags: 0
@@ -44656,6 +44788,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[30]TeslaTower2L.[3]DynamicTeslaDisc.[4]LightningWithTargetThin
+  NativeTransformInstanceId: 345116
 --- !u!23 &2051493334
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -44888,6 +45021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[43]FrontLasers.[1]FrontLaserR.[0]BakedBloom
+  NativeTransformInstanceId: 344950
 --- !u!114 &2074408813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44964,6 +45098,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[33]TeslaTower3R.[0]DiskTop
+  NativeTransformInstanceId: 345408
 --- !u!114 &2075522101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45067,6 +45202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[31]TeslaTower2R.[0]DiskTop.[2]FakeGlow
+  NativeTransformInstanceId: 345392
 --- !u!23 &2075631681
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -45156,7 +45292,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1813494092}
   - {fileID: 1331411157}
   m_Father: {fileID: 222367098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -45173,6 +45308,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[2]RunwayLightR0
+  NativeTransformInstanceId: 345352
 --- !u!114 &2086328402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45187,7 +45323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ParametricBloomFogLightController
   Kind: 0
   Type: 3
-  ID: -1
+  ID: 16
   width: 0.1
   OverrideChildrenLength: 1
   length: 1.15
@@ -45291,7 +45427,7 @@ MonoBehaviour:
   StartWidth: 1
   EndWidth: 1
   EnabledRenderers: 0
-  BoxLight: {fileID: 0}
+  BoxLight: {fileID: 1331411158}
   SpriteLight: {fileID: 0}
   BloomFog: {fileID: 2086328403}
   startAlpha: 1
@@ -45378,6 +45514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L
+  NativeTransformInstanceId: 345022
 --- !u!1 &2121486455
 GameObject:
   m_ObjectHideFlags: 0
@@ -45428,6 +45565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[39]DirectionalLights
+  NativeTransformInstanceId: 345348
 --- !u!1 &2122307936
 GameObject:
   m_ObjectHideFlags: 0
@@ -45533,6 +45671,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[16]RunwayPillarLow (2).[0]RunwayLightL1.[1]BoxLight
+  NativeTransformInstanceId: 345368
 --- !u!114 &2122307942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45663,6 +45802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[3]DynamicTeslaDisc.[0]Disk
+  NativeTransformInstanceId: 345286
 --- !u!1 &2134185897
 GameObject:
   m_ObjectHideFlags: 0
@@ -45714,6 +45854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[29]TeslaTower1R.[2]DiskBottom
+  NativeTransformInstanceId: 345154
 --- !u!114 &2134185901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45802,6 +45943,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[4]RunwayPier
+  NativeTransformInstanceId: 345210
 --- !u!23 &2136508257
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -45906,7 +46048,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1594082239}
   - {fileID: 1979949711}
   m_Father: {fileID: 222367098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -45923,6 +46064,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[15]RunwayPillarLow (1).[3]RunwayLightR1
+  NativeTransformInstanceId: 345188
 --- !u!114 &2137842963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45937,7 +46079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Main::ParametricBloomFogLightController
   Kind: 0
   Type: 3
-  ID: -1
+  ID: 17
   width: 0.1
   OverrideChildrenLength: 1
   length: 1.15
@@ -46041,7 +46183,7 @@ MonoBehaviour:
   StartWidth: 1
   EndWidth: 1
   EnabledRenderers: 0
-  BoxLight: {fileID: 0}
+  BoxLight: {fileID: 1979949712}
   SpriteLight: {fileID: 0}
   BloomFog: {fileID: 2137842964}
   startAlpha: 1
@@ -46182,6 +46324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[17]RunwayPillar.[3]RunwayLightR1.[1]BoxLight
+  NativeTransformInstanceId: 345108
 --- !u!114 &2140269278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46255,6 +46398,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[28]TeslaTower1L.[4]BloomFog
+  NativeTransformInstanceId: 345340
 --- !u!114 &2144098422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46456,6 +46600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ChromaIDMarker
   ChromaID: GagaEnvironment.[0]Environment.[32]TeslaTower3L.[1]DiskUpper.[2]FakeGlow
+  NativeTransformInstanceId: 345200
 --- !u!23 &2146005506
 MeshRenderer:
   m_ObjectHideFlags: 0

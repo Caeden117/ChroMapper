@@ -1,0 +1,123 @@
+{
+  "_version": "2.2.0",
+  "_notes": [],
+  "_obstacles": [
+    {
+      "_time": 0,
+      "_lineIndex": 0,
+      "_type": 0,
+      "_duration": 5000,
+      "_width": 0,
+      "_customData": {
+        "_noteJumpStartBeatOffset": 15,
+        "_noteJumpMovementSpeed": 8,
+        "_interactable": false,
+        "_position": [
+          0,
+          0
+        ],
+        "_scale": [
+          600,
+          0.4,
+          1600
+        ],
+        "_animation": {
+          "_definitePosition": [
+            [
+              -300,
+              -1,
+              -300,
+              0
+            ],
+            [
+              -300,
+              -1,
+              -300,
+              1
+            ]
+          ]
+        },
+        "_color": [
+          0,
+          0,
+          0.4,
+          10
+        ],
+        "_disableNoteGravity": false
+      }
+    }
+  ],
+  "_events": [
+    {
+      "_time": 483.266,
+      "_type": 3,
+      "_value": 5,
+      "_floatValue": 1,
+      "_customData": {
+        "_color": [
+          1,
+          0.139,
+          0
+        ]
+      }
+    },
+    {
+      "_time": 483.266,
+      "_type": 2,
+      "_value": 5,
+      "_floatValue": 1,
+      "_customData": {
+        "_color": [
+          1,
+          0.139,
+          0
+        ]
+      }
+    },
+    {
+      "_time": 486.266,
+      "_type": 13,
+      "_value": 7,
+      "_floatValue": 1,
+      "_customData": {
+        "_lockPosition": true,
+        "_preciseSpeed": 5,
+        "_direction": 0
+      }
+    },
+    {
+      "_time": 486.266,
+      "_type": 12,
+      "_value": 1,
+      "_floatValue": 1,
+      "_customData": {
+        "_lockPosition": true,
+        "_preciseSpeed": 5,
+        "_direction": 0
+      }
+    }
+  ],
+  "_customData": {
+    "_environment": [
+      {
+        "_id": "^.*\\[\\d\\].*TunnelRotatingLasersPair.*BaseL$",
+        "_lookupMethod": "Regex",
+        "_scale": [
+          10,
+          1,
+          5
+        ]
+      },
+      {
+        "_id": "^.*\\[\\d\\].*TunnelRotatingLasersPair.*BaseR$",
+        "_lookupMethod": "Regex",
+        "_scale": [
+          10,
+          1,
+          5
+        ]
+      }
+    ],
+    "_customEvents": []
+  }
+}

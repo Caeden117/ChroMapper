@@ -1,4 +1,7 @@
-﻿using TMPro;
+﻿using System.Collections;
+using Beatmap.Base;
+using Beatmap.Info;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +13,16 @@ public class RefreshMapController : MonoBehaviour, CMInput.IRefreshMapActions
     [SerializeField] private Material cancelFontMaterial;
     [SerializeField] private Material moreOptionsFontMaterial;
     [SerializeField] private Material thingYouCanRefreshFontMaterial;
+    private LoadInitialMap initialMapLoader;
+    private NoteManager noteManager;
+    private BasicEventManager basicEventManager;
+
+    private void Awake()
+    {
+        initialMapLoader = FindAnyObjectByType<LoadInitialMap>();
+        noteManager = FindAnyObjectByType<NoteManager>();
+        basicEventManager = FindAnyObjectByType<BasicEventManager>();
+    }
 
     public void OnRefreshMap(InputAction.CallbackContext context)
     {
@@ -62,56 +75,113 @@ public class RefreshMapController : MonoBehaviour, CMInput.IRefreshMapActions
         }
     }
 
-    private void RefreshMap(bool notes, bool obstacles, bool events, bool others, bool full)
+    private void RefreshMap(bool notes, bool obstacles, bool events, bool others, bool full) =>
+        StartCoroutine(ReloadMap(notes, obstacles, events, others, full));
+
+    private IEnumerator ReloadMap(bool notes, bool obstacles, bool events, bool others, bool full)
     {
+        if (initialMapLoader.IsReloading)
+            yield break;
+
         var infoDifficulty = BeatSaberSongContainer.Instance.MapDifficultyInfo;
         var info = BeatSaberSongContainer.Instance.Info;
-        var map = BeatSaberSongUtils.GetMapFromInfoFiles(info, infoDifficulty);
-        loader.UpdateMapData(map);
-
-        var currentSongBpmTime = atsc.CurrentSongBpmTime;
-        atsc.MoveToSongBpmTime(0);
-
-        if (full)
+        var reloaded = BeatSaberSongUtils.GetMapFromInfoFiles(info, infoDifficulty);
+        if (reloaded == null)
         {
-            BeatSaberSongContainer.Instance.Map = map;
-            loader.HardRefresh();
-            atsc.MoveToSongBpmTime(currentSongBpmTime);
-            return;
+            Debug.LogWarning($"Failed to reload difficulty file '{infoDifficulty.BeatmapFileName}'; keeping the current map.");
+            yield break;
         }
 
-        BeatSaberSongContainer.Instance.Map.BpmEvents = map.BpmEvents;
-        loader.LoadObjects(map.BpmEvents);
+        // Reload the environment as well so removed lights and cloned rings cannot survive in its cached effect targets.
+        if (full || others)
+        {
+            yield return initialMapLoader.StartCoroutine(
+                initialMapLoader.ReloadCurrentMapInPlace(
+                    () => ApplyReloadedMap(reloaded, info, notes, obstacles, events, others, full)));
+            yield break;
+        }
 
+        // Partial reloads retain unselected collections. Bind their timing and future refreshes to the merged map.
+        ApplyReloadedMap(reloaded, info, notes, obstacles, events, others, full);
+        var map = BeatSaberSongContainer.Instance.Map;
+        loader.UpdateMapData(map);
+        map.RecomputeAllObjectSongBpmTimes();
+
+        var currentSongBpmTime = atsc.CurrentSongBpmTime;
+        var resumePlayback = atsc.IsPlaying;
+        // Partial object reloads also need stopped-seek callbacks to rebuild their pools.
+        if (resumePlayback)
+            atsc.TogglePlaying();
+
+        SelectionController.DeselectAll();
+        atsc.MoveToSongBpmTime(0);
+        loader.LoadObjects(map.BpmEvents);
         if (notes)
         {
-            BeatSaberSongContainer.Instance.Map.Notes = map.Notes;
-            BeatSaberSongContainer.Instance.Map.Arcs = map.Arcs;
-            BeatSaberSongContainer.Instance.Map.Chains = map.Chains;
             loader.LoadObjects(map.Notes);
             loader.LoadObjects(map.Arcs);
             loader.LoadObjects(map.Chains);
+            if (noteManager != null)
+                noteManager.Refresh();
         }
 
         if (obstacles)
-        {
-            BeatSaberSongContainer.Instance.Map.Obstacles = map.Obstacles;
             loader.LoadObjects(map.Obstacles);
-        }
 
         if (events)
         {
-            BeatSaberSongContainer.Instance.Map.Events = map.Events;
             loader.LoadObjects(map.Events);
+            if (basicEventManager != null)
+                basicEventManager.MarkEventsReplaced();
         }
+
+        BeatmapObjectContainerCollection.RefreshAfterMapReload();
+        tracksManager.RefreshTracks();
+        if (resumePlayback)
+            atsc.ResumePlaybackAtSongBpmTime(currentSongBpmTime);
+        else
+            atsc.MoveToSongBpmTime(currentSongBpmTime);
+    }
+
+    private static void ApplyReloadedMap(
+        BaseDifficulty reloaded,
+        BaseInfo info,
+        bool notes,
+        bool obstacles,
+        bool events,
+        bool others,
+        bool full)
+    {
+        if (full)
+        {
+            BeatSaberSongContainer.Instance.Map = reloaded;
+            return;
+        }
+
+        reloaded.ConvertCustomBpmToOfficial();
+        var current = BeatSaberSongContainer.Instance.Map;
+        current.BpmEvents = reloaded.BpmEvents;
+        if (notes)
+        {
+            current.Notes = reloaded.Notes;
+            current.Arcs = reloaded.Arcs;
+            current.Chains = reloaded.Chains;
+        }
+
+        if (obstacles)
+            current.Obstacles = reloaded.Obstacles;
+
+        if (events)
+            current.Events = reloaded.Events;
 
         if (others)
         {
-            BeatSaberSongContainer.Instance.Map.CustomEvents = map.CustomEvents;
-            loader.LoadObjects(map.CustomEvents);
+            current.CustomEvents = reloaded.CustomEvents;
+            current.PointDefinitions = reloaded.PointDefinitions;
+            current.Materials = reloaded.Materials;
+            current.EnvironmentEnhancements = reloaded.EnvironmentEnhancements;
         }
 
-        tracksManager.RefreshTracks();
-        atsc.MoveToSongBpmTime(currentSongBpmTime);
+        current.BootstrapBpmEvents(info.BeatsPerMinute);
     }
 }

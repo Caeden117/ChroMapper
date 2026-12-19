@@ -4,7 +4,7 @@ using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 
 // After transparent rendering, copies the camera color into a temporary source and
-// redraws registered displacement renderers into the original camera target.
+// redraws obstacle cores and foreground sprites in their native sorting order.
 public sealed class ScreenDisplacementRenderingController : MonoBehaviour
 {
     private const int maxInstancedRenderers = 1023;
@@ -14,15 +14,41 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
     private static readonly int grabTextureTexelSizeId =
         Shader.PropertyToID("_ScreenDisplacementGrabTexture_TexelSize");
     [SerializeField, Range(0, 31)] private int displacementLayer = 31;
+    [SerializeField] private BeatmapRuntimeContext context;
 
-    private readonly List<ScreenDisplacementRenderer> sortedRenderers = new();
+    private RendererSortData[] sortedRenderers = new RendererSortData[64];
+    private int sortedRendererCount;
+    private readonly Plane[] frustumPlanes = new Plane[6];
+
+    private struct RendererSortData : System.IComparable<RendererSortData>
+    {
+        public ScreenDisplacementRenderer Component;
+        public Material Material;
+        public int SortingLayerId;
+        public int SortingLayerValue;
+        public int SortingOrder;
+        public int RenderQueue;
+        public float Depth;
+        public bool MaterialEnableInstancing;
+
+        public int CompareTo(RendererSortData other)
+        {
+            if (SortingLayerValue != other.SortingLayerValue)
+                return SortingLayerValue < other.SortingLayerValue ? -1 : 1;
+            if (SortingOrder != other.SortingOrder)
+                return SortingOrder < other.SortingOrder ? -1 : 1;
+            if (RenderQueue != other.RenderQueue)
+                return RenderQueue < other.RenderQueue ? -1 : 1;
+            return Depth < other.Depth ? -1 : Depth > other.Depth ? 1 : 0;
+        }
+    }
     private readonly Matrix4x4[] instanceMatrices = new Matrix4x4[maxInstancedRenderers];
-    private readonly Vector4[] instanceColors = new Vector4[maxInstancedRenderers];
-    private readonly Vector4[] instanceTintColors = new Vector4[maxInstancedRenderers];
-    private readonly Vector4[] instanceAddColors = new Vector4[maxInstancedRenderers];
-    private readonly float[] instanceCutouts = new float[maxInstancedRenderers];
-    private readonly Vector4[] instanceCutoutTexOffsets = new Vector4[maxInstancedRenderers];
-    private readonly Vector4[] instanceUvScales = new Vector4[maxInstancedRenderers];
+    private readonly List<Vector4> instanceColors = new(maxInstancedRenderers);
+    private readonly List<Vector4> instanceTintColors = new(maxInstancedRenderers);
+    private readonly List<Vector4> instanceAddColors = new(maxInstancedRenderers);
+    private readonly List<float> instanceCutouts = new(maxInstancedRenderers);
+    private readonly List<Vector4> instanceCutoutTexOffsets = new(maxInstancedRenderers);
+    private readonly List<Vector4> instanceUvScales = new(maxInstancedRenderers);
     private MaterialPropertyBlock sourcePropertyBlock;
     private MaterialPropertyBlock instancedPropertyBlock;
 
@@ -38,8 +64,9 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
     private int previousDisplacementLayerMask;
     private bool active;
     private bool commandBufferAttached;
-    private bool screenDisplacementEnabled;
-    private bool settingsCallbackSubscribed;
+    private bool supportsInstancing;
+
+    private void Awake() => supportsInstancing = SystemInfo.supportsInstancing;
 
     public void AssignToCamera(CameraController cameraController)
     {
@@ -50,31 +77,20 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
 
     private void OnEnable()
     {
-        UpdateScreenDisplacement(Settings.Instance.ScreenDisplacement);
-        if (!settingsCallbackSubscribed)
-        {
-            Settings.NotifyBySettingName(nameof(Settings.ScreenDisplacement), UpdateScreenDisplacement);
-            settingsCallbackSubscribed = true;
-        }
-        if (screenDisplacementEnabled) Activate();
+        context.OnDifficultyGraphicsChanged += RefreshDisplacement;
+        Settings.NotifyBySettingName(nameof(Settings.ScreenDisplacement), UpdateScreenDisplacement);
+        RefreshDisplacement();
     }
 
     private void OnDisable()
     {
-        if (settingsCallbackSubscribed)
-        {
-            Settings.StopNotifyingBySettingName(
-                nameof(Settings.ScreenDisplacement), UpdateScreenDisplacement);
-            settingsCallbackSubscribed = false;
-        }
+        context.OnDifficultyGraphicsChanged -= RefreshDisplacement;
+        Settings.StopNotifyingBySettingName(nameof(Settings.ScreenDisplacement), UpdateScreenDisplacement);
         Deactivate();
-        ScreenDisplacementRenderer.SetEnabled(false);
     }
 
     private void OnDestroy()
     {
-        OnDisable();
-        Deactivate();
         if (commandBuffer != null)
         {
             commandBuffer.Release();
@@ -84,7 +100,8 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
 
     private void Activate()
     {
-        if (active || !screenDisplacementEnabled) return;
+        if (active)
+            return;
         active = true;
         ScreenDisplacementRenderer.SetEnabled(true);
         Camera.onPreRender += OnCameraPreRender;
@@ -138,29 +155,34 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
         if (renderingCamera != activeCamera || commandBuffer == null) return;
 
         commandBuffer.Clear();
-        CollectRenderers();
-        if (sortedRenderers.Count == 0) return;
+        var requiresScreenCopy = CollectRenderers();
+        if (sortedRendererCount == 0) return;
 
-        var grabDescriptor = GetGrabDescriptor();
-        var sourceWidth = grabDescriptor.width;
-        var sourceHeight = grabDescriptor.height;
         var cameraTarget = new RenderTargetIdentifier(BuiltinRenderTextureType.CameraTarget);
 
-        // These commands execute in order at AfterForwardAlpha: snapshot the target,
-        // sample it while drawing back to that target, then retire the temporary source.
-        commandBuffer.GetTemporaryRT(grabTextureId, grabDescriptor, FilterMode.Bilinear);
-        commandBuffer.Blit(cameraTarget, grabTextureId);
-        commandBuffer.SetGlobalTexture(grabTextureId, grabTextureId);
-        commandBuffer.SetGlobalVector(
-            grabTextureTexelSizeId,
-            new Vector4(1f / sourceWidth, 1f / sourceHeight, sourceWidth, sourceHeight));
+        // Foreground renderers are excluded from the copy and drawn after the obstacle cores.
+        // A frame containing only those renderers needs no grab texture.
+        if (requiresScreenCopy)
+        {
+            var grabDescriptor = GetGrabDescriptor();
+            commandBuffer.GetTemporaryRT(grabTextureId, grabDescriptor, FilterMode.Bilinear);
+            commandBuffer.Blit(cameraTarget, grabTextureId);
+            commandBuffer.SetGlobalTexture(grabTextureId, grabTextureId);
+            commandBuffer.SetGlobalVector(grabTextureTexelSizeId,
+                new Vector4(1f / grabDescriptor.width, 1f / grabDescriptor.height,
+                    grabDescriptor.width, grabDescriptor.height));
+        }
         commandBuffer.SetRenderTarget(cameraTarget);
 
         DrawRenderers();
+        System.Array.Clear(sortedRenderers, 0, sortedRendererCount);
 
-        commandBuffer.SetGlobalTexture(grabTextureId, Texture2D.blackTexture);
-        commandBuffer.SetGlobalVector(grabTextureTexelSizeId, Vector4.zero);
-        commandBuffer.ReleaseTemporaryRT(grabTextureId);
+        if (requiresScreenCopy)
+        {
+            commandBuffer.SetGlobalTexture(grabTextureId, Texture2D.blackTexture);
+            commandBuffer.SetGlobalVector(grabTextureTexelSizeId, Vector4.zero);
+            commandBuffer.ReleaseTemporaryRT(grabTextureId);
+        }
     }
 
     private void DrawRenderers()
@@ -177,11 +199,17 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
         var batchSortingOrder = 0;
         var batchRenderQueue = 0;
 
-        foreach (var displacementRenderer in sortedRenderers)
+        for (var i = 0; i < sortedRendererCount; i++)
         {
-            var renderer = displacementRenderer.TargetRenderer;
-            var material = renderer.sharedMaterial;
-            if (!TryGetInstancingMesh(renderer, material, out var mesh))
+            ref readonly var entry = ref sortedRenderers[i];
+            var renderer = entry.Component.TargetRenderer;
+            var material = entry.Material;
+            var canInstance = supportsInstancing
+                && entry.MaterialEnableInstancing
+                && entry.Component.RequiresScreenCopy
+                && entry.Component.HasInstancingMesh;
+            var mesh = canInstance ? entry.Component.InstancingMesh : null;
+            if (mesh == null)
             {
                 FlushInstancedBatch(ref instanceCount, ref batchMesh, ref batchMaterial);
                 commandBuffer.DrawRenderer(renderer, material, 0, -1);
@@ -191,64 +219,85 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
             var compatible = instanceCount == 0
                 || (mesh == batchMesh
                     && material == batchMaterial
-                    && renderer.sortingLayerID == batchSortingLayer
-                    && renderer.sortingOrder == batchSortingOrder
-                    && material.renderQueue == batchRenderQueue);
+                    && entry.SortingLayerId == batchSortingLayer
+                    && entry.SortingOrder == batchSortingOrder
+                    && entry.RenderQueue == batchRenderQueue);
             if (!compatible)
+            {
                 FlushInstancedBatch(ref instanceCount, ref batchMesh, ref batchMaterial);
+            }
 
             if (instanceCount == 0)
             {
                 batchMesh = mesh;
                 batchMaterial = material;
-                batchSortingLayer = renderer.sortingLayerID;
-                batchSortingOrder = renderer.sortingOrder;
-                batchRenderQueue = material.renderQueue;
+                batchSortingLayer = entry.SortingLayerId;
+                batchSortingOrder = entry.SortingOrder;
+                batchRenderQueue = entry.RenderQueue;
             }
 
-            AddInstancedRenderer(renderer, material, instanceCount++);
+            AddInstancedRenderer(entry.Component, material, instanceCount++);
             if (instanceCount == maxInstancedRenderers)
+            {
                 FlushInstancedBatch(ref instanceCount, ref batchMesh, ref batchMaterial);
+            }
         }
 
         FlushInstancedBatch(ref instanceCount, ref batchMesh, ref batchMaterial);
     }
 
-    private bool TryGetInstancingMesh(Renderer renderer, Material material, out Mesh mesh)
-    {
-        mesh = null;
-        if (!SystemInfo.supportsInstancing || material == null || !material.enableInstancing)
-            return false;
-        if (renderer is not MeshRenderer) return false;
-
-        var meshFilter = renderer.GetComponent<MeshFilter>();
-        mesh = meshFilter == null ? null : meshFilter.sharedMesh;
-        return mesh != null && mesh.subMeshCount > 0;
-    }
-
-    private void AddInstancedRenderer(Renderer renderer, Material material, int index)
+    private void AddInstancedRenderer(ScreenDisplacementRenderer component, Material material, int index)
     {
         if (index >= maxInstancedRenderers)
             throw new System.ArgumentOutOfRangeException(nameof(index));
 
-        instanceMatrices[index] = renderer.transform.localToWorldMatrix;
+        instanceMatrices[index] = component.CachedTransform.localToWorldMatrix;
+        if (component.TryGetCachedInstanceProperties(
+            material,
+            colorId,
+            tintColorId,
+            addColorId,
+            cutoutId,
+            cutoutTexOffsetId,
+            uvScaleId,
+            out var color,
+            out var tintColor,
+            out var addColor,
+            out var cutout,
+            out var cutoutTexOffset,
+            out var uvScale))
+        {
+            instanceColors.Add(color);
+            instanceTintColors.Add(tintColor);
+            instanceAddColors.Add(addColor);
+            instanceCutouts.Add(cutout);
+            instanceCutoutTexOffsets.Add(cutoutTexOffset);
+            instanceUvScales.Add(uvScale);
+            return;
+        }
+
+        var renderer = component.TargetRenderer;
         sourcePropertyBlock.Clear();
         renderer.GetPropertyBlock(sourcePropertyBlock);
         // Preserve the active-space RGB stored by SetColor when uploading raw vector arrays.
-        instanceColors[index] = sourcePropertyBlock.HasProperty(colorId)
-            ? sourcePropertyBlock.GetVector(colorId) : (Vector4)material.GetColor(colorId);
-        instanceTintColors[index] = sourcePropertyBlock.HasProperty(tintColorId)
-            ? sourcePropertyBlock.GetVector(tintColorId) : (Vector4)material.GetColor(tintColorId);
-        instanceAddColors[index] = sourcePropertyBlock.HasProperty(addColorId)
-            ? sourcePropertyBlock.GetVector(addColorId) : (Vector4)material.GetColor(addColorId);
-        instanceCutouts[index] = sourcePropertyBlock.HasProperty(cutoutId)
-            ? sourcePropertyBlock.GetFloat(cutoutId) : material.GetFloat(cutoutId);
-        instanceCutoutTexOffsets[index] = sourcePropertyBlock.HasProperty(cutoutTexOffsetId)
-            ? sourcePropertyBlock.GetVector(cutoutTexOffsetId) : material.GetVector(cutoutTexOffsetId);
-        instanceUvScales[index] = sourcePropertyBlock.HasProperty(uvScaleId)
-            ? sourcePropertyBlock.GetVector(uvScaleId) : material.GetVector(uvScaleId);
-
-        // Carry per-renderer property-block values as arrays to retain instancing.
+        instanceColors.Add(sourcePropertyBlock.HasProperty(colorId)
+            ? sourcePropertyBlock.GetVector(colorId)
+            : (Vector4)material.GetColor(colorId));
+        instanceTintColors.Add(sourcePropertyBlock.HasProperty(tintColorId)
+            ? sourcePropertyBlock.GetVector(tintColorId)
+            : (Vector4)material.GetColor(tintColorId));
+        instanceAddColors.Add(sourcePropertyBlock.HasProperty(addColorId)
+            ? sourcePropertyBlock.GetVector(addColorId)
+            : (Vector4)material.GetColor(addColorId));
+        instanceCutouts.Add(sourcePropertyBlock.HasProperty(cutoutId)
+            ? sourcePropertyBlock.GetFloat(cutoutId)
+            : material.GetFloat(cutoutId));
+        instanceCutoutTexOffsets.Add(sourcePropertyBlock.HasProperty(cutoutTexOffsetId)
+            ? sourcePropertyBlock.GetVector(cutoutTexOffsetId)
+            : material.GetVector(cutoutTexOffsetId));
+        instanceUvScales.Add(sourcePropertyBlock.HasProperty(uvScaleId)
+            ? sourcePropertyBlock.GetVector(uvScaleId)
+            : material.GetVector(uvScaleId));
     }
 
     private void FlushInstancedBatch(
@@ -258,6 +307,7 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
         if (instanceCount > maxInstancedRenderers)
             throw new System.InvalidOperationException("Screen displacement instance batch exceeds Unity's 1023 limit.");
 
+        // The list overloads copy only this batch's values, not the backing capacity.
         instancedPropertyBlock.Clear();
         instancedPropertyBlock.SetVectorArray(colorId, instanceColors);
         instancedPropertyBlock.SetVectorArray(tintColorId, instanceTintColors);
@@ -267,60 +317,74 @@ public sealed class ScreenDisplacementRenderingController : MonoBehaviour
         instancedPropertyBlock.SetVectorArray(uvScaleId, instanceUvScales);
         commandBuffer.DrawMeshInstanced(
             batchMesh, 0, batchMaterial, -1, instanceMatrices, instanceCount, instancedPropertyBlock);
+        instanceColors.Clear();
+        instanceTintColors.Clear();
+        instanceAddColors.Clear();
+        instanceCutouts.Clear();
+        instanceCutoutTexOffsets.Clear();
+        instanceUvScales.Clear();
         instanceCount = 0;
         batchMesh = null;
         batchMaterial = null;
     }
 
-    private void CollectRenderers()
+    private bool CollectRenderers()
     {
-        sortedRenderers.Clear();
-        foreach (var displacementRenderer in ScreenDisplacementRenderer.Renderers)
+        var requiresScreenCopy = false;
+        sortedRendererCount = 0;
+        GeometryUtility.CalculateFrustumPlanes(activeCamera, frustumPlanes);
+        var cameraTransform = activeCamera.transform;
+        var cameraPosition = cameraTransform.position;
+        var cameraForward = cameraTransform.forward;
+        var activeRenderers = ScreenDisplacementRenderer.ActiveRenderers;
+        for (var i = 0; i < activeRenderers.Count; i++)
         {
-            if (displacementRenderer != null && displacementRenderer.IsReady)
-                sortedRenderers.Add(displacementRenderer);
+            var displacementRenderer = activeRenderers[i];
+            if (!displacementRenderer.IsReadyForCollection)
+                continue;
+
+            var renderer = displacementRenderer.TargetRenderer;
+            var bounds = renderer.bounds;
+            // Command-buffer draws bypass Unity's renderer culling. Offscreen walls need no
+            // property-block copies, sorting, or instance uploads for this camera.
+            if (!GeometryUtility.TestPlanesAABB(frustumPlanes, bounds))
+            {
+                continue;
+            }
+
+            var material = renderer.sharedMaterial;
+            displacementRenderer.SyncMaterialCache(material, out var renderQueue, out var enableInstancing);
+            requiresScreenCopy |= displacementRenderer.RequiresScreenCopy;
+            if (sortedRendererCount == sortedRenderers.Length)
+            {
+                System.Array.Resize(ref sortedRenderers, sortedRenderers.Length * 2);
+            }
+
+            sortedRenderers[sortedRendererCount++] = new RendererSortData
+            {
+                Component = displacementRenderer,
+                Material = material,
+                SortingLayerId = displacementRenderer.SortingLayerId,
+                SortingLayerValue = displacementRenderer.SortingLayerValue,
+                SortingOrder = displacementRenderer.SortingOrder,
+                RenderQueue = renderQueue,
+                Depth = Vector3.Dot(bounds.center - cameraPosition, cameraForward),
+                MaterialEnableInstancing = enableInstancing
+            };
         }
 
-        var cameraTransform = activeCamera.transform;
-        sortedRenderers.Sort((left, right) =>
-        {
-            var leftRenderer = left.TargetRenderer;
-            var rightRenderer = right.TargetRenderer;
-            var comparison = SortingLayer.GetLayerValueFromID(leftRenderer.sortingLayerID)
-                .CompareTo(SortingLayer.GetLayerValueFromID(rightRenderer.sortingLayerID));
-            if (comparison != 0) return comparison;
-
-            comparison = leftRenderer.sortingOrder.CompareTo(rightRenderer.sortingOrder);
-            if (comparison != 0) return comparison;
-
-            comparison = leftRenderer.sharedMaterial.renderQueue
-                .CompareTo(rightRenderer.sharedMaterial.renderQueue);
-            if (comparison != 0) return comparison;
-
-            // After explicit transparent sort keys, use camera-space depth as the
-            // deterministic criterion available to this command-buffer draw path.
-            var leftDepth = Vector3.Dot(
-                leftRenderer.bounds.center - cameraTransform.position,
-                cameraTransform.forward);
-            var rightDepth = Vector3.Dot(
-                rightRenderer.bounds.center - cameraTransform.position,
-                cameraTransform.forward);
-            return leftDepth.CompareTo(rightDepth);
-        });
+        System.Array.Sort(sortedRenderers, 0, sortedRendererCount);
+        return requiresScreenCopy;
     }
 
-    private void UpdateScreenDisplacement(object value)
+    private void UpdateScreenDisplacement(object _) => RefreshDisplacement();
+
+    private void RefreshDisplacement()
     {
-        screenDisplacementEnabled = System.Convert.ToBoolean(value);
-        if (screenDisplacementEnabled)
-        {
-            ScreenDisplacementRenderer.SetEnabled(true);
-            if (isActiveAndEnabled) Activate();
-        }
+        if (context.ScreenDisplacementEnabled && isActiveAndEnabled)
+            Activate();
         else
-        {
             Deactivate();
-        }
     }
 
     private RenderTextureDescriptor GetGrabDescriptor()

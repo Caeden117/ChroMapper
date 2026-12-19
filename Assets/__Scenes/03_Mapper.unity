@@ -8244,6 +8244,10 @@ MonoBehaviour:
   Atsc: {fileID: 570484802}
   AudioLink: {fileID: 764321449}
   EnvironmentList: {fileID: 11400000, guid: 542d7c0317251fc5f9eefa120ff30f3c, type: 2}
+  mirrorRenderer: {fileID: 11400000, guid: b54751a1fc3ac3983afa3aa9d4141095, type: 2}
+  cameraManager: {fileID: 1206999167}
+  reflectedNoteBodyMaterial: {fileID: 2100000, guid: ad88a78710bc43c2ab361bf75f7fef91, type: 2}
+  reflectedNoteArrowMaterial: {fileID: 2100000, guid: a8dbf2d5d36542449b56550d43486b83, type: 2}
   Descriptor: {fileID: 0}
   ColorScheme: {fileID: 0}
   TrackDefinitions: {fileID: 0}
@@ -8717,7 +8721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -10330,6 +10334,7 @@ MonoBehaviour:
   geometryAppearanceSo: {fileID: 11400000, guid: 3842e909295cbabb1b29a4536425e7f4,
     type: 2}
   tracksManager: {fileID: 902407107}
+  lightshowController: {fileID: 1857652079}
 --- !u!1 &188667031
 GameObject:
   m_ObjectHideFlags: 0
@@ -10771,7 +10776,7 @@ MonoBehaviour:
   m_text: Event Label
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17003b886c2e57b4a9ce9d0d655a397d, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 6c983b463e890ab2898973572f4d0155, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bd4ab3a0dc5243f39bc5e7298504e6d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -29419,7 +29424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -35809,7 +35814,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -40528,7 +40533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -46581,7 +46586,7 @@ MonoBehaviour:
   m_text: Early Rotation
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17003b886c2e57b4a9ce9d0d655a397d, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 6c983b463e890ab2898973572f4d0155, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bd4ab3a0dc5243f39bc5e7298504e6d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -49827,7 +49832,7 @@ MonoBehaviour:
   m_text: Group Label
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17003b886c2e57b4a9ce9d0d655a397d, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 6c983b463e890ab2898973572f4d0155, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bd4ab3a0dc5243f39bc5e7298504e6d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -63583,6 +63588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   manager: {fileID: 902407107}
   beatmapRuntimeContext: {fileID: 127874572}
+  lightshowController: {fileID: 1857652079}
   containerCollectionsContainer: {fileID: 25550672}
 --- !u!114 &1117169520
 MonoBehaviour:
@@ -64304,7 +64310,7 @@ MonoBehaviour:
   m_text: BPM Events
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17003b886c2e57b4a9ce9d0d655a397d, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 6c983b463e890ab2898973572f4d0155, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bd4ab3a0dc5243f39bc5e7298504e6d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -70125,7 +70131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -74691,7 +74697,7 @@ MonoBehaviour:
   m_text: NJS Events
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17003b886c2e57b4a9ce9d0d655a397d, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 6c983b463e890ab2898973572f4d0155, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bd4ab3a0dc5243f39bc5e7298504e6d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -76498,7 +76504,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -85038,7 +85044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -85841,7 +85847,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -89206,6 +89212,7 @@ MonoBehaviour:
   customEventLabelPrefab: {fileID: 7030892593961804144, guid: a57251408b70e644fae9bb92a13456d2,
     type: 3}
   customEventLabelTransform: {fileID: 2057519784}
+  groupLabelTemplate: {fileID: 1830049620}
   gridChild: {fileID: 514341529}
   tracksManager: {fileID: 902407107}
   playerCamera: {fileID: 599698651}
@@ -90220,7 +90227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -98173,7 +98180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -104436,7 +104443,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -105304,7 +105311,7 @@ MonoBehaviour:
   m_text: Late Rotation
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17003b886c2e57b4a9ce9d0d655a397d, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 6c983b463e890ab2898973572f4d0155, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bd4ab3a0dc5243f39bc5e7298504e6d7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -109452,7 +109459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -112854,6 +112861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Main::ScreenDisplacementRenderingController
   displacementLayer: 31
+  context: {fileID: 127874572}
 --- !u!1 &2100000061
 GameObject:
   m_ObjectHideFlags: 0
@@ -120231,7 +120239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 3
+  m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295

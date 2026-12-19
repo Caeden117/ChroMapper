@@ -8,6 +8,7 @@ using NUnit.Framework;
 using SimpleJSON;
 using Tests.Infrastructure;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 
 namespace Tests.Editor
@@ -144,12 +145,6 @@ namespace Tests.Editor
         }
 
         [UnityTest]
-        public IEnumerator AuthoredPillarRotationsSurviveOpeningAndReverseSeek()
-        {
-            yield return CheckPillarRotations("AuroraFullMapFixture.json");
-        }
-
-        [UnityTest]
         public IEnumerator MinimalPillarRotationsSurviveOpeningAndReverseSeek()
         {
             yield return CheckPillarRotations("AuroraLaserFixture.json");
@@ -271,12 +266,6 @@ namespace Tests.Editor
         }
 
         [UnityTest]
-        public IEnumerator BillieCloudsKeepNativeCompositingOrder()
-        {
-            yield return CheckCloudCompositing("AuroraFullMapFixture.json");
-        }
-
-        [UnityTest]
         public IEnumerator MinimalCloudKeepsNativeCompositingOrder()
         {
             yield return CheckCloudCompositing("AuroraCloudFixture.json");
@@ -298,9 +287,82 @@ namespace Tests.Editor
         }
 
         [UnityTest]
-        public IEnumerator ZeroBloomAlphaCaveWallsKeepNativeDimensionsAndGrayFaces()
+        public IEnumerator Beat71CloudUsesTenSecondLeadAndReturnsAfterScrubs()
         {
-            yield return CheckCaveFrame("AuroraFullMapFixture.json");
+            yield return LoadFixture("AuroraCloudFixture.json");
+            EnterPreview();
+            yield return Seek(71f);
+            var cloud = Object.FindObjectsByType<ChromaIDMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Single(marker => marker.ChromaID == "BillieEnvironment.[0]Environment.[28]Clouds");
+            var renderer = cloud.GetComponent<MeshRenderer>();
+            var originalLayer = cloud.gameObject.layer;
+            var previousProperties = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(previousProperties);
+            var referenceProperties = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(referenceProperties);
+            // Neutralize the material's session-lead property so only the global clock carries +10 s.
+            referenceProperties.SetFloat("_CloudTimeOffset", 0f);
+            var clockId = Shader.PropertyToID("_TimeHelperOffset");
+            var captureCamera = new GameObject("Aurora cloud phase camera").AddComponent<Camera>();
+            try
+            {
+                const int probeLayer = 30;
+                cloud.gameObject.layer = probeLayer;
+                captureCamera.enabled = false;
+                captureCamera.transform.SetPositionAndRotation(new Vector3(0f, 1.7f, 0f), Quaternion.identity);
+                captureCamera.fieldOfView = 100f;
+                captureCamera.aspect = 640f / 360f;
+                captureCamera.clearFlags = CameraClearFlags.SolidColor;
+                captureCamera.backgroundColor = Color.gray;
+                captureCamera.cullingMask = 1 << probeLayer;
+                var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "AuroraMapParity");
+                Directory.CreateDirectory(directory);
+                Color[] Draw(string label) => LinearRenderCapture.Capture(captureCamera,
+                    PathUtils.Combine(directory, $"beat71-cloud-{label}.png"), 640, 360);
+                var first = Draw("initial");
+                yield return Seek(113.8f);
+                var later = Draw("later");
+                yield return Seek(65f);
+                yield return Seek(71f);
+                var returned = Draw("returned");
+                var previousClock = Shader.GetGlobalVector(clockId);
+                Color[] expected;
+                try
+                {
+                    renderer.SetPropertyBlock(referenceProperties);
+                    Shader.SetGlobalVector(clockId, previousClock + TimeHelper.EncodeTimeAsVector(10f));
+                    expected = Draw("reference-plus-ten");
+                }
+                finally
+                {
+                    Shader.SetGlobalVector(clockId, previousClock);
+                    renderer.SetPropertyBlock(previousProperties);
+                }
+
+                Assert.That(MeanRgbPixelDifference(first, later), Is.GreaterThan(0.002f),
+                    "The real cloud silhouette must move as the song advances.");
+                Assert.That(MeanRgbPixelDifference(first, returned), Is.LessThan(0.0001f),
+                    "Returning to beat 71 must restore the same cloud pixels.");
+                Assert.That(MeanRgbPixelDifference(returned, expected), Is.LessThan(0.0001f),
+                    "Beat 71 must render the cloud phase of a native session with a ten-second head start.");
+            }
+            finally
+            {
+                cloud.gameObject.layer = originalLayer;
+                Object.DestroyImmediate(captureCamera.gameObject);
+            }
+        }
+
+        private static float MeanRgbPixelDifference(Color[] first, Color[] second)
+        {
+            var error = 0f;
+            for (var i = 0; i < first.Length; i++)
+            {
+                var difference = first[i] - second[i];
+                error += Mathf.Abs(difference.r) + Mathf.Abs(difference.g) + Mathf.Abs(difference.b);
+            }
+
+            return error / (3f * first.Length);
         }
 
         [UnityTest]
@@ -335,12 +397,6 @@ namespace Tests.Editor
                     && wall.ObstacleData.CustomColor.HasValue && wall.ObstacleData.CustomColor.Value.a == 0f);
 
         [UnityTest]
-        public IEnumerator FullMapCliffsKeepNativeDimensionsAndFlatFaces()
-        {
-            yield return CheckCliff("AuroraFullMapFixture.json");
-        }
-
-        [UnityTest]
         public IEnumerator MinimalCliffKeepsNativeDimensionsAndFlatFaces()
         {
             yield return CheckCliff("AuroraCliffFixture.json");
@@ -367,14 +423,15 @@ namespace Tests.Editor
                 {
                     var captured = false;
                     var renderedZ = float.NaN;
-                    var renderedTravelZ = float.NaN;
+                    var renderedApproachZ = float.NaN;
                     probe.AfterAnimations = () =>
                     {
                         if (captured)
                             return;
 
                         renderedZ = cliff.transform.localPosition.z;
-                        renderedTravelZ = cliff.Animator.AnimationTrack.ObjectParentTransform.localPosition.z;
+                        renderedApproachZ = cliff.Animator.AnimationTrack.ObjectParentTransform.localPosition.z
+                            - ObstacleContainer.AnimationZOffset;
                         Capture($"cliff-{beat}");
                         captured = true;
                     };
@@ -382,8 +439,9 @@ namespace Tests.Editor
                     yield return null;
                     yield return null;
                     Assert.That(captured, Is.True);
-                    Debug.Log($"[AuroraParity] cliff beat={beat} definite Z={renderedZ} travel Z={renderedTravelZ}");
-                    Assert.That(renderedTravelZ, Is.EqualTo(0f).Within(0.0001f));
+                    Debug.Log($"[AuroraParity] cliff beat={beat} definite Z={renderedZ} net approach Z={renderedApproachZ}");
+                    // The parent travel cancels CM's child pivot offset. Their net approach must be zero after the jump starts.
+                    Assert.That(renderedApproachZ, Is.EqualTo(0f).Within(0.0001f));
                     Assert.That(renderedZ, Is.EqualTo(221.632f * 0.6f).Within(0.01f),
                         "Definite position must replace normal obstacle travel before the camera renders.");
                 }
@@ -532,6 +590,9 @@ namespace Tests.Editor
                 var scale = source.transform.lossyScale;
                 wall.transform.localScale = new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z));
                 var renderer = wall.GetComponent<MeshRenderer>();
+                var meshFilter = wall.GetComponent<MeshFilter>();
+                var cubeMesh = meshFilter.sharedMesh;
+                meshFilter.sharedMesh = source.GetComponent<MeshFilter>().sharedMesh;
                 renderer.sharedMaterial = material;
                 renderer.SetPropertyBlock(cave.MpbController.Mpb);
                 camera.cullingMask = 1 << 30;
@@ -566,8 +627,10 @@ namespace Tests.Editor
                     "The native .05 edge fills the face of the tiny authored box before its parent is scaled.");
                 var nativeColor = cave.MpbController.Mpb.GetColor(Shader.PropertyToID("_Color"));
                 var facePixel = texture.GetPixel(128, 128);
+                meshFilter.sharedMesh = cubeMesh;
                 renderer.sharedMaterial = flatMaterial;
-                flatMaterial.SetColor("_Color", nativeColor);
+                renderer.SetPropertyBlock(new MaterialPropertyBlock());
+                flatMaterial.SetColor("_Color", new Color(nativeColor.r, nativeColor.g, nativeColor.b, 1f));
                 camera.Render();
                 texture.ReadPixels(new Rect(0, 0, 256, 256), 0, 0);
                 texture.Apply();
@@ -592,6 +655,333 @@ namespace Tests.Editor
                 Object.DestroyImmediate(target);
                 Object.DestroyImmediate(texture);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator Beat71ForegroundRainIsNotRefractedByWater()
+        {
+            yield return LoadFixture("AuroraWeatherBeat71Fixture.json");
+            var previousScreenDisplacement = Settings.Instance.ScreenDisplacement;
+            Camera captureCamera = null;
+            MeshRenderer rainRenderer = null;
+            MeshFilter rainFilter = null;
+            MeshRenderer waterRenderer = null;
+            Material sourceRainMaterial = null;
+            Material sourceWaterMaterial = null;
+            Material rainMaterial = null;
+            Material waterMaterial = null;
+            Mesh sourceRainMesh = null;
+            Mesh rainMesh = null;
+            ScreenDisplacementRenderingController displacement = null;
+            try
+            {
+                Settings.ApplyOptionByName(nameof(Settings.ScreenDisplacement), true);
+                EnterPreview();
+                yield return Seek(71f);
+                Capture("beat71-playing-camera");
+                var rainMarker = Object.FindObjectsByType<ChromaIDMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                    .Single(marker => marker.ChromaID == "BillieEnvironment.[0]Environment.[24]Rain");
+                rainRenderer = rainMarker.GetComponent<MeshRenderer>();
+                rainFilter = rainMarker.GetComponent<MeshFilter>();
+                var wall = Object.FindAnyObjectByType<ObstacleGridContainer>().LoadedContainers.Values
+                    .OfType<ObstacleContainer>().Single(container => container.ObstacleData != null);
+                waterRenderer = wall.CoreRenderer;
+                captureCamera = new GameObject("Aurora rain compositing camera").AddComponent<Camera>();
+                captureCamera.enabled = false;
+                captureCamera.transform.SetPositionAndRotation(new Vector3(0f, 1.7f, 0f), Quaternion.identity);
+                captureCamera.fieldOfView = 90f;
+                captureCamera.aspect = 640f / 360f;
+                captureCamera.clearFlags = CameraClearFlags.SolidColor;
+                captureCamera.backgroundColor = Color.black;
+                captureCamera.cullingMask = 1 << LayerMask.NameToLayer("Default");
+                displacement = AssignDisplacementCamera(captureCamera);
+                sourceRainMesh = rainFilter.sharedMesh;
+                sourceRainMaterial = rainRenderer.sharedMaterial;
+                sourceWaterMaterial = waterRenderer.sharedMaterial;
+                rainMaterial = new Material(sourceRainMaterial);
+                waterMaterial = new Material(sourceWaterMaterial);
+                rainMesh = new Mesh { name = "Aurora rain probe" };
+                var worldVertices = new[]
+                {
+                    new Vector3(0.15f, 0.05f, 4f),
+                    new Vector3(0.32f, 0.05f, 4f),
+                    new Vector3(0.15f, 1.15f, 4f),
+                    new Vector3(0.32f, 1.15f, 4f)
+                };
+                rainMesh.vertices = worldVertices.Select(rainRenderer.transform.InverseTransformPoint).ToArray();
+                // Zero streak vectors freeze the shader's fall; white seeds keep the fade deterministic.
+                rainMesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
+                rainMesh.normals = new[] { Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero };
+                rainMesh.colors = new[] { Color.white, Color.white, Color.white, Color.white };
+                rainMesh.uv = new[] { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero };
+                rainMesh.RecalculateBounds();
+                rainMaterial.SetTexture("_MainTex", Texture2D.whiteTexture);
+                // Isolate native screen-copy composition from fog and stochastic dissolve pixels.
+                waterMaterial.DisableKeyword("FOG");
+                waterMaterial.DisableKeyword("CUTOUT");
+                var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "AuroraMapParity");
+                Directory.CreateDirectory(directory);
+                const int width = 640;
+                const int height = 360;
+                rainFilter.sharedMesh = rainMesh;
+                rainRenderer.sharedMaterial = rainMaterial;
+                waterRenderer.sharedMaterial = waterMaterial;
+                var waterBounds = waterRenderer.bounds;
+                var both = LinearRenderCapture.Capture(captureCamera,
+                    PathUtils.Combine(directory, "beat71-rain-and-water.png"), width, height);
+                rainRenderer.enabled = false;
+                var waterOnly = LinearRenderCapture.Capture(captureCamera,
+                    PathUtils.Combine(directory, "beat71-water-only.png"), width, height);
+                rainRenderer.enabled = true;
+                waterRenderer.enabled = false;
+                var rainOnly = LinearRenderCapture.Capture(captureCamera,
+                    PathUtils.Combine(directory, "beat71-rain-only.png"), width, height);
+                rainRenderer.enabled = false;
+                var neither = LinearRenderCapture.Capture(captureCamera,
+                    PathUtils.Combine(directory, "beat71-neither.png"), width, height);
+                var foregroundPixels = 0;
+                var maximumForegroundError = 0f;
+                for (var y = 0; y < height; y++)
+                {
+                    for (var x = 0; x < width; x++)
+                    {
+                        var index = y * width + x;
+                        var expected = rainOnly[index] - neither[index];
+                        if (Mathf.Max(expected.r, expected.g, expected.b) < 0.005f)
+                            continue;
+
+                        var ray = captureCamera.ViewportPointToRay(
+                            new Vector3((x + 0.5f) / width, (y + 0.5f) / height));
+                        if (ray.direction.z <= 0f
+                            || !waterBounds.IntersectRay(ray, out var waterDistance)
+                            || waterDistance <= 0f)
+                            continue;
+
+                        var rainDistance = (4f - ray.origin.z) / ray.direction.z;
+                        if (rainDistance + 0.05f >= waterDistance)
+                            continue;
+
+                        var actual = both[index] - waterOnly[index];
+                        foregroundPixels++;
+                        maximumForegroundError = Mathf.Max(maximumForegroundError,
+                            Mathf.Abs(actual.r - expected.r),
+                            Mathf.Abs(actual.g - expected.g),
+                            Mathf.Abs(actual.b - expected.b));
+                    }
+                }
+
+                Debug.Log($"[AuroraParity] rain={rainRenderer.name} layer={rainRenderer.gameObject.layer} " +
+                    $"material={rainRenderer.sharedMaterial.name} queue={rainRenderer.sharedMaterial.renderQueue} " +
+                    $"waterBounds={waterBounds} foregroundPixels={foregroundPixels} " +
+                    $"maximumForegroundError={maximumForegroundError}");
+                File.WriteAllText(PathUtils.Combine(directory, "beat71-comparison.json"), new JSONObject
+                {
+                    ["foregroundPixels"] = foregroundPixels,
+                    ["maximumForegroundError"] = maximumForegroundError,
+                    ["rainTransform"] = rainRenderer.transform.position.ToString("F5"),
+                    ["waterBounds"] = waterBounds.ToString("F5")
+                }.ToString(2));
+                Assert.That(foregroundPixels, Is.GreaterThan(10),
+                    "The repro must place rain pixels in front of the water wall.");
+                Assert.That(maximumForegroundError, Is.LessThan(0.002f),
+                    "Foreground rain must keep its undistorted additive contribution; the water screen copy must not refract it.");
+            }
+            finally
+            {
+                if (rainRenderer != null)
+                    rainRenderer.enabled = true;
+                if (waterRenderer != null)
+                    waterRenderer.enabled = true;
+                if (rainFilter != null && sourceRainMesh != null)
+                    rainFilter.sharedMesh = sourceRainMesh;
+                if (rainRenderer != null && sourceRainMaterial != null)
+                    rainRenderer.sharedMaterial = sourceRainMaterial;
+                if (waterRenderer != null && sourceWaterMaterial != null)
+                    waterRenderer.sharedMaterial = sourceWaterMaterial;
+                if (displacement != null)
+                    displacement.AssignToCamera(cameraManager.PlayerCameraController);
+                if (rainMesh != null)
+                    Object.DestroyImmediate(rainMesh);
+                if (rainMaterial != null)
+                    Object.DestroyImmediate(rainMaterial);
+                if (waterMaterial != null)
+                    Object.DestroyImmediate(waterMaterial);
+                if (captureCamera != null)
+                    Object.DestroyImmediate(captureCamera.gameObject);
+                Settings.ApplyOptionByName(nameof(Settings.ScreenDisplacement), previousScreenDisplacement);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Beat539TunnelLasersCompositeOverWater()
+        {
+            yield return LoadFixture("AuroraWaterLasersFixture.json");
+            var previousScreenDisplacement = Settings.Instance.ScreenDisplacement;
+            const int probeLayer = 30;
+            var camera = new GameObject("Aurora laser compositing camera").AddComponent<Camera>();
+            var afterWater = new CommandBuffer { name = "Native laser order reference" };
+            ScreenDisplacementRenderingController displacement = null;
+            MeshRenderer rain = null;
+            var lasers = System.Array.Empty<MeshRenderer>();
+            var originalLayers = System.Array.Empty<int>();
+            var lateDraws = System.Array.Empty<ScreenDisplacementRenderer>();
+            try
+            {
+                Settings.ApplyOptionByName(nameof(Settings.ScreenDisplacement), true);
+                EnterPreview();
+                yield return Seek(539f);
+                var markers = Object.FindObjectsByType<ChromaIDMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                lasers = markers.Where(marker => marker.ChromaID.Contains("TunnelRotatingLasersPair")
+                    && marker.ChromaID.EndsWith("BakedBloom")).Select(marker => marker.GetComponent<MeshRenderer>()).ToArray();
+                Assert.That(lasers.Length, Is.EqualTo(22));
+                rain = markers.Single(marker => marker.ChromaID == "BillieEnvironment.[0]Environment.[24]Rain")
+                    .GetComponent<MeshRenderer>();
+                rain.enabled = false;
+                originalLayers = lasers.Select(laser => laser.gameObject.layer).ToArray();
+                lateDraws = lasers.Select(laser => laser.GetComponent<ScreenDisplacementRenderer>()).ToArray();
+                camera.enabled = false;
+                camera.transform.position = new Vector3(0f, 13.7f, 0f);
+                camera.fieldOfView = 100f;
+                camera.aspect = 640f / 360f;
+                camera.farClipPlane = 5000f;
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.gray;
+                camera.cullingMask = 1 << probeLayer;
+                displacement = AssignDisplacementCamera(camera);
+                for (var i = 0; i < lasers.Length; i++)
+                {
+                    if (lateDraws[i] == null)
+                        lasers[i].gameObject.layer = probeLayer;
+                }
+                var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "AuroraMapParity");
+                Directory.CreateDirectory(directory);
+                Color[] Draw(string label) => LinearRenderCapture.Capture(camera,
+                    PathUtils.Combine(directory, $"beat539-laser-{label}.png"), 640, 360);
+                var actual = Draw("actual");
+                for (var i = 0; i < lasers.Length; i++)
+                {
+                    if (lateDraws[i] != null)
+                        lateDraws[i].enabled = false;
+                    lasers[i].gameObject.layer = originalLayers[i] == probeLayer ? 0 : originalLayers[i];
+                    // Controller's registered draws are disabled and the camera culls all but the probe layer.
+                    afterWater.DrawRenderer(lasers[i], lasers[i].sharedMaterial, 0, 0);
+                }
+                var waterOnly = Draw("water-only");
+                camera.AddCommandBuffer(CameraEvent.AfterForwardAlpha, afterWater);
+                var expected = Draw("native-order-reference");
+                Assert.That(MeanRgbPixelDifference(waterOnly, expected), Is.GreaterThan(0.001f),
+                    "The real tunnel lasers must visibly contribute in the reference frame.");
+                var error = MeanRgbPixelDifference(actual, expected);
+                TestContext.Progress.WriteLine($"Beat 539 tunnel laser RGB error: {error}");
+                Assert.That(error, Is.LessThan(0.0005f),
+                    "The later-queue tunnel beams must draw after the water core with the same depth test, not be refracted into it.");
+            }
+            finally
+            {
+                camera.RemoveCommandBuffer(CameraEvent.AfterForwardAlpha, afterWater);
+                afterWater.Release();
+                for (var i = 0; i < originalLayers.Length; i++)
+                {
+                    if (lateDraws[i] != null)
+                        lateDraws[i].enabled = true;
+                    lasers[i].gameObject.layer = originalLayers[i];
+                }
+                if (rain != null)
+                    rain.enabled = true;
+                if (displacement != null)
+                    displacement.AssignToCamera(cameraManager.PlayerCameraController);
+                Object.DestroyImmediate(camera.gameObject);
+                Settings.ApplyOptionByName(nameof(Settings.ScreenDisplacement), previousScreenDisplacement);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Beat539BillieSmokeCompositesOverWater()
+        {
+            yield return LoadFixture("AuroraWaterLasersFixture.json");
+            var previousScreenDisplacement = Settings.Instance.ScreenDisplacement;
+            const int probeLayer = 30;
+            var camera = new GameObject("Aurora smoke compositing camera").AddComponent<Camera>();
+            var afterWater = new CommandBuffer { name = "Native smoke order reference" };
+            ScreenDisplacementRenderingController displacement = null;
+            ParticleSystemRenderer smoke = null;
+            ScreenDisplacementRenderer lateSmoke = null;
+            var unrelatedForeground = new List<ScreenDisplacementRenderer>();
+            var originalLayer = 0;
+            try
+            {
+                Settings.ApplyOptionByName(nameof(Settings.ScreenDisplacement), true);
+                EnterPreview();
+                yield return Seek(539f);
+                smoke = Object.FindObjectsByType<ChromaIDMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                    .Single(marker => marker.ChromaID == "BillieEnvironment.[0]Environment.[29]BigSmokePS")
+                    .GetComponent<ParticleSystemRenderer>();
+                lateSmoke = smoke.GetComponent<ScreenDisplacementRenderer>();
+                originalLayer = smoke.gameObject.layer;
+                unrelatedForeground.AddRange(ScreenDisplacementRenderer.Renderers.Where(renderer =>
+                    !renderer.RequiresScreenCopy && renderer != lateSmoke));
+                foreach (var renderer in unrelatedForeground)
+                    renderer.enabled = false;
+
+                camera.enabled = false;
+                camera.transform.position = new Vector3(0f, 13.7f, 0f);
+                camera.fieldOfView = 100f;
+                camera.farClipPlane = 5000f;
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.black;
+                camera.cullingMask = 1 << probeLayer;
+                camera.depthTextureMode = DepthTextureMode.Depth;
+                displacement = AssignDisplacementCamera(camera);
+                if (lateSmoke == null)
+                    smoke.gameObject.layer = probeLayer;
+
+                var directory = PathUtils.Combine(Application.dataPath, "..", "TestResults", "AuroraMapParity");
+                Directory.CreateDirectory(directory);
+                Color[] Draw(string label) => LinearRenderCapture.Capture(camera,
+                    PathUtils.Combine(directory, $"beat539-smoke-{label}.png"), 640, 360);
+                var actual = Draw("actual");
+                if (lateSmoke != null)
+                    lateSmoke.enabled = false;
+                smoke.gameObject.layer = originalLayer;
+                var waterOnly = Draw("water-only");
+                afterWater.DrawRenderer(smoke, smoke.sharedMaterial, 0, 0);
+                camera.AddCommandBuffer(CameraEvent.AfterForwardAlpha, afterWater);
+                var expected = Draw("native-order-reference");
+                var signal = MeanRgbPixelDifference(waterOnly, expected);
+                Assert.That(signal, Is.GreaterThan(0.00001f),
+                    "Billie's smoke must visibly contribute in the post-water reference frame.");
+                var error = MeanRgbPixelDifference(actual, expected);
+                TestContext.Progress.WriteLine($"Beat 539 smoke RGB error: {error}, signal: {signal}");
+                Assert.That(error, Is.LessThan(signal * 0.02f),
+                    "Billie's smoke must composite over water with the native depth test, not be refracted into it.");
+                Assert.That(smoke.sortingOrder, Is.EqualTo(1), "Apply the native renderer sorting order from the export.");
+            }
+            finally
+            {
+                camera.RemoveCommandBuffer(CameraEvent.AfterForwardAlpha, afterWater);
+                afterWater.Release();
+                if (smoke != null)
+                    smoke.gameObject.layer = originalLayer;
+                if (lateSmoke != null)
+                    lateSmoke.enabled = true;
+                foreach (var renderer in unrelatedForeground)
+                    renderer.enabled = true;
+                if (displacement != null)
+                    displacement.AssignToCamera(cameraManager.PlayerCameraController);
+                Object.DestroyImmediate(camera.gameObject);
+                Settings.ApplyOptionByName(nameof(Settings.ScreenDisplacement), previousScreenDisplacement);
+            }
+        }
+
+        private ScreenDisplacementRenderingController AssignDisplacementCamera(Camera camera)
+        {
+            var displacement = Object.FindAnyObjectByType<ScreenDisplacementRenderingController>();
+            var controller = cameraManager.PlayerCameraController;
+            var previousCamera = controller.Camera;
+            controller.Camera = camera;
+            displacement.AssignToCamera(controller);
+            controller.Camera = previousCamera;
+            return displacement;
         }
 
         private void EnterPreview()

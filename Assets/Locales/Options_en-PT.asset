@@ -1625,6 +1625,26 @@ MonoBehaviour:
     m_Localized: Export copied objects as JSON when leaving ChroMapper and import recognized clipboard JSON when returning.
     m_Metadata:
       m_Items: []
+  - m_Id: 664292683443568647
+    m_Localized: "Hide Note Spawn Effect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568648
+    m_Localized: "Hides note spawn lights in Playing e Preview modes. Map settings and overrides per note still apply."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568649
+    m_Localized: "Split custom events into lanes fer each track"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664292683443568650
+    m_Localized: "Groups custom events by type and tracks. AnimateTrack lanes sail last and include tracks assigned to map objects. New events inherit the lane target. Track lanes walk the plank when nothing refers to them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781108813288137154
+    m_Localized: "Apply event models t' Custom Events"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

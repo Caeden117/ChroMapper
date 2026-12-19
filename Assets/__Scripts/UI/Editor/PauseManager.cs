@@ -37,6 +37,8 @@ public class PauseManager : MonoBehaviour, CMInput.IPauseMenuActions
     {
         if (!context.performed)
             return;
+        if (!IsPaused && CameraController.IsMovingCamera)
+            return;
         if (uiMode.TryExitPreviewMode())
             return;
         if (!editModeContext.EditingMode.HasFlag(EditingMode.EventBox))

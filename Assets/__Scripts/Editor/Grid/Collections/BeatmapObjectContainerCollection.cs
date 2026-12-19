@@ -27,6 +27,13 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
     public event Action<BaseObject> OnContainerSpawned;
     public event Action<BaseObject> OnContainerDespawned;
 
+    public static event Action<BaseObject> OnMapObjectAdded;
+    public static event Action<BaseObject> OnMapObjectRemoved;
+
+    protected static void NotifyMapObjectAdded(BaseObject obj) => OnMapObjectAdded?.Invoke(obj);
+
+    protected static void NotifyMapObjectRemoved(BaseObject obj) => OnMapObjectRemoved?.Invoke(obj);
+
     [Header("Dependencies")] public BeatmapRuntimeContext BeatmapContext;
     public EditModeContext EditContext;
     public EditingMode ViewableMode = (EditingMode)byte.MaxValue;
@@ -64,6 +71,7 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
     public Dictionary<BaseObject, ObjectContainer> LoadedContainers = new();
 
     public List<BaseObject> ObjectsWithContainers = new();
+    private readonly Dictionary<BaseObject, int> containerObjectIndices = new();
 
     private float previousAtscBeat = -1;
     private int previousChunk = -1;
@@ -96,10 +104,12 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         var nearestChunk = (int)Math.Round(previousAtscBeat / (double)ChunkSize, MidpointRounding.AwayFromZero);
         if (nearestChunk != previousChunk)
         {
-            RefreshPool();
+            RefreshPoolForTimeChange();
             previousChunk = nearestChunk;
         }
     }
+
+    protected virtual void RefreshPoolForTimeChange() => RefreshPool();
 
     private void OnDestroy()
     {
@@ -220,23 +230,26 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
             var despawnOffset = UseChunkLoadingWhenPlaying
                 ? -ChunksLoadedWhilePlaying * ChunkSize
                 : DespawnCallbackController.Offset;
-            RefreshPool(
+            RefreshChunkWindow(
                 BeatmapContext.Atsc.CurrentSongBpmTime + despawnOffset - epsilon,
                 BeatmapContext.Atsc.CurrentSongBpmTime + spawnOffset + epsilon,
                 forceRefresh);
         }
         else
         {
-            var nearestChunk = (int)Math.Round(previousAtscBeat / (double)ChunkSize, MidpointRounding.AwayFromZero);
+            var nearestChunk = (int)Math.Round(BeatmapContext.Atsc.CurrentSongBpmTime / (double)ChunkSize, MidpointRounding.AwayFromZero);
             // Since ChunkDistance is the amount of total chunks, we divide by two so that the total amount of loaded chunks
             // both before and after the current one equal to the ChunkDistance setting
             var chunks = Mathf.RoundToInt(Settings.Instance.ChunkDistance / 2);
-            RefreshPool(
+            RefreshChunkWindow(
                 ((nearestChunk - chunks) * ChunkSize) - epsilon,
                 ((nearestChunk + chunks) * ChunkSize) + epsilon,
                 forceRefresh);
         }
     }
+
+    protected virtual void RefreshChunkWindow(float lowerBound, float upperBound, bool forceRefresh) =>
+        RefreshPool(lowerBound, upperBound, forceRefresh);
 
     /// <summary>
     ///     Refreshes the pool with a defined lower and upper bound.
@@ -270,7 +283,7 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         dequeued.Selected = SelectionController.IsObjectSelected(obj);
         PluginLoader.BroadcastEvent<ObjectLoadedAttribute, ObjectContainer>(dequeued);
         LoadedContainers.Add(obj, dequeued);
-        ObjectsWithContainers.Add(obj);
+        AddObjectWithContainer(obj);
         obj.HasAttachedContainer = true;
         HandleContainerSpawn(dequeued, obj);
         OnContainerSpawned?.Invoke(obj);
@@ -286,16 +299,21 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         // Recycle dictionary-owned visuals even when a stale object flag incorrectly says no container is attached.
         if (!LoadedContainers.TryGetValue(obj, out var container))
         {
-            if (indexInObjectsWithContainers is not null)
-                ObjectsWithContainers.RemoveAt(indexInObjectsWithContainers.Value);
-            else // TODO O(N), and this is called in a loop
-                ObjectsWithContainers.Remove(obj);
+            if (indexInObjectsWithContainers is { } missingContainerIndex
+                && missingContainerIndex < ObjectsWithContainers.Count
+                && ReferenceEquals(ObjectsWithContainers[missingContainerIndex], obj))
+            {
+                RemoveObjectWithContainerAt(missingContainerIndex);
+            }
+            else
+            {
+                RemoveContainerObjectByReference(obj);
+            }
             obj.HasAttachedContainer = false;
             return;
         }
         // Unregister destroyed environment containers without accessing or pooling them.
-        // Clear the registries before HandleContainerDespawn because RefreshSpecialAngles scans
-        // LoadedContainers during despawn and must not observe this container's cleared ObjectData.
+        // Remove the registry entry before notifying collections so they only update surviving containers.
         var containerIsAlive = container != null;
         if (containerIsAlive)
         {
@@ -304,10 +322,16 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         }
         LoadedContainers.Remove(obj);
 
-        if (indexInObjectsWithContainers is not null)
-            ObjectsWithContainers.RemoveAt(indexInObjectsWithContainers.Value);
-        else // TODO O(N), and this is called in a loop
-            ObjectsWithContainers.Remove(obj);
+        if (indexInObjectsWithContainers is { } loadedContainerIndex
+            && loadedContainerIndex < ObjectsWithContainers.Count
+            && ReferenceEquals(ObjectsWithContainers[loadedContainerIndex], obj))
+        {
+            RemoveObjectWithContainerAt(loadedContainerIndex);
+        }
+        else
+        {
+            RemoveContainerObjectByReference(obj);
+        }
         if (containerIsAlive)
         {
             AddPooledContainer(container);
@@ -339,6 +363,49 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
     {
         while (ObjectsWithContainers.Count > 0)
             RecycleContainer(ObjectsWithContainers[^1], ObjectsWithContainers.Count - 1);
+    }
+
+    protected void AddObjectWithContainer(BaseObject obj)
+    {
+        containerObjectIndices[obj] = ObjectsWithContainers.Count;
+        ObjectsWithContainers.Add(obj);
+    }
+
+    protected void ClearObjectsWithContainers()
+    {
+        ObjectsWithContainers.Clear();
+        containerObjectIndices.Clear();
+    }
+
+    protected void ReplaceObjectWithContainer(BaseObject oldObject, BaseObject newObject)
+    {
+        if (!containerObjectIndices.TryGetValue(oldObject, out var index))
+            return;
+
+        ObjectsWithContainers[index] = newObject;
+        containerObjectIndices.Remove(oldObject);
+        containerObjectIndices[newObject] = index;
+    }
+
+    private void RemoveObjectWithContainerAt(int index)
+    {
+        var removed = ObjectsWithContainers[index];
+        var lastIndex = ObjectsWithContainers.Count - 1;
+        if (index != lastIndex)
+        {
+            var last = ObjectsWithContainers[lastIndex];
+            ObjectsWithContainers[index] = last;
+            containerObjectIndices[last] = index;
+        }
+
+        ObjectsWithContainers.RemoveAt(lastIndex);
+        containerObjectIndices.Remove(removed);
+    }
+
+    private void RemoveContainerObjectByReference(BaseObject obj)
+    {
+        if (containerObjectIndices.TryGetValue(obj, out var index))
+            RemoveObjectWithContainerAt(index);
     }
 
     private void CreateNewObject()
@@ -471,7 +538,21 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
     /// </summary>
     public abstract bool ContainsObject(BaseObject obj);
 
-    public static void RefreshFutureObjectsPosition(float jsonTime)
+    public static event Action<float> OnBpmTimingChanged;
+
+    public static void RefreshFutureObjectsPosition(float jsonTime) =>
+        RefreshFutureObjectsPosition(jsonTime, objectTimesRecomputed: false);
+
+    // Reload already binds and retimes the merged map before the grid reads it.
+    internal static void RefreshAfterMapReload()
+    {
+        RefreshFutureObjectsPosition(0f, objectTimesRecomputed: true);
+        var customEvents = GetCollectionForType<CustomEventGridContainer>(ObjectType.CustomEvent);
+        if (customEvents != null)
+            customEvents.RefreshLanesAfterMapReload();
+    }
+
+    private static void RefreshFutureObjectsPosition(float jsonTime, bool objectTimesRecomputed)
     {
         // we have to refresh bpm events FIRST, and only then can we refresh other objects
         var objectTypes = new List<ObjectType>
@@ -494,43 +575,19 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         {
             var collection = GetCollectionForType(objectType);
             if (collection == null) continue;
-            // REVIEW: not sure if allocation is avoidable
-            foreach (var obj in collection.LoadedObjects)
+            if (!objectTimesRecomputed || objectType == ObjectType.BpmChange)
             {
-                if (obj.JsonTime > jsonTime)
-                    obj.RecomputeSongBpmTime();
-                else
+                foreach (var obj in collection.LoadedObjects)
                 {
-                    switch (collection)
-                    {
-                        case ChainGridContainer:
-                        case ArcGridContainer:
-                            {
-                                if ((obj as BaseSlider).TailJsonTime > jsonTime) obj.RecomputeSongBpmTime();
-                                break;
-                            }
-                        case ObstacleGridContainer:
-                            {
-                                if ((obj as BaseObstacle).Duration + obj.JsonTime > jsonTime)
-                                    obj.RecomputeSongBpmTime();
-                                break;
-                            }
-                    }
+                    if (ExtendsPast(obj, jsonTime))
+                        obj.RecomputeSongBpmTime();
                 }
             }
 
             foreach (var container in collection.LoadedContainers)
             {
-                if (container.Key.JsonTime > jsonTime)
+                if (ExtendsPast(container.Key, jsonTime))
                     container.Value.UpdateGridPosition();
-                else if (collection is ObstacleGridContainer)
-                {
-                    if (container.Key.JsonTime + (container.Key as BaseObstacle).Duration > jsonTime)
-                        container.Value.UpdateGridPosition();
-                }
-                else if (collection is ChainGridContainer || collection is ArcGridContainer)
-                    if ((container.Key as BaseSlider).TailJsonTime > jsonTime)
-                        container.Value.UpdateGridPosition();
             }
         }
 
@@ -539,8 +596,8 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         if (customEvents != null)
             customEvents.RefreshBpmTiming(jsonTime);
 
-        var map = BeatSaberSongContainer.Instance.Map;
-        map.RecomputeGlsSongBpmTimesAfter(jsonTime);
+        if (!objectTimesRecomputed)
+            BeatSaberSongContainer.Instance.Map.RecomputeGlsSongBpmTimesAfter(jsonTime);
 
         // Bookmarks aren't in the ContainerCollection yet so we have this
         foreach (var bookmark in bookmarkManagerInstance.bookmarkContainers)
@@ -553,7 +610,17 @@ public abstract class BeatmapObjectContainerCollection : MonoBehaviour
         var bpmCollection = GetCollectionForType(ObjectType.BpmChange);
         if (bpmCollection != null)
             bpmCollection.BeatmapContext.NotifyBeatmapTimingChanged(jsonTime);
+
+        OnBpmTimingChanged?.Invoke(jsonTime);
     }
+
+    private static bool ExtendsPast(BaseObject obj, float jsonTime) =>
+        obj.JsonTime > jsonTime || obj switch
+        {
+            BaseSlider slider => slider.TailJsonTime > jsonTime,
+            BaseObstacle obstacle => obstacle.JsonTime + obstacle.Duration > jsonTime,
+            _ => false
+        };
 
     protected virtual void UpdateContainerData(ObjectContainer con, BaseObject obj) { }
 
@@ -715,6 +782,25 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
     public override void RefreshPool(float lowerBound, float upperBound, bool forceRefresh = false) =>
         RefreshPool(lowerBound, upperBound, forceRefresh, default(IncludeAllContainerPoolFilter));
 
+    protected bool ClampDenseEditWindow(int targetCount, ref float lowerBound, ref float upperBound)
+    {
+        var objects = MapObjects.AsSpan();
+        var first = objects.LowerBoundBy(lowerBound, obj => obj.SongBpmTime);
+        var end = objects.UpperBoundBy(upperBound, obj => obj.SongBpmTime);
+        if (end - first <= targetCount)
+        {
+            return false;
+        }
+
+        // Keep more nodes ahead of the grid, including every event sharing either boundary beat.
+        var middle = objects.LowerBoundBy(BeatmapContext.Atsc.CurrentSongBpmTime, obj => obj.SongBpmTime);
+        var start = Math.Max(first, middle - targetCount / 4);
+        var last = Math.Min(end - 1, middle + targetCount * 3 / 4 - 1);
+        lowerBound = Math.Max(lowerBound, objects[start].SongBpmTime);
+        upperBound = Math.Min(upperBound, objects[last].SongBpmTime);
+        return true;
+    }
+
     protected void RefreshPool<TFilter>(
         float lowerBound,
         float upperBound,
@@ -737,12 +823,16 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
             {
                 var obj = containersSpan[i];
 
+                // Negative-duration walls are loaded by their start beat too. Long walls
+                // also need to stay loaded after their start leaves the window.
                 switch (obj)
                 {
                     case BaseObstacle obs
-                        when obs.SongBpmTime > upperBound || obs.SongBpmTime + obs.Duration < lowerBound:
+                        when obs.SongBpmTime > upperBound
+                            || (obs.SongBpmTime < lowerBound && obs.SongBpmTime + obs.Duration < lowerBound):
                     case BaseSlider slider when slider.SongBpmTime > upperBound || slider.TailSongBpmTime < lowerBound:
-                    case not null when (obj.SongBpmTime > upperBound || obj.SongBpmTime < lowerBound)
+                    case not null when obj is not BaseObstacle
+                        && (obj.SongBpmTime > upperBound || obj.SongBpmTime < lowerBound)
                         && !ShouldRetainContainerOutsideBounds(obj, lowerBound, upperBound):
                     case T typedObject when !filter.Includes(typedObject):
                     case not null when !obj.HasMatchingTrack(TrackFilterID):
@@ -769,25 +859,40 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
         {
             var obj = windowSpan[i];
 
-            if (filter.Includes(obj) && obj.HasMatchingTrack(TrackFilterID)) CreateContainerFromPool(obj);
+            if (obj.HasMatchingTrack(TrackFilterID) && filter.Includes(obj))
+            {
+                CreateContainerFromPool(obj);
+            }
         }
 
-        // this is a bit of a dirty check but i'd like this early return
         if (span[0] is not (BaseObstacle or BaseSlider)) return;
 
-        // Handle special cases for certain objects that exist over a period of time (need startIdx here)
+        CreateSpanningContainers(lowerBound, startIdx, filter);
+    }
+
+    protected virtual void CreateSpanningContainers<TFilter>(float lowerBound, int startIdx, TFilter filter)
+        where TFilter : struct, IContainerPoolFilter
+    {
+        var span = MapObjects.AsSpan();
         for (var i = 0; i < startIdx; i++)
         {
             var obj = span[i];
 
-            if (!filter.Includes(obj) || !obj.HasMatchingTrack(TrackFilterID)) continue;
+            if (!filter.Includes(obj) || !obj.HasMatchingTrack(TrackFilterID))
+            {
+                continue;
+            }
 
             if (obj is BaseObstacle obs && obs.SongBpmTime < lowerBound && obs.SongBpmTime + obs.Duration >= lowerBound)
+            {
                 CreateContainerFromPool(obj);
+            }
             else if (obj is BaseSlider slider
                 && slider.SongBpmTime < lowerBound
                 && slider.TailSongBpmTime >= lowerBound)
+            {
                 CreateContainerFromPool(obj);
+            }
         }
     }
 
@@ -870,6 +975,8 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
         // If this is below RefreshPool, then boost event deletions don't update the lightshow preview until a time change recalculates.
         if (triggerHandle) HandleObjectDelete(deletedObj, inCollectionOfDeletes);
 
+        NotifyMapObjectRemoved(deletedObj);
+
         if (refreshesPool) RefreshPool();
 
         OnObjectDeleted?.Invoke(deletedObj);
@@ -879,6 +986,9 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
     // authoritative tail removal plus one final pool refresh, avoiding binary search and repeated O(n) list shifts.
     public override void DeleteAllObjectsFromEnd(bool triggersAction = true)
     {
+        if (MapObjects.Count == 0 && LoadedContainers.Count == 0)
+            return;
+
         while (MapObjects.Count > 0)
         {
             DeleteObjectAt(
@@ -915,7 +1025,7 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
 
     // Binary bounds restrict lookup to the exact beat. Check every reference before comparing content because identical
     // stacked objects have distinct local identities, while United Mapping packets carry content without FileOrder.
-    private bool TryBinarySearchForObjectIndex(T obj, out int index)
+    protected virtual bool TryBinarySearchForObjectIndex(T obj, out int index)
     {
         var span = MapObjects.AsSpan();
         var start = span.LowerBoundBy(obj.JsonTime, item => item.JsonTime);
@@ -989,6 +1099,7 @@ public abstract class BeatmapObjectContainerCollection<T> : BeatmapObjectContain
         MapObjects.Insert(insertIdx, obj);
 
         HandleObjectSpawned(obj, inCollectionOfSpawns);
+        NotifyMapObjectAdded(obj);
         OnObjectSpawned?.Invoke(obj);
 
         if (refreshesPool) RefreshPool();

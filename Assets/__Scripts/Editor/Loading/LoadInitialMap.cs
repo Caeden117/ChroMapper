@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,6 +8,15 @@ using UnityEngine.SceneManagement;
 public class LoadInitialMap : MonoBehaviour
 {
     public static event Action OnLevelLoaded;
+
+    internal bool IsReloading { get; private set; }
+
+    internal static bool IsAnyReloadInProgress { get; private set; }
+
+    private static readonly Type[] reloadDisabledActionMaps = typeof(CMInput)
+        .GetNestedTypes()
+        .Where(t => t.IsInterface && t != typeof(CMInput.IUtilsActions))
+        .ToArray();
 
     [SerializeField] private BeatmapRuntimeContext context;
 
@@ -26,7 +36,16 @@ public class LoadInitialMap : MonoBehaviour
 
     private void Start() => LoadedDifficultySelectController.OnLoadedDifficultyChanged += UpdatePlatformColors;
 
-    private void OnDestroy() => LoadedDifficultySelectController.OnLoadedDifficultyChanged -= UpdatePlatformColors;
+    private void OnDestroy()
+    {
+        LoadedDifficultySelectController.OnLoadedDifficultyChanged -= UpdatePlatformColors;
+        if (IsReloading)
+        {
+            IsReloading = false;
+            IsAnyReloadInProgress = false;
+            CMInputCallbackInstaller.ClearDisabledActionMaps(typeof(LoadInitialMap), reloadDisabledActionMaps);
+        }
+    }
 
     public IEnumerator LoadMap()
     {
@@ -62,6 +81,7 @@ public class LoadInitialMap : MonoBehaviour
         var descriptor = FindAnyObjectByType<EnvironmentDescriptor>();
 
         context.SetEnvironment(descriptor);
+        yield return descriptor.SpectrogramDataProvider.WaitForPreparation();
 
         PopulateColorsFromMapInfo();
         // Map overrides are applied after the environment publishes its palette, so publish again before UI caches stale buttons.
@@ -69,9 +89,7 @@ public class LoadInitialMap : MonoBehaviour
         UpdateObjectContainerColors();
 
         loader.UpdateMapData(BeatSaberSongContainer.Instance.Map);
-        // RestoringEditorCursorAfterCloningRingDoesNotUsePreCloneRotationSnapshot requires cloned managed rings to
-        // resize movement snapshots before the saved cursor asks LightshowController to render them.
-        loader.HardRefreshBeforeEditorStateRestore(context.Descriptor);
+        loader.HardRefreshBeforeEditorStateRestore();
         yield return null;
         // Dispatch owner-specific metadata only after map refresh has finished writing controller defaults.
         EditorStateService.LoadMapData(BeatSaberSongContainer.Instance.Info);
@@ -79,49 +97,95 @@ public class LoadInitialMap : MonoBehaviour
     }
 
     // Reload map data without replacing the mapper scene. Still reload the environment scene so spawned
-    // enhancements and environment state cannot survive from the previous map.
-    public IEnumerator ReloadCurrentMapInPlace()
+    // enhancements and environment state cannot survive from the previous map. Preserve the live editor state.
+    public IEnumerator ReloadCurrentMapInPlace() => ReloadMapInPlace(true, null);
+
+    internal IEnumerator ReloadCurrentMapInPlace(Action applyPendingMap) => ReloadMapInPlace(true, applyPendingMap);
+
+    // Loading a different map restores its saved metadata instead of carrying over the outgoing map's live state.
+    internal IEnumerator LoadMapInPlace() => ReloadMapInPlace(false, null);
+
+    private IEnumerator ReloadMapInPlace(bool preserveEditorState, Action applyPendingMap)
     {
-        if (BeatSaberSongContainer.Instance == null)
+        if (IsReloading || BeatSaberSongContainer.Instance == null)
             yield break;
 
-        yield return new WaitUntil(() => context.Atsc.Initialized);
-        EditorStateService.BeginMapLoad();
-
-        var previousEnvironment = context.Descriptor != null
-            ? context.Descriptor.gameObject.scene
-            : default;
-        if (previousEnvironment.IsValid())
+        IsReloading = true;
+        IsAnyReloadInProgress = true;
+        CMInputCallbackInstaller.DisableActionMaps(typeof(LoadInitialMap), reloadDisabledActionMaps);
+        try
         {
-            context.Descriptor.PrepareForUnload();
-            // Track parenting moves environment objects into the mapper scene, where environment unload
-            // cannot destroy them. Destroy them before resetting the animators that hold their references.
-            loader.DestroyTrackBoundEnvironmentObjects();
-            // Stop animators before unloading their environment targets so they cannot write to a destroyed object or cleared descriptor.
-            loader.ResetAnimationTracks();
-            context.SetEnvironment(null);
-            var unload = SceneManager.UnloadSceneAsync(previousEnvironment);
-            while (!unload.isDone)
+            SelectionController.DeselectAll();
+            var clock = context.Atsc;
+            while (!clock.Initialized)
                 yield return null;
-        }
 
-        var envName = EnvironmentInfoHelper.GetCurrentEnvironment();
-        var platform = context.EnvironmentList.GetEnvironmentOrDefault(envName);
-        var sceneLoading = SceneManager.LoadSceneAsync(platform.ID, LoadSceneMode.Additive);
-        while (!sceneLoading.isDone)
+            var currentSongBpmTime = clock.CurrentSongBpmTime;
+            var resumePlayback = preserveEditorState && clock.IsPlaying;
+            if (resumePlayback)
+                clock.TogglePlaying();
+
+            if (preserveEditorState)
+                EditorStateService.CaptureMapData(BeatSaberSongContainer.Instance.Info);
+
+            EditorStateService.BeginMapLoad();
+
+            var previousEnvironment = context.Descriptor != null
+                ? context.Descriptor.OwnedScene
+                : default;
+            if (previousEnvironment.IsValid())
+            {
+                context.Descriptor.PrepareForUnload();
+                // Track parenting moves environment objects into the mapper scene, where environment unload
+                // cannot destroy them. Destroy them before resetting the animators that hold their references.
+                loader.DestroyTrackBoundEnvironmentObjects();
+                // Stop animators before unloading their environment targets so they cannot write to a destroyed object or cleared descriptor.
+                loader.ResetAnimationTracks();
+                context.SetEnvironment(null);
+                var unload = SceneManager.UnloadSceneAsync(previousEnvironment);
+                while (!unload.isDone)
+                    yield return null;
+            }
+
+            var envName = EnvironmentInfoHelper.GetCurrentEnvironment();
+            var platform = context.EnvironmentList.GetEnvironmentOrDefault(envName);
+            var sceneLoading = SceneManager.LoadSceneAsync(platform.ID, LoadSceneMode.Additive);
+            while (!sceneLoading.isDone)
+                yield return null;
+
+            context.SetEnvironment(FindAnyObjectByType<EnvironmentDescriptor>());
+            yield return context.Descriptor.SpectrogramDataProvider.WaitForPreparation();
+
+            PopulateColorsFromMapInfo();
+            context.NotifyColorScheme();
+            UpdateObjectContainerColors();
+
+            applyPendingMap?.Invoke();
+            var map = BeatSaberSongContainer.Instance.Map;
+            loader.UpdateMapData(map);
+            if (applyPendingMap != null)
+                map.RecomputeAllObjectSongBpmTimes();
+
+            loader.HardRefreshBeforeEditorStateRestore();
             yield return null;
+            EditorStateService.LoadMapData(BeatSaberSongContainer.Instance.Info);
+            // Metadata restoration snaps the cursor. Restore the exact live time before resuming or notifying callers.
+            if (preserveEditorState)
+            {
+                if (resumePlayback)
+                    clock.ResumePlaybackAtSongBpmTime(currentSongBpmTime);
+                else
+                    clock.MoveToSongBpmTime(currentSongBpmTime);
+            }
 
-        context.SetEnvironment(FindAnyObjectByType<EnvironmentDescriptor>());
-
-        PopulateColorsFromMapInfo();
-        context.NotifyColorScheme();
-        UpdateObjectContainerColors();
-
-        loader.UpdateMapData(BeatSaberSongContainer.Instance.Map);
-        loader.HardRefreshBeforeEditorStateRestore(context.Descriptor);
-        yield return null;
-        EditorStateService.LoadMapData(BeatSaberSongContainer.Instance.Info);
-        OnLevelLoaded?.Invoke();
+            OnLevelLoaded?.Invoke();
+        }
+        finally
+        {
+            IsReloading = false;
+            IsAnyReloadInProgress = false;
+            CMInputCallbackInstaller.ClearDisabledActionMaps(typeof(LoadInitialMap), reloadDisabledActionMaps);
+        }
     }
 
     public void PopulateColorsFromMapInfo()

@@ -6,6 +6,7 @@ using NUnit.Framework;
 using Tests.Infrastructure;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 
 namespace Tests.Editor
@@ -377,7 +378,7 @@ namespace Tests.Editor
 
     // ResumingPlayingDoesNotRestoreEditingCameraMousePosition reproduces the reported resume bug directly:
     // a right-click camera move in Normal leaves the editing CameraController enabled with a stale
-    // savedMousePos. Playing deliberately leaves the cursor free — the historical UIMode.OnPlayToggle
+    // saved cursor position. Playing deliberately leaves the cursor free — the historical UIMode.OnPlayToggle
     // lock through the playing controller never reliably held, and the idle editing controller's Update
     // could steal it and warp the cursor back to that stale spot, so resume must not recreate the warp.
     // The cursor calls are recorded through the CameraController.CursorState seam because batch mode owns
@@ -398,9 +399,9 @@ namespace Tests.Editor
             cameras = Object.FindAnyObjectByType<CameraManager>();
             uiMode = Object.FindAnyObjectByType<UIMode>();
             previousCursor = CameraController.CursorState;
-            cursor = new RecordingCursor();
-            CameraController.CursorState = cursor;
             InitializeVirtualInput(includeKeyboard: true);
+            cursor = new RecordingCursor(VirtualMouse);
+            CameraController.CursorState = cursor;
         }
 
         // Entering Playing via SetUIMode plus a mid-test failure can leave preview mode and the playing
@@ -416,6 +417,9 @@ namespace Tests.Editor
             Settings.Instance.Animations = previousAnimations;
             CameraController.CursorState = previousCursor;
             TearDownVirtualInput();
+            var pauseManager = Object.FindAnyObjectByType<PauseManager>();
+            if (PauseManager.IsPaused && pauseManager != null)
+                pauseManager.TogglePause();
             TestUtils.ResetSharedInputState();
             yield break;
         }
@@ -460,6 +464,146 @@ namespace Tests.Editor
                 "Stopping Playing warped the cursor even though playback owned no cursor lock.");
         }
 
+        [UnityTest]
+        public IEnumerator EscapeWhileHoldingRightClickDoesNotPauseOrTrapCursor()
+        {
+            var editing = cameras.CameraControllers[0];
+            var pauseManager = Object.FindAnyObjectByType<PauseManager>();
+            using var input = new CMInput();
+            input.Camera.AddCallbacks(editing);
+            input.PauseMenu.AddCallbacks(pauseManager);
+            input.Camera.Enable();
+            input.PauseMenu.Enable();
+
+            var startPosition = new Vector2(200, 200);
+            cursor.DesktopPosition = startPosition;
+            SetVirtualControl(VirtualMouse.position, startPosition);
+            try
+            {
+                PressVirtualButton(VirtualMouse.rightButton);
+                yield return null;
+                Assert.That(editing.MovingCamera, Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.Locked));
+
+                PressVirtualButton(VirtualKeyboard.escapeKey);
+                yield return null;
+                Assert.That(PauseManager.IsPaused, Is.False);
+                Assert.That(editing.MovingCamera, Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.Locked));
+                Assert.That(
+                    CMInputCallbackInstaller.IsActionMapDisabled(typeof(CMInput.IPauseMenuActions)),
+                    Is.True);
+
+                ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+                yield return null;
+                Assert.That(editing.MovingCamera, Is.False);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.None));
+                Assert.That(cursor.Warps, Is.EqualTo(new[] { startPosition }));
+                Assert.That(
+                    CMInputCallbackInstaller.IsActionMapDisabled(typeof(CMInput.IPauseMenuActions)),
+                    Is.False);
+
+                PressVirtualButton(VirtualKeyboard.escapeKey);
+                yield return null;
+                ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+                yield return null;
+                Assert.That(PauseManager.IsPaused, Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.None));
+            }
+            finally
+            {
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+                ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+                if (PauseManager.IsPaused)
+                    pauseManager.TogglePause();
+            }
+        }
+
+#if UNITY_EDITOR_WIN
+        [Test]
+        public void LosingRawMouseRegistrationAfterFullscreenDoesNotBlockCameraRotationAfterPlaying()
+        {
+            var editing = cameras.CameraControllers[0];
+            using var input = new CMInput();
+            input.Camera.AddCallbacks(editing);
+            input.Camera.Enable();
+            input.PauseMenu.SetCallbacks(Object.FindAnyObjectByType<PauseManager>());
+            input.PauseMenu.Enable();
+
+            uiMode.SetUIMode(UIModeType.Playing, false);
+            PressVirtualButton(VirtualKeyboard.escapeKey);
+            ReleaseVirtualButton(VirtualKeyboard.escapeKey);
+            Assert.That(UIMode.SelectedMode, Is.EqualTo(UIModeType.Normal));
+            Assert.That(cameras.SelectedCameraController, Is.SameAs(editing));
+
+            const int rightButton = 2;
+            var position = new Vector2(400, 300);
+            var horizontalMotion = new Vector2(10, 0);
+            var startRotation = editing.transform.rotation;
+            var updateCamera = typeof(CameraController).GetMethod(
+                "Update",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+
+            var workaround = new GameObject("Windows mouse workaround").AddComponent<WindowsHighPollingRateWorkaround>();
+            var readerWindow = new System.IntPtr(1);
+            var playerWindow = new System.IntPtr(2);
+            workaround.ReconcileMouseRegistration(
+                readerWindow,
+                readerWindow,
+                WindowsHighPollingRateWorkaround.NoLegacyMouseMessages);
+            InputSystem.onEvent += workaround.IgnoreNativeMouseState;
+            try
+            {
+                WindowsHighPollingRateWorkaround.ApplyMouseState(
+                    VirtualMouse,
+                    position,
+                    Vector2.zero,
+                    Vector2.zero,
+                    rightButton,
+                    swapButtons: false);
+                updateCamera.Invoke(editing, null);
+                Assert.That(input.Camera.HoldtoMoveCamera.IsPressed(), Is.True);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.Locked));
+
+                QueueMouseMotion();
+                Assert.That(VirtualMouse.delta.ReadValue(), Is.EqualTo(Vector2.zero),
+                    "The workaround should suppress native snapshots while its reader owns the registration.");
+
+                // Model Unity replacing the reader's Win32 registration while the drag is held.
+                workaround.ReconcileMouseRegistration(readerWindow, playerWindow, 0);
+                for (var frame = 0; frame < 10; frame++)
+                {
+                    QueueMouseMotion();
+                    updateCamera.Invoke(editing, null);
+                }
+
+                Assert.That(input.Camera.HoldtoMoveCamera.IsPressed(), Is.True);
+                Assert.That(
+                    Quaternion.Angle(startRotation, editing.transform.rotation),
+                    Is.GreaterThan(0.1f),
+                    "Unity's mouse motion should rotate the camera without another focus change.");
+            }
+            finally
+            {
+                InputSystem.onEvent -= workaround.IgnoreNativeMouseState;
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+                Object.DestroyImmediate(workaround.gameObject);
+            }
+
+            void QueueMouseMotion()
+            {
+                InputSystem.QueueStateEvent(VirtualMouse, new MouseState
+                {
+                    position = position,
+                    delta = horizontalMotion,
+                    buttons = rightButton
+                });
+                InputSystem.Update();
+            }
+        }
+#endif
+
         // RepeatedLockRequestsPreserveTheOwnersRestorePosition covers the idempotency contract the owner
         // fix must keep: a second lock request while already locked must not overwrite the saved restore
         // position, and a non-owner's requests must neither steal nor clear the lock.
@@ -480,6 +624,52 @@ namespace Tests.Editor
             Assert.That(cursor.Warps, Is.EqualTo(new[] { original }));
             editing.SetLockState(false);
             Assert.That(cursor.Warps.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void RapidRightDragsRestoreThePointerPositionBeforeEachDrag()
+        {
+            var editing = cameras.CameraControllers[0];
+            var updateCamera = typeof(CameraController).GetMethod(
+                "Update",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            using var input = new CMInput();
+            input.Camera.AddCallbacks(editing);
+            input.Camera.Enable();
+
+            var firstPosition = new Vector2(120, 240);
+            var secondPosition = new Vector2(180, 240);
+            var center = new Vector2(400, 300);
+            cursor.DesktopPosition = firstPosition;
+            SetVirtualControl(VirtualMouse.position, firstPosition);
+
+            try
+            {
+                DragAndRelease();
+
+                // The desktop pointer has moved after the warp, but Unity still holds the preceding
+                // sample from when the pointer was locked at the center.
+                cursor.DesktopPosition = secondPosition;
+                Assert.That(VirtualMouse.position.ReadValue(), Is.EqualTo(center));
+                DragAndRelease();
+
+                Assert.That(cursor.Warps, Is.EqualTo(new[] { firstPosition, secondPosition }));
+            }
+            finally
+            {
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+            }
+
+            void DragAndRelease()
+            {
+                PressVirtualButton(VirtualMouse.rightButton);
+                updateCamera.Invoke(editing, null);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.Locked));
+                SetVirtualControl(VirtualMouse.position, center);
+                ReleaseVirtualButton(VirtualMouse.rightButton);
+                updateCamera.Invoke(editing, null);
+                Assert.That(cursor.LockState, Is.EqualTo(CursorLockMode.None));
+            }
         }
 
         // DisablingPlayingCursorOwnerReleasesOnlyItsOwnLock covers both halves of the OnDisable release:
@@ -520,8 +710,15 @@ namespace Tests.Editor
 
         private sealed class RecordingCursor : CameraController.ICursorState
         {
+            private readonly Mouse mouse;
+
+            public RecordingCursor(Mouse mouse) => this.mouse = mouse;
+
             public CursorLockMode LockState { get; set; }
+            public Vector2? DesktopPosition { get; set; }
             public readonly List<Vector2> Warps = new();
+
+            public Vector2? GetPosition() => DesktopPosition ?? mouse.position.ReadValue();
             public void Warp(Vector2 position) => Warps.Add(position);
         }
     }

@@ -1,9 +1,11 @@
-﻿using System;
-using System.Linq;
+using System;
+using System.Collections.Generic;
 using Beatmap.Appearances;
 using Beatmap.Base;
 using Beatmap.Containers;
 using Beatmap.Enums;
+using Beatmap.Helper;
+using Beatmap.Shared;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -19,11 +21,71 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
 
     // OnTimeChanged can run during scene Start before map data reaches this collection. Initialize the sorted
     // arrays now so RefreshWalls can safely run before the first map load.
-    public BaseObstacle[] SpawnSortedObjects = Array.Empty<BaseObstacle>();
+    private WallBoundary[] spawnBoundaries = Array.Empty<WallBoundary>();
     private int spawnIndex;
 
-    public BaseObstacle[] DespawnSortedObjects = Array.Empty<BaseObstacle>();
+    private WallBoundary[] despawnBoundaries = Array.Empty<WallBoundary>();
     private int despawnIndex;
+    private readonly TransitionIntervalIndex<BaseObstacle> wallLifetimes = new();
+    private readonly ObstacleEditWindowIndex editWallSpans = new();
+    private readonly HashSet<BaseObstacle> seekWalls = new();
+    private readonly Dictionary<string[], List<BaseObstacle>> frozenWallGroups = new();
+    private bool wallLifetimesDirty;
+
+    private const int denseEditWallCount = 2000;
+    private const int earlyWallPreloadsPerFrame = 32;
+    private bool denseEditWindow;
+    private float previousDenseEditBeat = float.NaN;
+    private int preloadFrame = -1;
+    private int earlyWallPreloads;
+
+    private readonly struct EditWallPreloadFilter : IContainerPoolFilter
+    {
+        private readonly ObstacleGridContainer collection;
+        private readonly float immediateThrough;
+
+        public EditWallPreloadFilter(ObstacleGridContainer collection, float immediateThrough)
+        {
+            this.collection = collection;
+            this.immediateThrough = immediateThrough;
+        }
+
+        public bool Includes(BaseObstacle wall)
+        {
+            if (wall.SongBpmTime <= immediateThrough || collection.LoadedContainers.ContainsKey(wall))
+            {
+                return true;
+            }
+            if (collection.earlyWallPreloads >= earlyWallPreloadsPerFrame)
+            {
+                return false;
+            }
+            collection.earlyWallPreloads++;
+            return true;
+        }
+    }
+
+    private readonly struct WallBoundary : IComparable<WallBoundary>
+    {
+        public readonly BaseObstacle Wall;
+        public readonly float Time;
+        private readonly int mapOrder;
+
+        public WallBoundary(BaseObstacle wall, float time, int mapOrder)
+        {
+            Wall = wall;
+            Time = time;
+            this.mapOrder = mapOrder;
+        }
+
+        public int CompareTo(WallBoundary other)
+        {
+            var byTime = Time.CompareTo(other.Time);
+            return byTime != 0
+                ? byTime
+                : mapOrder.CompareTo(other.mapOrder);
+        }
+    }
 
     private static readonly int mainAlpha = Shader.PropertyToID("_MainAlpha");
 
@@ -35,8 +97,12 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
         BeatmapContext.Atsc.OnTimeChanged += OnTimeChanged;
         BeatmapContext.Atsc.OnPlayToggled += HandlePlayToggled;
         UIMode.OnPreviewModeSwitched += OnUIPreviewModeSwitch;
+        OnBpmTimingChanged += HandleBpmTimingChanged;
+        vNjsProvider.MaxHalfJumpDurationChanged += InvalidateWallLifetimes;
 
         Settings.NotifyBySettingName(nameof(Settings.ObstacleOpacity), ObstacleOpacityChanged);
+        Settings.NotifyBySettingName(nameof(Settings.ScreenDisplacement), ScreenDisplacementChanged);
+        BeatmapContext.OnEnvironmentLoaded += HandleEnvironmentLoaded;
         ObstacleOpacityChanged(Settings.Instance.ObstacleOpacity);
     }
 
@@ -51,8 +117,22 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
         BeatmapContext.Atsc.OnPrepareStoppedSeek -= PrepareStoppedSeek;
         BeatmapContext.Atsc.OnTimeChanged -= OnTimeChanged;
         UIMode.OnPreviewModeSwitched -= OnUIPreviewModeSwitch;
+        OnBpmTimingChanged -= HandleBpmTimingChanged;
+        vNjsProvider.MaxHalfJumpDurationChanged -= InvalidateWallLifetimes;
 
         Settings.ClearSettingNotifications(nameof(Settings.ObstacleOpacity));
+        Settings.StopNotifyingBySettingName(nameof(Settings.ScreenDisplacement), ScreenDisplacementChanged);
+        BeatmapContext.OnEnvironmentLoaded -= HandleEnvironmentLoaded;
+    }
+
+    private void ScreenDisplacementChanged(object _) => RefreshWallMaterials();
+
+    private void HandleEnvironmentLoaded(EnvironmentDescriptor _) => RefreshWallMaterials();
+
+    private void RefreshWallMaterials()
+    {
+        foreach (ObstacleContainer wall in LoadedContainers.Values)
+            wall.SwitchMaterial();
     }
 
     private void ObstacleOpacityChanged(object obj) => Shader.SetGlobalFloat(mainAlpha, (float)obj);
@@ -61,21 +141,65 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
     {
         if (UIMode.AnimationMode)
         {
-            SpawnSortedObjects = MapObjects
-                .OrderBy(GetSpawnTime)
-                .ToArray();
-            DespawnSortedObjects = MapObjects
-                .OrderBy(GetDespawnTime)
-                .ToArray();
-            RefreshWalls();
+            RebuildWallLifetimes();
+            frozenWallGroups.Clear();
+            foreach (var boundary in spawnBoundaries)
+            {
+                var wall = boundary.Wall;
+                var names = tracksManager.PathAnimations.GetTrackNames(wall);
+                if (names.Length == 0)
+                    continue;
+
+                if (!frozenWallGroups.TryGetValue(names, out var walls))
+                {
+                    walls = new List<BaseObstacle>();
+                    frozenWallGroups.Add(names, walls);
+                }
+
+                walls.Add(wall);
+            }
+            RefreshWalls(force);
         }
         else
         {
+            RebuildEditWallIndex();
             base.RefreshPool(force);
         }
     }
 
+    private void RebuildEditWallIndex()
+    {
+        editWallSpans.Rebuild(MapObjects);
+    }
+
+    protected override void RefreshPoolForTimeChange() => base.RefreshPool(false);
+
+    public override void RefreshPool(float lowerBound, float upperBound, bool forceRefresh = false)
+    {
+        RebuildEditWallIndex();
+        base.RefreshPool(lowerBound, upperBound, forceRefresh);
+    }
+
+    protected override void CreateSpanningContainers<TFilter>(float lowerBound, int startIdx, TFilter filter)
+    {
+        // Query long walls crossing the edit window. Scanning every earlier wall on each frame
+        // costs time proportional to the map length even when the visible window is small.
+        seekWalls.Clear();
+        editWallSpans.GetSourcesBefore(lowerBound, startIdx, seekWalls);
+        foreach (var wall in seekWalls)
+        {
+            if (filter.Includes(wall) && wall.HasMatchingTrack(TrackFilterID))
+            {
+                CreateContainerFromPool(wall);
+            }
+        }
+    }
+
     private void OnUIPreviewModeSwitch() => RefreshPool(true);
+
+    private void HandleBpmTimingChanged(float _) => RefreshPool(false);
+
+    private void InvalidateWallLifetimes() => wallLifetimesDirty = true;
 
     public void UpdateColor(Color color) => obstacleAppearance.NormalColor = color;
 
@@ -84,31 +208,96 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
 
     internal override void LateUpdate()
     {
-        if (!UIMode.AnimationMode) base.LateUpdate();
+        if (UIMode.AnimationMode)
+        {
+            return;
+        }
+        if (!denseEditWindow)
+        {
+            base.LateUpdate();
+            return;
+        }
+        var time = BeatmapContext.Atsc.CurrentSongBpmTime;
+        if (time != previousDenseEditBeat)
+        {
+            previousDenseEditBeat = time;
+            base.RefreshPool(false);
+        }
+    }
+
+    protected override void RefreshChunkWindow(float lowerBound, float upperBound, bool forceRefresh)
+    {
+        denseEditWindow = ClampDenseEditWindow(denseEditWallCount, ref lowerBound, ref upperBound);
+        if (denseEditWindow && BeatmapContext.Atsc.IsPlaying)
+        {
+            ResetWallPreloadBudgetForFrame();
+            // Keep the next beat ready immediately. Distant edit-mode walls can fill the pool
+            // over several frames instead of instantiating hundreds when a dense group enters view.
+            RefreshPool(lowerBound, upperBound, forceRefresh,
+                new EditWallPreloadFilter(this, BeatmapContext.Atsc.CurrentSongBpmTime + 1f));
+        }
+        else
+        {
+            base.RefreshPool(lowerBound, upperBound, forceRefresh);
+        }
+    }
+
+    private void ResetWallPreloadBudgetForFrame()
+    {
+        if (preloadFrame != Time.frameCount)
+        {
+            preloadFrame = Time.frameCount;
+            earlyWallPreloads = 0;
+        }
     }
 
     private void PrepareStoppedSeek()
     {
-        if (UIMode.AnimationMode) RefreshWalls();
+        if (!UIMode.AnimationMode)
+            return;
+        RefreshWalls();
+        foreach (ObstacleContainer wall in LoadedContainers.Values)
+            wall.Animator.FlushPendingAnimations();
     }
 
     private void OnTimeChanged()
     {
-        if (!UIMode.AnimationMode || !BeatmapContext.Atsc.IsPlaying) return;
-
-        var time = BeatmapContext.Atsc.CurrentSongBpmTime;
-        while (spawnIndex < SpawnSortedObjects.Length
-            && time + Track.JUMP_TIME >= GetSpawnTime(SpawnSortedObjects[spawnIndex]))
+        if (!UIMode.AnimationMode)
+            return;
+        if (!BeatmapContext.Atsc.IsPlaying)
         {
-            if (SpawnSortedObjects[spawnIndex].HasMatchingTrack(TrackFilterID))
-                CreateContainerFromPool(SpawnSortedObjects[spawnIndex]);
+            foreach (ObstacleContainer wall in LoadedContainers.Values)
+                wall.Animator.ApplyStoppedSeek();
+            return;
+        }
+
+        if (wallLifetimesDirty)
+            RefreshWalls();
+        var time = BeatmapContext.Atsc.CurrentSongBpmTime;
+        ResetWallPreloadBudgetForFrame();
+        while (spawnIndex < spawnBoundaries.Length
+            && time + Track.JUMP_TIME >= spawnBoundaries[spawnIndex].Time)
+        {
+            var boundary = spawnBoundaries[spawnIndex];
+            var wall = boundary.Wall;
+            // The two-beat lead is preparation time. Spread stacked wall groups over that lead,
+            // but always catch up immediately when their actual spawn time has arrived.
+            if (boundary.Time > time && earlyWallPreloads >= earlyWallPreloadsPerFrame)
+            {
+                break;
+            }
+            if (wall.HasMatchingTrack(TrackFilterID) && !LoadedContainers.ContainsKey(wall))
+            {
+                CreateContainerFromPool(wall);
+                earlyWallPreloads++;
+            }
             ++spawnIndex;
         }
 
-        while (despawnIndex < DespawnSortedObjects.Length
-            && time >= GetDespawnTime(DespawnSortedObjects[despawnIndex]))
+        while (despawnIndex < despawnBoundaries.Length
+            && time >= despawnBoundaries[despawnIndex].Time)
         {
-            var objectData = DespawnSortedObjects[despawnIndex];
+            var objectData = despawnBoundaries[despawnIndex].Wall;
             if (LoadedContainers.ContainsKey(objectData))
             {
                 if (!LoadedContainers[objectData].Animator.AnimatedLife)
@@ -121,84 +310,57 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
         }
     }
 
-    private void RefreshWalls()
+    private void RefreshWalls(bool force = false)
     {
+        if (wallLifetimesDirty)
+            RebuildWallLifetimes();
         var time = BeatmapContext.Atsc.CurrentSongBpmTime;
-        foreach (var obj in LoadedContainers.Values.ToList())
+        seekWalls.Clear();
+        wallLifetimes.GetSourcesAt(time, seekWalls);
+        // The shared transition index excludes its start and includes its end. Wall lifetimes use
+        // the opposite boundaries, so add exact starts here and filter exact ends below.
+        var firstSpawn = spawnBoundaries.AsSpan().LowerBoundBy(time, static boundary => boundary.Time);
+        for (var index = firstSpawn; index < spawnBoundaries.Length
+            && spawnBoundaries[index].Time == time; index++)
         {
-            RecycleContainer(obj.ObjectData);
+            seekWalls.Add(spawnBoundaries[index].Wall);
         }
 
-        spawnIndex = Mathf.Max(0, SpawnSortedObjects.AsSpan().LowerBoundBy(time, GetSpawnTime) - 1);
-        despawnIndex = Mathf.Max(0, DespawnSortedObjects.AsSpan().LowerBoundBy(time, GetDespawnTime) - 1);
-        // An AnimateTrack time property can keep a wall inside its animated lifetime after its raw spawn
-        // window ends. During a stopped seek, retain walls whose evaluated normalized time remains in [0,1].
-        // Ordinary expired walls still use the raw window.
+        seekWalls.RemoveWhere(wall => time >= wallLifetimes.GetEnd(wall));
         var jsonTime = BeatmapContext.Atsc.CurrentJsonTime;
-        var toSpawn = SpawnSortedObjects.Where(o =>
-            GetSpawnTime(o) <= time
-                && (time < GetDespawnTime(o) || HasFrozenLifetimeAtSeek(o, time, jsonTime)));
-        foreach (var obj in toSpawn)
+        foreach (var (names, walls) in frozenWallGroups)
+        {
+            if (tracksManager.TryGetTrackTime(names, jsonTime, out var normalTime)
+                && normalTime >= 0f && normalTime <= 1f)
+            {
+                foreach (var wall in walls)
+                {
+                    if (wall.SongBpmTime <= time)
+                        seekWalls.Add(wall);
+                }
+            }
+        }
+        // Keep surviving animators and their track attachments. Recreating them on every slider
+        // update reparses paths and repeatedly copies the map's large time-event invocation lists.
+        for (var index = ObjectsWithContainers.Count - 1; index >= 0; index--)
+        {
+            var wall = (BaseObstacle)ObjectsWithContainers[index];
+            if (force || !seekWalls.Contains(wall) || !wall.HasMatchingTrack(TrackFilterID))
+                RecycleContainer(wall, index);
+        }
+
+        spawnIndex = Mathf.Max(0, firstSpawn - 1);
+        despawnIndex = Mathf.Max(0, despawnBoundaries.AsSpan().LowerBoundBy(time, static boundary => boundary.Time) - 1);
+        foreach (var obj in seekWalls)
         {
             if (!obj.HasMatchingTrack(TrackFilterID)) continue;
-            var expired = time >= GetDespawnTime(obj);
+            var expired = time >= wallLifetimes.GetEnd(obj);
             CreateContainerFromPool(obj);
             // The frozen wall outlived its raw window. Flag it so a later unfrozen animated time can recycle
             // it through ObjectAnimator's normal lifetime check.
-            if (expired
-                && LoadedContainers.TryGetValue(obj, out var spawned)
-                && spawned is ObstacleContainer wall
-                && wall.Animator != null)
-            {
-                wall.Animator.ShouldRecycle = true;
-            }
+            ((ObstacleContainer)LoadedContainers[obj]).Animator.ShouldRecycle = expired;
         }
     }
-
-    // Heck uses the first authored track with a time property, even if its value does not freeze the wall.
-    // Only tracks without a time property fall through to the next track.
-    private bool HasFrozenLifetimeAtSeek(BaseObstacle obj, float songBpmTime, float jsonTime)
-    {
-        if (obj.SongBpmTime > songBpmTime) return false;
-        switch (obj.CustomTrack)
-        {
-            case SimpleJSON.JSONString name:
-                return TryGetTimeProperty(name.Value, jsonTime, out var single)
-                    && single >= 0f && single <= 1f;
-            case SimpleJSON.JSONArray tracks:
-                foreach (var node in tracks.Children)
-                {
-                    if (node is SimpleJSON.JSONString trackName
-                        && TryGetTimeProperty(trackName.Value, jsonTime, out var normalTime))
-                    {
-                        return normalTime >= 0f && normalTime <= 1f;
-                    }
-                }
-                return false;
-            default:
-                return false;
-        }
-    }
-
-    private bool TryGetTimeProperty(string trackName, float jsonTime, out float normalized)
-    {
-        normalized = float.NaN;
-        if (!tracksManager.TryGetAnimationTrack(trackName, out var animator) || animator == null)
-            return false;
-        foreach (var key in timePropertyKeys)
-        {
-            if (animator.AnimatedProperties.TryGetValue(key, out var property)
-                && property is Beatmap.Animations.AnimateProperty<float> timeProperty
-                && !timeProperty.IsEmpty())
-            {
-                normalized = timeProperty.GetLerpedValue(jsonTime);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static readonly string[] timePropertyKeys = { "_time", "time" };
 
     protected override void HandleObjectSpawned(BaseObject _, bool __ = false) =>
         countersPlus.UpdateStatistic(CountersPlusStatistic.Obstacles);
@@ -229,11 +391,30 @@ public class ObstacleGridContainer : BeatmapObjectContainerCollection<BaseObstac
         obstacleAppearance.SetObstacleAppearance(obstacle);
     }
 
-    // Mixing a probed wall's beat with another wall's duration or jump offset can skip walls after a seek.
-    private float GetSpawnTime(BaseObstacle obstacle) =>
-        obstacle.SongBpmTime - Mathf.Max(obstacle.HalfJumpDuration, vNjsProvider.MaxHalfJumpDurationInBeats);
+    private void RebuildWallLifetimes()
+    {
+        wallLifetimesDirty = false;
+        wallLifetimes.Clear();
+        var count = MapObjects.Count;
+        Array.Resize(ref spawnBoundaries, count);
+        Array.Resize(ref despawnBoundaries, count);
+        if (count == 0)
+            return;
 
-    private float GetDespawnTime(BaseObstacle obstacle) =>
-        obstacle.SongBpmTime + obstacle.DurationSongBpmTime
-            + Mathf.Max(obstacle.HalfJumpDuration, vNjsProvider.MaxHalfJumpDurationInBeats);
+        var floorDuration = Track.FloorDurationSeconds * BeatSaberSongContainer.Instance.Info.BeatsPerMinute / 60f;
+        var maxHalfJump = vNjsProvider.MaxHalfJumpDurationInBeats;
+        for (var i = 0; i < count; i++)
+        {
+            var wall = MapObjects[i];
+            var halfJump = Mathf.Max(wall.HalfJumpDuration, maxHalfJump);
+            var spawn = wall.SongBpmTime - halfJump - floorDuration;
+            var despawn = wall.SongBpmTime + wall.DurationSongBpmTime + halfJump;
+            spawnBoundaries[i] = new WallBoundary(wall, spawn, i);
+            despawnBoundaries[i] = new WallBoundary(wall, despawn, i);
+            wallLifetimes.AddOrReplace(wall, spawn, despawn);
+        }
+
+        Array.Sort(spawnBoundaries);
+        Array.Sort(despawnBoundaries);
+    }
 }
